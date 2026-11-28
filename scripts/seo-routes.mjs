@@ -186,7 +186,7 @@ export const prerenderPages = [
     route: '/family-coaching',
     title: 'Family Coaching for Addiction | Sober Helpline',
     description: 'Private family coaching for addiction-related crisis, boundaries, communication, treatment decisions, and next-step planning.',
-    noscriptHtml: '<main><h1>Family Coaching for Addiction</h1><p>Private support for families who need clarity around boundaries, treatment planning, communication, and what to do next.</p><p><a href="https://soberhelpline.com/book-consultation">Book a consultation</a></p></main>'
+    noscriptHtml: '<main><h1>Family Coaching for Addiction</h1><p>Private support for families who need clarity around boundaries, treatment planning, communication, and what to do next.</p><p><a href="https://soberhelpline.com/book-consultation">Book a paid private coaching session</a> or <a href="https://soberhelpline.com/family-squares">join the free Monday Family Squares meeting</a>.</p><p>Family support resources: <a href="https://soberhelpline.com/oregon-family-support">Oregon family support</a> · <a href="https://soberhelpline.com/washington-family-support">Washington family support</a>.</p></main>'
   },
   {
     route: '/family-consultation',
