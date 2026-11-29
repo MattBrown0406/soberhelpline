@@ -196,8 +196,16 @@ try {
     if (lastSegment && lastSegment.length >= 8 && /\d/.test(lastSegment)) segments.pop();
     return segments.join('-');
   };
-  for (const legacy of builtPosts.filter((post) => !post.slug && post.id != null)) {
-    const id = String(legacy.id);
+  // The blog hub links some legacy records by image/title, not by numeric ID.
+  // Resolve those real destinations too; never generate a page for an unknown slug.
+  const { blogPostSlug } = await articleCompiler.ssrLoadModule('/src/lib/blogPaths.ts');
+  const legacyParams = new Set();
+  for (const legacy of builtPosts.filter((post) => !post.slug)) {
+    if (legacy.id != null) legacyParams.add(String(legacy.id));
+    const slug = blogPostSlug(legacy);
+    if (legacy.content && slug && !blogPostPages.some((page) => page.route === `/blog/${slug}`)) legacyParams.add(slug);
+  }
+  for (const id of legacyParams) {
     // Match the existing renderer's priority, including image-prefix matches
     // before numeric IDs. Do not change which article an established URL serves.
     const post = builtPosts.find((post) =>
