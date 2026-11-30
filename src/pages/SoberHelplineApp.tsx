@@ -48,19 +48,19 @@ const screenshots = [
     caption: "Save your spot for Monday",
   },
   {
+    image: "check-in",
+    alt: "The app's Today screen with the daily check-in and quick buttons for an emergency, money and a possible relapse",
+    caption: "A daily check-in",
+  },
+  {
     image: "scripts",
-    alt: "The app's Practice screen with today's scripts for money, crisis and conversation, and scripts to browse by situation",
+    alt: "The app's Practice screen with Conversations and Boundaries tabs, today's scripts and scripts to browse by situation",
     caption: "Scripts for hard conversations",
   },
   {
     image: "tools",
     alt: "The app's Tools screen with links to practice a conversation, set boundaries, find treatment and talk to someone",
     caption: "Tools to plan next steps",
-  },
-  {
-    image: "getting-started",
-    alt: "The app's welcome screen asking what brings you here today, with choices such as I'm worried about someone",
-    caption: "Start from where you are",
   },
 ];
 

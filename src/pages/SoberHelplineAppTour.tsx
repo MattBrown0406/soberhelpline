@@ -18,7 +18,7 @@ export default function SoberHelplineAppTour() {
     <>
       <SEOHead
         title="See the Sober Helpline App in Action | Sober Helpline"
-        description="A short tour of real screens from the free Sober Helpline app for iPhone and iPad: getting started, Family Squares, conversation scripts and tools."
+        description="A short tour of real screens from the free Sober Helpline app for iPhone and iPad: Family Squares, the daily check-in, conversation scripts and tools."
       />
 
       <div className="min-h-screen bg-background">

@@ -113,8 +113,8 @@ export const prerenderPages = [
   {
     route: '/sober-helpline-app/tour',
     title: 'See the Sober Helpline App in Action | Sober Helpline',
-    description: 'A short tour of real screens from the free Sober Helpline app for iPhone and iPad: getting started, Family Squares, conversation scripts and tools.',
-    noscriptHtml: '<main><h1>See the Sober Helpline app in action</h1><p>A short tour of real screens from the free Sober Helpline app for iPhone and iPad: choosing where to start, saving your spot for Family Squares, scripts for hard conversations, and tools to plan next steps.</p><p><a href="https://apps.apple.com/us/app/sober-helpline/id6780034996">Download the Sober Helpline app on the App Store</a> · <a href="https://soberhelpline.com/sober-helpline-app">Everything the app does</a></p><p>The app is not an emergency service. If someone is in immediate danger, call 911.</p></main>'
+    description: 'A short tour of real screens from the free Sober Helpline app for iPhone and iPad: Family Squares, the daily check-in, conversation scripts and tools.',
+    noscriptHtml: '<main><h1>See the Sober Helpline app in action</h1><p>A short tour of real screens from the free Sober Helpline app for iPhone and iPad: saving your spot for Family Squares, the daily check-in, scripts for hard conversations, and tools to plan next steps.</p><p><a href="https://apps.apple.com/us/app/sober-helpline/id6780034996">Download the Sober Helpline app on the App Store</a> · <a href="https://soberhelpline.com/sober-helpline-app">Everything the app does</a></p><p>The app is not an emergency service. If someone is in immediate danger, call 911.</p></main>'
   },
   {
     route: '/privacy',
