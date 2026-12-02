@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Add the December 1 trauma-informed treatment article as 214 with hosted photo, five FAQs and verified related links; 237 article renders and desktop/phone card navigation, photo, list, FAQ, links and width checks pass; build OK. Publication authorized and ready to request; no backend changes.
+
 - [x] Add the November 28 seasonal depression article as 212 with a winter photo, six FAQs, preserved lists and linked resources; 235 article renders and desktop/phone card navigation, photo, FAQs, related pages and width checks pass; build OK. Unavailable suggested boredom link omitted; existing emotional-relapse article linked. Publication authorized and ready to request. No backend changes.
 
 - [x] Add the November 22 parent self-care article as 211 with a hosted photo and five FAQs; 234 article renders and desktop/phone card navigation, lists, support links, related pages and width checks pass; build OK. Hosted photo returns 200; localhost photo placement checked using that hosted response because local Vite does not serve the CDN path. Publication authorized and ready to request. No backend changes.
