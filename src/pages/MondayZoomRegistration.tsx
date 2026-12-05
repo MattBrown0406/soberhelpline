@@ -754,7 +754,7 @@ export default function MondayZoomRegistration() {
                       </p>
                       <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
                         <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Every Monday, about an hour, live on Zoom</li>
-                        <li className="flex items-start gap-2"><Users className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Open to any family member. Listen with your camera off or ask a question</li>
+                        <li className="flex items-start gap-2"><Users className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Open to any family member or concerned loved one. Participate at your comfort level. Camera off or on. Ask questions or just listen. Whatever feels right for you.</li>
                       </ul>
                     </div>
                   </div>
