@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowRight, CalendarDays, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, CalendarDays, MessageCircle, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import logo from "@/assets/logo.png";
@@ -7,7 +7,7 @@ import cinematicLighthouse from "@/assets/lighthouse-cinematic-wide.webp";
 import cloudOverlay from "@/assets/lighthouse-clouds-overlay.webp";
 import waveOverlay from "@/assets/lighthouse-waves-overlay.webp";
 import SoberHelplineAppStoreBadge from "@/components/SoberHelplineAppStoreBadge";
-import WhatsAppLink from "@/components/WhatsAppLink";
+import { Button } from "@/components/ui/button";
 import { trackConversionEvent } from "@/lib/conversionTracking";
 import "./HomeHero.css";
 
@@ -135,30 +135,24 @@ const HomeHero = () => {
             </p>
 
             <div className="shl-actions">
-              <Link
-                to="/family-squares"
-                className="shl-button shl-button-primary"
-                onClick={() => trackConversionEvent("monday_zoom_click", { source: "homepage_lighthouse_hero_primary" })}
-              >
-                <CalendarDays aria-hidden="true" />
-                Join free Monday support
-              </Link>
-              <div className="flex items-center gap-3 flex-wrap">
-                <a
-                  href="tel:+14582988008"
-                  className="shl-button shl-button-secondary"
-                  onClick={() => trackConversionEvent("phone_click", { source: "homepage_lighthouse_hero" })}
+              <Button asChild className="shl-button shl-button-primary">
+                <Link
+                  to="/book-consultation"
+                  onClick={() => trackConversionEvent("coaching_click", { source: "homepage_lighthouse_hero_primary" })}
                 >
-                  <Phone aria-hidden="true" />
-                  Call (458) 298-8008
-                </a>
-                <WhatsAppLink
-                  source="homepage_lighthouse_hero"
-                  variant="button"
-                  className="shl-button-whatsapp"
-                  showLabel
-                />
-              </div>
+                  <CalendarDays aria-hidden="true" />
+                  Book an Appointment
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="shl-button shl-button-secondary">
+                <Link
+                  to="/family-squares"
+                  onClick={() => trackConversionEvent("monday_zoom_click", { source: "homepage_lighthouse_hero" })}
+                >
+                  <CalendarDays aria-hidden="true" />
+                  Join Free Monday Support Zoom
+                </Link>
+              </Button>
             </div>
 
             <div className="shl-trust-line">
