@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import SEOHead from "@/components/SEOHead";
+import InterventionHelpCallout from "@/components/InterventionHelpCallout";
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
@@ -361,10 +362,11 @@ export default function CaliforniaLosAngelesFamilySupport() {
                 </Button>
               </a>
             <WhatsAppLink source="california_los_angeles_cta_2" variant="button" />
-            <WhatsAppLink source="california_los_angeles_cta_2" variant="button" className="" />
             </div>
           </div>
         </section>
+
+        <InterventionHelpCallout place="Los Angeles" state="California" />
 
       </div>
     </>

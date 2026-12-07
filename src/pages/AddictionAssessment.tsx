@@ -118,6 +118,7 @@ const AddictionAssessment = () => {
         <div className="max-w-4xl mx-auto">
           <ToolBrandHeader
             title="Addiction Assessment"
+            compactHeadingTag="h1"
             subtitle="Use the questions below to assess whether your loved one may be struggling with substance use disorder. Based on DSM-5 diagnostic criteria for substance use disorders."
             clinicalNote="Adapted from the DSM-5 (Diagnostic and Statistical Manual of Mental Disorders, 5th Edition) criteria for Substance Use Disorders. This is an educational screening tool, not a clinical diagnosis."
           />

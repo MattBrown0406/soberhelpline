@@ -76,6 +76,7 @@ const Footer = () => {
               <li><Link to="/family-coaching" className="text-sm hover:text-white transition-colors">Coaching</Link></li>
               <li><Link to="/family-consultation" className="text-sm hover:text-white transition-colors">Crisis Coaching Session</Link></li>
               <li><Link to="/intervention-help" className="text-sm hover:text-white transition-colors">Intervention Readiness</Link></li>
+              <li><Link to="/addiction-intervention-western-us" className="text-sm hover:text-white transition-colors">Western U.S. Intervention Help</Link></li>
               <li><Link to="/family-squares" className="text-sm hover:text-white transition-colors">Family Squares</Link></li>
               <li><Link to="/text-reminders" className="text-sm hover:text-white transition-colors">Text Reminders</Link></li>
               <li><a href="https://ayudasobria.com" className="text-sm hover:text-white transition-colors">En español: AyudaSobria</a></li>

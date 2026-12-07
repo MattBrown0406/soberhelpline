@@ -6,6 +6,7 @@ import { SplashScreen } from "@capacitor/splash-screen";
 import App from "./App.tsx";
 import "./index.css";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
+import { capturePrerenderedMain } from "@/lib/prerenderedMain";
 
 // Initialize Capacitor plugins when running as native app
 const initializeApp = async () => {
@@ -24,6 +25,7 @@ const initializeApp = async () => {
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Page root is missing");
+capturePrerenderedMain(root);
 createRoot(root).render(
   <HelmetProvider>
     <AnalyticsScripts />

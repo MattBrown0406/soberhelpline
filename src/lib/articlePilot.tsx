@@ -16,3 +16,31 @@ export function renderArticlePilot(slug: string) {
   const post = posts[0];
   return renderToStaticMarkup(<main className="container mx-auto px-4 py-8"><article className="max-w-3xl mx-auto"><div className="text-sm text-primary font-medium mb-2">{post.category}</div><h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">{post.title}</h1><p className="text-muted-foreground mb-6">{post.author}</p><div className="prose prose-sm sm:prose-lg max-w-none"><ArticleContent content={post.content} images={imageMap} /></div></article></main>);
 }
+
+// Every published article with its own slug, body and author gets its text in
+// the first HTML response (inside the site layout). Same lookup as the live
+// article page: the first post with that slug.
+export function staticArticleSlugs() {
+  const seen = new Set<string>();
+  return blogPosts
+    .filter(post => post.slug && post.content && post.author)
+    .map(post => post.slug as string)
+    .filter(slug => (seen.has(slug) ? false : (seen.add(slug), true)));
+}
+// `article` is a slug, or a position in blogPosts for older posts without one.
+export function StaticArticle({ article }: { article: string | number }) {
+  const post = typeof article === 'number' ? blogPosts[article] : blogPosts.find(p => p.slug === article);
+  if (!post?.content || !post.author) throw new Error(`Invalid article source: ${article}`);
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="container mx-auto px-4 py-6 sm:py-8">
+        <article className="max-w-3xl mx-auto">
+          <div className="text-sm text-primary font-medium mb-2">{post.category}</div>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4">{post.title}</h1>
+          <p className="text-xs sm:text-sm text-muted-foreground mb-6">{post.author}</p>
+          <div className="prose prose-sm sm:prose-lg max-w-none"><ArticleContent content={post.content} images={imageMap} /></div>
+        </article>
+      </div>
+    </div>
+  );
+}
