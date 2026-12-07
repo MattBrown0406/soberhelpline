@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Add the December 6 out-of-state rehab insurance article as 216 with a hosted photo, five FAQs and related links; desktop/phone blog-card navigation, photo, FAQ and width checks pass, 239 article renders pass, build OK. Publication authorized and ready to request; no backend changes.
+
 - [x] Add the December 1 trauma-informed treatment article as 214 with hosted photo, five FAQs and verified related links; 237 article renders and desktop/phone card navigation, photo, list, FAQ, links and width checks pass; build OK. Publication authorized and ready to request; no backend changes.
 
 - [x] Add the November 28 seasonal depression article as 212 with a winter photo, six FAQs, preserved lists and linked resources; 235 article renders and desktop/phone card navigation, photo, FAQs, related pages and width checks pass; build OK. Unavailable suggested boredom link omitted; existing emotional-relapse article linked. Publication authorized and ready to request. No backend changes.
