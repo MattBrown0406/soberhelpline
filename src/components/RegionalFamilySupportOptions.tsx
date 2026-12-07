@@ -1,6 +1,7 @@
 import AfterHoursSafetyStrip from "@/components/AfterHoursSafetyStrip";
 import { Link } from "react-router-dom";
 import { arrivedFromApp } from "@/lib/webSession";
+import InterventionHelpCallout from "@/components/InterventionHelpCallout";
 
 export default function RegionalFamilySupportOptions({ state }: { state: string }) {
   const linkClass = "font-semibold text-primary underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -20,11 +21,9 @@ export default function RegionalFamilySupportOptions({ state }: { state: string 
           <li><Link to="/family-coaching" className={linkClass}>Private family coaching</Link>: one-on-one conversations about your family situation. Standard sessions are $150, or $125 for members; confirm the provider, rate, and availability on the <Link to="/book-consultation" className={linkClass}>booking page</Link>. Coaching is booked separately from membership.</li>
           <li><Link to="/family-support" className={linkClass}>Family support hub</Link>: compare resources if you are not ready to choose a paid option.</li>
         </ul>
-        <p className="mt-6 text-muted-foreground">
-          Looking specifically for an in-person intervention rather than ongoing family support? <a href="https://freedominterventions.com/interventionist" className={linkClass}>Learn about intervention services at Freedom Interventions</a> and discuss availability directly. This page does not promise local staffing or an intervention outcome.
-        </p>
       </div>
     </section>
+    <InterventionHelpCallout place={state} state={state} />
     </>
   );
 }

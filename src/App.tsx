@@ -7,7 +7,7 @@ import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import RouteAnalytics from "./components/RouteAnalytics";
 import AppSsoHandoff from "./components/AppSsoHandoff";
-import LoadingSpinner from "./components/LoadingSpinner";
+import RouteLoadingFallback from "./components/RouteLoadingFallback";
 import Index from "./pages/Index";
 import MondayZoomRegistration from "./pages/MondayZoomRegistration";
 import FamilySquaresKiosk from "./pages/FamilySquaresKiosk";
@@ -271,6 +271,7 @@ const TexasHoustonFamilySupport = React.lazy(() => import("./pages/TexasHoustonF
 const TexasDallasFamilySupport = React.lazy(() => import("./pages/TexasDallasFamilySupport"));
 const TexasAustinFamilySupport = React.lazy(() => import("./pages/TexasAustinFamilySupport"));
 const TexasSanAntonioFamilySupport = React.lazy(() => import("./pages/TexasSanAntonioFamilySupport"));
+const WesternUsInterventionHelp = React.lazy(() => import("./pages/WesternUsInterventionHelp"));
 
 const queryClient = new QueryClient();
 
@@ -285,7 +286,7 @@ const App = () => (
           <RouteErrorBoundary>
             {/* Sign-in from the Sober Helpline app (?sso_token=) on any page, redeemed once. */}
             <AppSsoHandoff>
-            <Suspense fallback={<LoadingSpinner />}>
+            <Suspense fallback={<RouteLoadingFallback />}>
               <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/next-step" element={<NextStepEntry />} />
@@ -475,6 +476,7 @@ const App = () => (
               <Route path="/family-coaching" element={<FamilyCoachingPage />} />
               <Route path="/family-readiness-intensive" element={<FamilyReadinessIntensivePage />} />
               <Route path="/intervention-help" element={<InterventionHelpPage />} />
+              <Route path="/addiction-intervention-western-us" element={<WesternUsInterventionHelp />} />
               <Route path="/coaching-onboarding" element={<CoachingOnboarding />} />
               <Route path="/testimonials" element={<Testimonials />} />
               <Route path="/recovery-resources" element={<RecoveryResources />} />

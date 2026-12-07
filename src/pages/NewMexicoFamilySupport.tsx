@@ -5,6 +5,7 @@ import WhatsAppLink from "@/components/WhatsAppLink";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import SEOHead from "@/components/SEOHead";
 import FamilyProofStrip from "@/components/FamilyProofStrip";
+import InterventionHelpCallout from "@/components/InterventionHelpCallout";
 
 const faqItems = [
   {
@@ -537,7 +538,6 @@ export default function NewMexicoFamilySupport() {
                     </Button>
                   </a>
             <WhatsAppLink source="new_mexico_cta_1" variant="button" />
-            <WhatsAppLink source="new_mexico_cta_1" variant="button" className="" />
                 </div>
               </div>
               <Card className="border-primary/20 bg-primary/5">
@@ -652,10 +652,11 @@ export default function NewMexicoFamilySupport() {
                 </Button>
               </a>
             <WhatsAppLink source="new_mexico_cta_2" variant="button" />
-            <WhatsAppLink source="new_mexico_cta_2" variant="button" className="" />
             </div>
           </div>
         </section>
+
+        <InterventionHelpCallout place="New Mexico" state="New Mexico" />
 
       </div>
     </>

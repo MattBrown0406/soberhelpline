@@ -169,6 +169,13 @@ export default function InterventionHelp() {
                   </div>
                 ))}
               </div>
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                In Washington, Oregon, California, Idaho, Nevada, Arizona, Utah, Colorado, or New Mexico? See{" "}
+                <Link to="/addiction-intervention-western-us" className="font-semibold text-primary underline underline-offset-4">
+                  intervention help for western U.S. families
+                </Link>
+                , with state and city pages.
+              </p>
             </section>
 
             <section className="mt-10">

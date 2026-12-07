@@ -39,21 +39,24 @@ const getIdentifierField = (block, field) => {
   return match ? match[1] : '';
 };
 
-const truncateDescription = (value) => {
-  const cleaned = String(value || '').replace(/\s+/g, ' ').trim();
-  return cleaned.length > 160 ? `${cleaned.slice(0, 157)}...` : cleaned;
+// Keep in step with src/lib/seoTitle.ts: cut at a word boundary, never
+// mid-word, and drop the " | Sober Helpline" suffix before cutting words.
+const cutAtWord = (text, maxLength) => {
+  if (text.length <= maxLength) return text;
+  const slice = text.slice(0, maxLength - 1);
+  const lastSpace = slice.lastIndexOf(' ');
+  const cut = (lastSpace > maxLength * 0.5 ? slice.slice(0, lastSpace) : slice).replace(/[\s,:;|&\-\u2013\u2014]+$/, '');
+  return `${cut}\u2026`;
 };
+
+const truncateDescription = (value) => cutAtWord(String(value || '').replace(/\s+/g, ' ').trim(), 160);
 
 const fitSeoTitle = (value, maxLength = 60) => {
   const cleaned = String(value || '').replace(/\s+/g, ' ').trim();
   if (cleaned.length <= maxLength) return cleaned;
   const suffix = ' | Sober Helpline';
-  if (cleaned.endsWith(suffix)) {
-    const base = cleaned.slice(0, -suffix.length).trim();
-    const maxBaseLength = maxLength - suffix.length;
-    return `${base.slice(0, Math.max(1, maxBaseLength - 3)).trimEnd()}...${suffix}`;
-  }
-  return `${cleaned.slice(0, Math.max(1, maxLength - 3)).trimEnd()}...`;
+  const base = cleaned.endsWith(suffix) ? cleaned.slice(0, -suffix.length).trim() : cleaned;
+  return cutAtWord(base, maxLength);
 };
 
 const buildSeoTitle = (value) => {
@@ -164,6 +167,8 @@ const familyAnswerPages = [...familyAnswersSource.matchAll(/slug:\s*"([^"]+)"[\s
 
     return {
       route: `/family-addiction-answers/${slug}`,
+      pageFile: 'FamilyAddictionAnswerDetail',
+      routePattern: '/family-addiction-answers/:answerSlug',
       title,
       description,
       noscriptHtml: `<main><h1>${escapedQuestion}</h1><p>${escapedAnswer}</p><p><a href="https://soberhelpline.com/family-squares">Join Family Squares</a> <a href="https://soberhelpline.com/book-consultation">Book a private session</a> <a href="https://soberhelpline.com/intervention-help">Check intervention readiness</a></p></main>`,
@@ -174,9 +179,11 @@ const blogPostPages = await getBlogPostPages();
 // Compile the exact public React content renderer through Vite. No application,
 // auth, network data, or private routes enter this build-only module graph.
 const { createServer } = await import('vite');
-const articleCompiler = await createServer({ server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
+// react-helmet-async ships CommonJS; bundling it into the SSR graph lets the
+// page renderer below import its named exports.
+const articleCompiler = await createServer({ server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, logLevel: 'error', ssr: { noExternal: ['react-helmet-async'] } });
 try {
-  const { pilotSlugs, renderArticlePilot } = await articleCompiler.ssrLoadModule('/src/lib/articlePilot.tsx');
+  const { staticArticleSlugs } = await articleCompiler.ssrLoadModule('/src/lib/articlePilot.tsx');
   // Legacy records without explicit slugs are still served by BlogArticle's
   // numeric fallback. Give those existing URLs article head tags rather than
   // the homepage SPA shell; retain the renderer's image-derived canonical.
@@ -239,15 +246,19 @@ try {
         articleSection: post.category, isAccessibleForFree: true,
       },
       noscriptHtml: `<main><h1>${escapeHtml(title)}</h1><img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" style="max-width:100%;height:auto;"><p>${escapeHtml(description)}</p><p><a href="${canonical}">Read this article on Sober Helpline</a></p><p><a href="https://soberhelpline.com/book-consultation">Book a consultation</a> <a href="https://soberhelpline.com/family-squares">Join Family Squares</a></p></main>`,
+      ...(post.content && post.author ? { staticArticle: builtPosts.indexOf(post) } : {}),
     });
   }
-  for (const slug of pilotSlugs) {
-    const page = blogPostPages.find(page => page.route === `/blog/${slug}`);
-    if (!page) throw new Error(`Missing pilot metadata: ${slug}`);
-    page.initialHtml = renderArticlePilot(slug);
+  // Every article with its own slug, body and author is rendered into the first
+  // HTML response below (inside the site layout), not only the original pilot.
+  for (const slug of staticArticleSlugs()) {
+    // A slug listed twice in blogPosts yields two shells for one URL; the live
+    // page shows the first post, and so does every shell written for it.
+    for (const page of blogPostPages.filter(page => page.route === `/blog/${slug}`)) page.staticArticle = slug;
   }
-} finally {
+} catch (error) {
   await articleCompiler.close();
+  throw error;
 }
 
 const titleCaseFromRoute = (route) => route
@@ -259,17 +270,7 @@ const titleCaseFromRoute = (route) => route
   .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
   .join(' ') || 'Sober Helpline';
 
-const getRouteMetadataPages = async () => {
-  let appSource = '';
-  let metadataSource = '';
-
-  try {
-    appSource = await fs.readFile(appPath, 'utf8');
-    metadataSource = await fs.readFile(routeMetadataPath, 'utf8');
-  } catch {
-    return [];
-  }
-
+const getComponentFiles = (appSource) => {
   const componentFiles = new Map();
 
   for (const [, component, pageFile] of appSource.matchAll(/import\s+([A-Za-z0-9_]+)\s+from\s+["']\.\/pages\/([^"']+)["']/g)) {
@@ -285,6 +286,21 @@ const getRouteMetadataPages = async () => {
       componentFiles.set(alias, componentFiles.get(target));
     }
   }
+  return componentFiles;
+};
+
+const getRouteMetadataPages = async () => {
+  let appSource = '';
+  let metadataSource = '';
+
+  try {
+    appSource = await fs.readFile(appPath, 'utf8');
+    metadataSource = await fs.readFile(routeMetadataPath, 'utf8');
+  } catch {
+    return [];
+  }
+
+  const componentFiles = getComponentFiles(appSource);
 
   const metadataByRoute = new Map();
   for (const [, route, block] of metadataSource.matchAll(/['"]([^'"]+)['"]:\s*\{([\s\S]*?)\n\s*\}/g)) {
@@ -329,6 +345,7 @@ const getRouteMetadataPages = async () => {
 
     pages.push({
       route,
+      pageFile,
       canonicalPath: canonicalRouteAliases.get(route),
       noIndex: excludedSitemapRoutes.has(route) || route.startsWith('/subscription/'),
       title,
@@ -363,6 +380,125 @@ const allPrerenderPages = [
   ...legacyBlogAliasPages,
 ];
 
+// ---------------------------------------------------------------------------
+// Full page text in the first HTML response.
+// Search and AI crawlers that do not run JavaScript (GPTBot, ClaudeBot,
+// PerplexityBot, and Google's first pass) otherwise see only a short noscript
+// summary. Each public, indexable page is rendered once here as a signed-out
+// visitor sees it, inside the site layout. React's createRoot replaces it when
+// the app starts (no hydration), and the app shows this same markup while the
+// page's code loads (src/lib/prerenderedMain.ts), so the swap is quiet.
+// Anything that fails, renders too little, or asks for noindex keeps the old
+// noscript shell. Only routes listed in the sitemap (plus articles) qualify.
+// ---------------------------------------------------------------------------
+const STATIC_BODY_MIN_WORDS = 80;
+const STATIC_BODY_EXCLUDED_ROUTES = new Set(['/next-step']);
+const sitemapPaths = new Set(
+  [...(await fs.readFile(path.join(distDir, 'sitemap.xml'), 'utf8').catch(() => '')).matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map(([, loc]) => { try { return new URL(loc.trim()).pathname.replace(/\/+$/, '') || '/'; } catch { return ''; } })
+    .filter(Boolean),
+);
+const routeComponentFiles = new Map();
+for (const [, route, component] of appSourceForAliases.matchAll(/<Route\s+path="([^"]+)"\s+element=\{<([A-Za-z0-9_]+)/g)) {
+  const pageFile = getComponentFiles(appSourceForAliases).get(component);
+  if (pageFile && !routeComponentFiles.has(route)) routeComponentFiles.set(route, pageFile);
+}
+const builtAssets = await readDistAssets();
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const builtChunkFor = (pageFile) => {
+  const name = path.basename(pageFile || '');
+  const pattern = new RegExp(`^${escapeRegExp(name)}-[A-Za-z0-9_-]{8}\\.js$`);
+  return name ? builtAssets.find((file) => pattern.test(file)) : undefined;
+};
+const resolveSourceAsset = async (assetPath) => {
+  const sourceFile = assetPath.startsWith('/@fs/') ? assetPath.slice(4) : path.join(root, assetPath);
+  const { name, ext } = path.parse(sourceFile);
+  const pattern = new RegExp(`^${escapeRegExp(name)}-[A-Za-z0-9_-]{8}${escapeRegExp(ext)}$`);
+  const emitted = builtAssets.find((file) => pattern.test(file));
+  if (emitted) return `/assets/${emitted}`;
+  // Vite inlines assets under 4 KB into the bundle; do the same here.
+  const bytes = await fs.readFile(sourceFile);
+  if (bytes.length > 4096) throw new Error(`Built asset not found for ${assetPath}`);
+  const mime = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.avif': 'image/avif' }[ext.toLowerCase()];
+  if (!mime) throw new Error(`Unsupported inline asset ${assetPath}`);
+  return `data:${mime};base64,${bytes.toString('base64')}`;
+};
+const withBuiltAssetUrls = async (html) => {
+  const found = [...new Set([...html.matchAll(/\/(?:src|@fs)\/[^"'\s(),?#]+\.[A-Za-z0-9]+/g)].map(([match]) => match))];
+  let output = html;
+  for (const assetPath of found) {
+    const builtUrl = await resolveSourceAsset(assetPath);
+    output = output.split(assetPath).join(builtUrl);
+  }
+  return output;
+};
+const visibleWordCount = (html) => html
+  .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&[a-z#0-9]+;/gi, ' ')
+  .split(/\s+/)
+  .filter((word) => /[A-Za-z0-9]/.test(word)).length;
+
+try {
+  const { renderPublicPage, renderArticlePage } = await articleCompiler.ssrLoadModule('/src/lib/publicPagePrerender.tsx');
+  let rendered = 0;
+  for (const page of allPrerenderPages) {
+    if (page.noIndex || page.initialHtml || STATIC_BODY_EXCLUDED_ROUTES.has(page.route)) continue;
+    const pageFile = page.staticArticle !== undefined ? 'BlogArticle' : (page.pageFile ?? routeComponentFiles.get(page.route));
+    const isArticle = page.staticArticle !== undefined;
+    if (!isArticle && (!pageFile || !sitemapPaths.has(page.route))) continue;
+    const quietConsoleError = console.error;
+    // Server rendering warns about layout effects and similar browser-only
+    // hooks; those warnings are expected here and would bury real output.
+    console.error = () => {};
+    let result;
+    try {
+      result = isArticle
+        ? renderArticlePage(page.route, page.staticArticle)
+        : renderPublicPage(page.route, (await articleCompiler.ssrLoadModule(`/src/pages/${pageFile}.tsx`)).default, page.routePattern);
+    } catch (error) {
+      console.error = quietConsoleError;
+      console.warn(`Static body skipped for ${page.route}: ${String(error?.message || error).split('\n')[0]}`);
+      continue;
+    } finally {
+      console.error = quietConsoleError;
+    }
+    if (/name="robots"[^>]*noindex|noindex[^>]*name="robots"/i.test(result.meta)) continue;
+    const mainHtml = result.html.match(/<main id="main-content"[^>]*>([\s\S]*)<\/main>/)?.[1] ?? '';
+    const words = visibleWordCount(mainHtml);
+    if (words < STATIC_BODY_MIN_WORDS) {
+      console.warn(`Static body skipped for ${page.route}: only ${words} words before data loads`);
+      continue;
+    }
+    try {
+      page.initialHtml = await withBuiltAssetUrls(result.html);
+    } catch (error) {
+      console.warn(`Static body skipped for ${page.route}: ${error.message}`);
+      continue;
+    }
+    page.helmetScripts = result.scripts;
+    page.pageChunk = builtChunkFor(pageFile);
+    rendered += 1;
+  }
+  console.log(`Rendered full page text for ${rendered} public pages`);
+} finally {
+  await articleCompiler.close();
+}
+
+// Helmet's JSON-LD for the page (FAQ, Person, Service, breadcrumbs). Marked
+// data-rh so the live app replaces rather than duplicates it. A static schema
+// of the same type from seo-routes is dropped in favour of the page's own.
+const jsonLdTypes = (json) => {
+  try {
+    const parsed = JSON.parse(json);
+    const nodes = [parsed, ...(Array.isArray(parsed?.['@graph']) ? parsed['@graph'] : [])];
+    return nodes.flatMap((node) => [].concat(node?.['@type'] ?? []));
+  } catch {
+    return [];
+  }
+};
+const helmetJsonLd = (page) => [...(page.helmetScripts || '').matchAll(/<script\b[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)];
+
 const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/og-image.png`;
 
 const socialImageTags = (page) => {
@@ -383,7 +519,16 @@ const articleTags = (page) => page.ogType === 'article' ? `
     ${page.author ? `<meta property="article:author" content="${escapeHtml(page.author)}" data-rh="true">` : ''}
     ${page.section ? `<meta property="article:section" content="${escapeHtml(page.section)}" data-rh="true">` : ''}` : '';
 
-const jsonLdTags = (page) => page.jsonLd
+const jsonLdTags = (page) => {
+  const helmetScripts = helmetJsonLd(page);
+  const helmetTypes = new Set(helmetScripts.flatMap(([, json]) => jsonLdTypes(json)));
+  const ownTag = page.jsonLd && !helmetTypes.has(page.jsonLd['@type']) ? staticJsonLdTag(page) : '';
+  const pageTags = helmetScripts.map(([tag]) => `\n    ${tag.replace(/<\/script>$/, '').replace(/<(?=\/script)/gi, '\\u003c')}</script>`).join('');
+  return `${ownTag}${pageTags}`;
+};
+const pageChunkPreload = (page) => page.pageChunk ? `\n    <link rel="modulepreload" crossorigin href="/assets/${page.pageChunk}">` : '';
+
+const staticJsonLdTag = (page) => page.jsonLd
   ? `\n    <script type="application/ld+json"${page.jsonLd['@type'] === 'Article' ? ' data-schema="article"' : ''}${page.jsonLd['@type'] === 'Service' && /^\/(?:oregon|washington|idaho|california|nevada|arizona|utah)-family-support$/.test(page.route) ? ' data-rh="true"' : ''}>${JSON.stringify(page.jsonLd).replaceAll('<', '\\u003c')}</script>`
   : '';
 
@@ -474,10 +619,10 @@ for (const page of allPrerenderPages) {
     .replace(/<meta property="og:description" content="[^"]*"\s*\/?>(?![\s\S]*<meta property="og:description")/, `<meta property="og:description" content="${escapeHtml(renderedDescription)}" data-rh="true">`)
     .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>(?![\s\S]*<meta name="twitter:title")/, `<meta name="twitter:title" content="${escapeHtml(renderedTitle)}" data-rh="true">`)
     .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>(?![\s\S]*<meta name="twitter:description")/, `<meta name="twitter:description" content="${escapeHtml(renderedDescription)}" data-rh="true">`)
-    .replace('</head>', `    <link rel="canonical" href="${canonicalUrl}" data-rh="true">${socialImageTags(page)}${articleTags(page)}${jsonLdTags(page)}\n</head>`)
+    .replace('</head>', `    <link rel="canonical" href="${canonicalUrl}" data-rh="true">${socialImageTags(page)}${articleTags(page)}${jsonLdTags(page)}${pageChunkPreload(page)}\n</head>`)
     .replace('</body>', page.initialHtml ? '</body>' : `<noscript>${page.noscriptHtml}</noscript></body>`);
   if (page.initialHtml) {
-    if (!html.includes('<div id="root"></div>')) throw new Error('Missing empty root for article pilot');
+    if (!html.includes('<div id="root"></div>')) throw new Error(`Missing empty root for ${page.route}`);
     // React's existing createRoot replaces this public initial content on mount;
     // do not append a second article or a hidden/noscript duplicate.
     html = html.replace('<div id="root"></div>', `<div id="root">${page.initialHtml}</div>`);

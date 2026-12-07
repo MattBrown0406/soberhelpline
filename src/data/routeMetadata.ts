@@ -96,6 +96,10 @@ export const routeMetadata: Record<string, RouteMetadata> = {
     title: 'Family Readiness Intensive for Intervention Planning | Sober Helpline',
     description: 'A focused intervention readiness strategy session for families who need clarity before moving into a professional intervention with Freedom Interventions.',
   },
+  '/addiction-intervention-western-us': {
+    title: 'Addiction Intervention Help for Western U.S. Families | Sober Helpline',
+    description: 'Intervention planning for families in Washington, Oregon, California, Idaho, Nevada, Arizona, Utah, Colorado and New Mexico, led by a certified interventionist.',
+  },
   '/intervention-help': {
     title: 'Intervention Help for Families | Sober Helpline',
     description: 'Not sure if your family needs a professional intervention? Learn the warning signs, next steps, and how Sober Helpline connects families with Freedom Interventions.',

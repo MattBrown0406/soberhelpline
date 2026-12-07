@@ -6,6 +6,8 @@ interface ToolBrandHeaderProps {
   clinicalNote?: string;
   className?: string;
   headingAs?: "h1" | "h3";
+  /** Compact look only: use "h1" when this strip is the page's own title. */
+  compactHeadingTag?: "h1" | "h3";
 }
 
 // Two looks, one component:
@@ -14,7 +16,7 @@ interface ToolBrandHeaderProps {
 //   paper;
 // - inside a card or an embedded assessment (the default, h3): the compact
 //   branded strip it has always been.
-export default function ToolBrandHeader({ title, subtitle, clinicalNote, className = "", headingAs: Heading = "h3" }: ToolBrandHeaderProps) {
+export default function ToolBrandHeader({ title, subtitle, clinicalNote, className = "", headingAs: Heading = "h3", compactHeadingTag: CompactHeading = "h3" }: ToolBrandHeaderProps) {
   if (Heading === "h1") {
     return (
       <div
@@ -46,7 +48,7 @@ export default function ToolBrandHeader({ title, subtitle, clinicalNote, classNa
       <div className="flex items-start gap-4">
         <img src={logoImg} alt="Sober Helpline" className="h-14 w-auto object-contain flex-shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
-          <h3 className="text-lg font-semibold text-foreground leading-snug">{title}</h3>
+          <CompactHeading className="text-lg font-semibold text-foreground leading-snug">{title}</CompactHeading>
           <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{subtitle}</p>
           {clinicalNote && (
             <p className="text-xs text-muted-foreground/80 mt-2 italic border-t border-border/40 pt-2 leading-relaxed">{clinicalNote}</p>

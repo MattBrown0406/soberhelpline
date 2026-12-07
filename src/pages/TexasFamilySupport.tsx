@@ -5,6 +5,7 @@ import WhatsAppLink from "@/components/WhatsAppLink";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import SEOHead from "@/components/SEOHead";
 import FamilyProofStrip from "@/components/FamilyProofStrip";
+import InterventionHelpCallout from "@/components/InterventionHelpCallout";
 
 const faqItems = [
   {
@@ -102,7 +103,6 @@ export default function TexasFamilySupport() {
                 </Button>
               </a>
             <WhatsAppLink source="texas_cta_1" variant="button" />
-            <WhatsAppLink source="texas_cta_1" variant="button" className="" />
             </div>
           </div>
         </section>
@@ -301,10 +301,11 @@ export default function TexasFamilySupport() {
                 </Button>
               </a>
             <WhatsAppLink source="texas_cta_2" variant="button" />
-            <WhatsAppLink source="texas_cta_2" variant="button" className="" />
             </div>
           </div>
         </section>
+
+        <InterventionHelpCallout place="Texas" state="Texas" />
 
       </div>
     </>
