@@ -1,6 +1,15 @@
-// Spine hub retired. This helper is kept as a no-op so existing callers
-// (lead-magnet-signup, process-consultation-booking, public-register-monday-zoom)
-// continue to build and run without change. Events are no longer forwarded.
+// Ecosystem Spine hub: sends each lead to the shared contact hub (which syncs HubSpot and
+// Mailchimp) the moment it happens. Callers: lead-magnet-signup, process-consultation-booking,
+// public-register-monday-zoom.
+//
+// It sends directly instead of through a queue table and scheduled job (both were retired in
+// July), so nothing depends on a Vault secret or a cron job. The send runs in the background
+// (EdgeRuntime.waitUntil) so the visitor never waits on it, retries once on a network error or
+// a 5xx, and never throws into the caller.
+//
+// Needs the secret HUB_INGEST_KEY (Lovable: Cloud → Secrets). HUB_INGEST_URL is optional.
+// If the key is missing the hub turns the request away and records "missing key" for
+// property "soberhelpline", which is how to tell from the hub's side.
 
 export type SpineEventName =
   | "assessment_completed"
@@ -37,11 +46,56 @@ export interface SpinePayload {
 }
 
 /** No-op: spine hub retired. Always returns true so callers treat it as success. */
+const HUB_URL_DEFAULT = "https://jputymrlujnpwhsmhxnm.supabase.co/functions/v1/ingest";
+const HUB_TIMEOUT_MS = 8_000;
+
+async function postToHub(body: Record<string, unknown>): Promise<void> {
+  const url = Deno.env.get("HUB_INGEST_URL") || HUB_URL_DEFAULT;
+  const key = Deno.env.get("HUB_INGEST_KEY") ?? "";
+  if (!key) console.error("[spine] HUB_INGEST_KEY is not set: the hub will refuse this lead");
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(HUB_TIMEOUT_MS),
+      });
+      if (resp.ok) return;
+      const text = await resp.text().catch(() => "");
+      console.error(`[spine] hub answered ${resp.status}: ${text.slice(0, 300)}`);
+      if (resp.status < 500) return; // a 4xx won't change on retry
+    } catch (err) {
+      console.error("[spine] hub unreachable:", err instanceof Error ? err.message : err);
+    }
+  }
+}
+
+/**
+ * Send one event to the hub. Returns true once the send is started (it finishes in the
+ * background). Never throws.
+ */
 export async function enqueueSpineEvent(
-  _event_name: SpineEventName,
-  _payload: Omit<SpinePayload, "property"> & { property?: "soberhelpline" },
+  event_name: SpineEventName,
+  payload: Omit<SpinePayload, "property"> & { property?: "soberhelpline" },
 ): Promise<boolean> {
-  return true;
+  try {
+    const body = {
+      event: event_name,
+      occurred_at: new Date().toISOString(),
+      ...payload,
+      property: "soberhelpline",
+    };
+    const job = postToHub(body).catch(() => {});
+    // deno-lint-ignore no-explicit-any
+    const runtime = (globalThis as any).EdgeRuntime;
+    if (runtime?.waitUntil) runtime.waitUntil(job);
+    else await job;
+    return true;
+  } catch (err) {
+    console.error("[spine] send exception:", err instanceof Error ? err.message : err);
+    return false;
+  }
 }
 
 /** Convenience: pull utm_* fields from an arbitrary object. */
