@@ -17,7 +17,7 @@ export default function InterventionHelpCallout({ place, state }: { place: strin
           Considering an intervention in {place}?
         </h2>
         <p className="mt-4 text-muted-foreground">
-          If your loved one keeps refusing treatment, you can start planning an intervention by phone or video with Matt Brown, a certified interventionist with more than 20 years of experience. The <Link to="/family-readiness-intensive" className={linkClass}>Family Readiness Intensive</Link> helps your family decide whether a formal intervention is the right step and what to do first.
+          If your loved one keeps refusing treatment, you can start planning an intervention by phone or video with Matt Brown, a Certified Intervention Professional (CIP) with more than 20 years of experience. The <Link to="/family-readiness-intensive" className={linkClass}>Family Readiness Intensive</Link> helps your family decide whether a formal intervention is the right step and what to do first.
         </p>
         <p className="mt-4 text-muted-foreground">
           In-person interventions are arranged through{" "}

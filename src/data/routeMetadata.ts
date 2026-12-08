@@ -13,8 +13,8 @@ export const routeMetadata: Record<string, RouteMetadata> = {
     description: 'Get help with ReferralFit sign-in, workspaces, referrals, case files, billing, and technical issues. Contact support by email or phone.',
   },
   '/': {
-    title: 'Family Addiction Support & Education | Sober Helpline',
-    description: 'Free education, support, and ethical resources for families affected by addiction. Recovery Roadmap, coaching, and a community that understands.',
+    title: 'Addiction Help for Families & Interventions | Sober Helpline',
+    description: 'Help for families when someone they love has an addiction: a free Monday meeting, private coaching, and intervention planning with a certified interventionist.',
   },
   '/roadmap': {
     title: 'Recovery Roadmap — 8-Stage Family Guide | Sober Helpline',

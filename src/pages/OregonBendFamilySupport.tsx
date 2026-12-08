@@ -220,7 +220,7 @@ export default function OregonBendFamilySupport() {
                       Free Family Squares Zoom
                     </h2>
                     <p className="text-muted-foreground text-sm mb-4">
-                      Bend families join every Monday for free support with certified interventionist Matt Brown. 
+                      Bend families join every Monday for free support with Matt Brown, a Certified Intervention Professional (CIP). 
                       No agenda. No treatment center referrals. Just real help.
                     </p>
                     <ul className="space-y-2 mb-4">

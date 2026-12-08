@@ -125,8 +125,8 @@ const Index = () => {
     <>
       <LeadMagnetPopup />
       <SEOHead
-        title="Crisis Family Addiction Help | Sober Helpline"
-        description="Urgent help for families dealing with addiction. Book a crisis family consult, get free support, and find ethical treatment options with clear, family-first guidance."
+        title="Addiction Help for Families & Interventions | Sober Helpline"
+        description="Help for families when someone they love has an addiction: a free Monday meeting, private coaching, and intervention planning with a certified interventionist."
         jsonLd={homepageSchema}
         faqItems={homepageFaqItems}
         speakableSelectors={["h1", ".hero-description", ".mission-statement"]}

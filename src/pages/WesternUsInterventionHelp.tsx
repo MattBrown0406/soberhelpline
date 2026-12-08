@@ -41,7 +41,7 @@ const faqItems = [
   {
     question: "Who leads the intervention planning?",
     answer:
-      "Matt Brown, a certified interventionist based in Oregon with more than 20 years of experience helping families of people with addiction. He leads Sober Helpline's free Monday Family Squares meeting and the private readiness planning sessions.",
+      "Matt Brown, a Certified Intervention Professional (CIP) based in Oregon with more than 20 years of experience helping families of people with addiction. He leads Sober Helpline's free Monday Family Squares meeting and the private readiness planning sessions.",
   },
   {
     question: "What does a professional interventionist do?",
@@ -126,7 +126,7 @@ export default function WesternUsInterventionHelp() {
                 Addiction intervention help for families in the western U.S.
               </h1>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                If someone you love keeps refusing help and you live in Washington, Oregon, California, Idaho, Nevada, Arizona, Utah, Colorado, or New Mexico, you can start planning an intervention today, by phone or video. Sober Helpline is led by Matt Brown, a certified interventionist based in Oregon with more than 20 years of experience working with families.
+                If someone you love keeps refusing help and you live in Washington, Oregon, California, Idaho, Nevada, Arizona, Utah, Colorado, or New Mexico, you can start planning an intervention today, by phone or video. Sober Helpline is led by Matt Brown, a Certified Intervention Professional (CIP) based in Oregon with more than 20 years of experience working with families.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Button asChild size="lg" onClick={() => trackConversionEvent("intervention_readiness_click", { source: "western_us_hero" })}>

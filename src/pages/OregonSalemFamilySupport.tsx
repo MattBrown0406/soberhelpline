@@ -220,7 +220,7 @@ export default function OregonSalemFamilySupport() {
                       Free Family Squares Zoom
                     </h2>
                     <p className="text-muted-foreground text-sm mb-4">
-                      Salem families join every Monday for free support led by certified interventionist Matt Brown. 
+                      Salem families join every Monday for free support led by Matt Brown, a Certified Intervention Professional (CIP). 
                       No treatment center names. No sales pitch. Just real guidance.
                     </p>
                     <ul className="space-y-2 mb-4">
