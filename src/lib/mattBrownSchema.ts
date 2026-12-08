@@ -22,6 +22,11 @@ export const mattBrownPersonSchema = {
   ],
   url: "https://soberhelpline.com/family-consultation",
   telephone: "+1-458-298-8008",
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: "Certified Intervention Professional (CIP)",
+    credentialCategory: "certification",
+  },
   knowsAbout: [
     "family addiction support",
     "intervention planning",

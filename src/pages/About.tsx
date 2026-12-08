@@ -12,7 +12,7 @@ export default function About() {
     <>
       <SEOHead
         title="About Sober Helpline | Free Family Support"
-        description="Sober Helpline is free family support, education, and a live Monday Family Squares meeting. Matt Brown, a certified interventionist, is the person behind it."
+        description="Sober Helpline is free family support, education, and a live Monday Family Squares meeting. Matt Brown, a certified interventionist (CIP), is the person behind it."
         personJsonLd={mattBrownPersonSchema}
         jsonLd={{
           "@context": "https://schema.org",
@@ -43,7 +43,7 @@ export default function About() {
                 <CardContent className="space-y-4 p-6">
                   <h2 className="text-2xl font-bold text-foreground">Who is behind it</h2>
                   <p className="leading-relaxed text-muted-foreground">
-                    Matt Brown is a certified interventionist and the founder of Sober Helpline. He leads the free Monday Family Squares meeting and works with families who need a calmer read on what to do next.
+                    Matt Brown is a Certified Intervention Professional (CIP) and the founder of Sober Helpline. He leads the free Monday Family Squares meeting and works with families who need a calmer read on what to do next.
                   </p>
                   <p className="leading-relaxed text-muted-foreground">
                     Sober Helpline is not a treatment center and does not sell placements.

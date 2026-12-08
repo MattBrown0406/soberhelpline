@@ -32,8 +32,8 @@ export const prerenderPages = [
   },
   {
     route: '/',
-    title: 'Family Addiction Support & Education | Sober Helpline',
-    description: 'Free education, support, and ethical resources for families affected by addiction. Recovery Roadmap, coaching, and practical next steps for families under strain.',
+    title: 'Addiction Help for Families & Interventions | Sober Helpline',
+    description: 'Help for families when someone they love has an addiction: a free Monday meeting, private coaching, and intervention planning with a certified interventionist.',
     noscriptHtml: '<main><h1>Family Addiction Support and Education</h1><p>Sober Helpline offers family support, coaching, Family Squares meetings, and practical next steps for families facing addiction.</p><p><a href="https://soberhelpline.com/family-squares">Join Family Squares</a> · <a href="https://soberhelpline.com/family-membership">Explore family membership</a> · <a href="https://soberhelpline.com/book-consultation">Book a consultation</a></p></main>'
   },
   {
