@@ -5,4 +5,7 @@ http://soberhelpline.com/* https://soberhelpline.com/:splat 301
 http://www.soberhelpline.com/* https://soberhelpline.com/:splat 301
 https://www.soberhelpline.com/* https://soberhelpline.com/:splat 301
 
+# Retired duplicate article (old id 139) merged into the FMLA guide.
+/blog/139 /blog/fmla-for-rehab-job-protection-addiction-treatment 301
+
 /* /index.html 200

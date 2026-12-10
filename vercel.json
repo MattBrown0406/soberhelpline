@@ -27,6 +27,11 @@
       "source": "/addiction-family-coaching",
       "destination": "/family-coaching",
       "permanent": true
+    },
+    {
+      "source": "/blog/139",
+      "destination": "/blog/fmla-for-rehab-job-protection-addiction-treatment",
+      "permanent": true
     }
   ],
   "rewrites": [
