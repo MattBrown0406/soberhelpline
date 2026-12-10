@@ -177,7 +177,7 @@ export default function LocationSupportPage() {
                   <Card><CardContent className="p-5">
                     <h3 className="font-semibold text-foreground">1. Free family support every Monday</h3>
                     <p className="mt-2 text-muted-foreground">
-                      <Link to="/family-squares" className={linkClass}>Family Squares</Link> is a free family meeting on Zoom every Monday at 7:00 PM Pacific. In {page.name} that is <strong className="text-foreground">{page.meetingTime}</strong>. Bring your questions, hear from families facing the same thing, or just listen.
+                      <Link to="/family-squares" className={linkClass}>Family Squares</Link> is a free family meeting on Zoom every Monday at 7:00 PM {page.country === "CA" ? "in Bend, Oregon" : "Pacific"}. In {page.name} that is <strong className="text-foreground">{page.meetingTime}</strong>. Bring your questions, hear from families facing the same thing, or just listen.
                     </p>
                   </CardContent></Card>
                 </li>

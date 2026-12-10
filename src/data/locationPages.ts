@@ -9,6 +9,21 @@
 // `metaDescription` as the first three string fields of each entry, use double
 // quotes, and never put a double quote inside those three strings.
 
+// Family Squares stays at 7:00 PM in Bend, Oregon. Most of B.C., Alberta,
+// Saskatchewan, and Manitoba use UTC−7, −6, −6, and −5 year-round,
+// while Oregon switches between UTC−8 (standard) and UTC−7 (daylight).
+export const westernCanadaMeetingTimes = [
+  { code: "BC", label: "British Columbia (most locations)", standard: "8:00 PM", daylight: "7:00 PM" },
+  { code: "AB", label: "Alberta", standard: "9:00 PM", daylight: "8:00 PM" },
+  { code: "SK", label: "Saskatchewan (most locations)", standard: "9:00 PM", daylight: "8:00 PM" },
+  { code: "MB", label: "Manitoba", standard: "10:00 PM", daylight: "9:00 PM" },
+] as const;
+
+function canadaMeetingTime(code: (typeof westernCanadaMeetingTimes)[number]["code"], qualifier = "") {
+  const { standard, daylight } = westernCanadaMeetingTimes.find((entry) => entry.code === code)!;
+  return `${standard} when Oregon is on standard time and ${daylight} when Oregon is on daylight time${qualifier}`;
+}
+
 export type LocationHub = "western-us" | "western-canada" | "us-cities";
 
 export interface LocationResource {
@@ -90,7 +105,7 @@ export const locationPages: LocationPage[] = [
     name: "British Columbia", region: "British Columbia", regionAbbr: "BC",
     h1: "Addiction intervention and family support in British Columbia",
     intro: "British Columbia has lived with a declared toxic drug public health emergency since 2016, and families across the province are carrying the weight of it, from the Lower Mainland to Vancouver Island and the Interior. Sober Helpline gives B.C. families a place to start: a free weekly family meeting on Zoom, private coaching by phone or video, and help deciding whether it is time for a professional intervention.",
-    meetingTime: "7:00 PM Pacific, the same time as B.C.",
+    meetingTime: canadaMeetingTime("BC", " (in most of B.C.)"),
     localContext: [
       "Publicly funded treatment is available, but families often meet waitlists, and many also look at private programs and recovery homes they have never heard of before.",
       "Supportive recovery homes vary widely. Ask whether a home is registered with the province and what support it actually provides before your loved one moves in.",
@@ -99,7 +114,7 @@ export const locationPages: LocationPage[] = [
     legalNote: "B.C. has expanded involuntary care under the Mental Health Act for some people with severe addiction alongside mental illness or brain injury. It applies to a narrow group, and most families still work toward a voluntary yes. Ask a physician or lawyer how it applies to your situation.",
     resources: [...bcResources, ...caBase],
     faq: [
-      { question: "Can a family in British Columbia join Family Squares?", answer: "Yes. Family Squares is a free family meeting on Zoom every Monday at 7:00 PM Pacific, which is the same clock time in B.C. Families join from anywhere with an internet connection." },
+      { question: "Can a family in British Columbia join Family Squares?", answer: `Yes. Family Squares is free on Zoom every Monday at 7:00 PM in Bend, Oregon. That's ${canadaMeetingTime("BC", " (in most of B.C.)")}.` },
       { question: "Does Sober Helpline have an office in B.C.?", answer: "No. Sober Helpline has no local offices. Family coaching and intervention planning happen by phone and video with Matt Brown, a Certified Intervention Professional based in Oregon." },
     ],
     nearby: ["/british-columbia/vancouver", "/british-columbia/victoria", "/british-columbia/surrey", "/british-columbia/kelowna", "/washington-family-support", "/washington/seattle"],
@@ -112,7 +127,7 @@ export const locationPages: LocationPage[] = [
     name: "Alberta", region: "Alberta", regionAbbr: "AB",
     h1: "Addiction intervention and family support in Alberta",
     intro: "Alberta families are watching big changes in how the province approaches addiction, with a recovery-focused system and a new law on compassionate intervention. Policy does not tell a parent or spouse what to do tonight. Sober Helpline gives Alberta families free weekly support, private coaching, and help deciding whether a professional intervention is the right step.",
-    meetingTime: "8:00 PM Mountain Time in Alberta (7:00 PM Pacific)",
+    meetingTime: canadaMeetingTime("AB"),
     localContext: [
       "Shift and rotation work, including camp jobs, can hide a drinking or drug problem for months, and then everything surfaces at once when a loved one comes home.",
       "Families in smaller centres often have to choose between waiting for a local option and travelling to Calgary, Edmonton or out of province for treatment.",
@@ -121,7 +136,7 @@ export const locationPages: LocationPage[] = [
     legalNote: "Alberta's Compassionate Intervention Act received royal assent in May 2025. It creates a process for treatment orders when someone's substance use makes them a danger to themselves or others, and it replaces the old PChAD program for youth. Check the Government of Alberta's compassionate intervention page for what is in effect now before relying on it.",
     resources: [...abResources, { name: "Government of Alberta: compassionate intervention", description: "Official information on the Compassionate Intervention Act and its current status.", url: "https://www.alberta.ca/compassionate-intervention" }, ...caBase],
     faq: [
-      { question: "What time is Family Squares in Alberta?", answer: "Family Squares is every Monday at 7:00 PM Pacific, which is 8:00 PM in Alberta all year. It is free and held on Zoom." },
+      { question: "What time is Family Squares in Alberta?", answer: `The free Monday Zoom meeting starts at ${canadaMeetingTime("AB")}.` },
       { question: "Is a compassionate intervention order the same as a family intervention?", answer: "No. A treatment order under Alberta's Compassionate Intervention Act is a legal process. A family intervention is a planned, voluntary conversation in which the family asks their loved one to accept treatment that is already arranged. Many families start with the voluntary route." },
     ],
     nearby: ["/alberta/calgary", "/alberta/edmonton", "/british-columbia-family-support", "/saskatchewan-family-support", "/montana-family-support"],
@@ -134,7 +149,7 @@ export const locationPages: LocationPage[] = [
     name: "Saskatchewan", region: "Saskatchewan", regionAbbr: "SK",
     h1: "Addiction intervention and family support in Saskatchewan",
     intro: "In Saskatchewan the distances are real. A family in a small town may be hours from a detox bed, a treatment program or even a family support meeting. Sober Helpline brings the support to you: a free weekly family meeting on Zoom, private coaching by phone or video, and help planning an intervention when your loved one keeps refusing help.",
-    meetingTime: "9:00 PM in winter and 8:00 PM in summer (Saskatchewan does not change its clocks)",
+    meetingTime: canadaMeetingTime("SK", " (in most of Saskatchewan)"),
     localContext: [
       "Rural families often have one local option or none, so they need to compare programs in Saskatoon, Regina and out of province without wasting weeks.",
       "In small communities everyone knows everyone. Many families keep quiet out of worry about what people will say, and that silence makes the problem harder to address.",
@@ -142,7 +157,7 @@ export const locationPages: LocationPage[] = [
     ],
     resources: [...skResources, ...caBase],
     faq: [
-      { question: "What time is Family Squares in Saskatchewan?", answer: "Family Squares is Monday at 7:00 PM Pacific. Because Saskatchewan does not change its clocks, that is 9:00 PM in winter and 8:00 PM in summer." },
+      { question: "What time is Family Squares in Saskatchewan?", answer: `The free Monday Zoom meeting starts at ${canadaMeetingTime("SK", " (in most of Saskatchewan)")}.` },
       { question: "We live far from any treatment program. Can you still help?", answer: "Yes. Coaching and intervention planning happen by phone and video, so distance does not matter for the planning. Part of that work is choosing a program and planning the travel before anyone talks to your loved one." },
     ],
     nearby: ["/saskatchewan/saskatoon", "/saskatchewan/regina", "/alberta-family-support", "/manitoba-family-support"],
@@ -155,7 +170,7 @@ export const locationPages: LocationPage[] = [
     name: "Manitoba", region: "Manitoba", regionAbbr: "MB",
     h1: "Addiction intervention and family support in Manitoba",
     intro: "Families in Manitoba, from Winnipeg to the North, often feel they are handling a loved one's addiction on their own. Sober Helpline gives Manitoba families a free weekly meeting with other families on Zoom, private coaching by phone or video, and help deciding whether a professional intervention is the right step.",
-    meetingTime: "9:00 PM Central Time in Manitoba (7:00 PM Pacific)",
+    meetingTime: canadaMeetingTime("MB"),
     localContext: [
       "Families from northern and rural Manitoba often depend on programs in Winnipeg, which means planning travel and time away from work before treatment starts.",
       "Methamphetamine and alcohol bring different risks, including psychosis and dangerous withdrawal. Families need a safety plan that fits the substance.",
@@ -163,7 +178,7 @@ export const locationPages: LocationPage[] = [
     ],
     resources: [...caBase],
     faq: [
-      { question: "What time is Family Squares in Manitoba?", answer: "Family Squares is every Monday at 7:00 PM Pacific, which is 9:00 PM Central Time in Manitoba. It is free and on Zoom." },
+      { question: "What time is Family Squares in Manitoba?", answer: `The free Monday Zoom meeting starts at ${canadaMeetingTime("MB")}.` },
       { question: "Can a family in Manitoba get intervention help?", answer: "Intervention planning and coaching happen by phone and video with Matt Brown. In-person interventions are arranged through Freedom Interventions; ask them directly whether they can travel to your community." },
     ],
     nearby: ["/manitoba/winnipeg", "/saskatchewan-family-support", "/minnesota/minneapolis"],
@@ -180,7 +195,7 @@ export const locationPages: LocationPage[] = [
     name: "Vancouver", region: "British Columbia", regionAbbr: "BC", regionPath: "/british-columbia-family-support",
     h1: "Addiction intervention and family support in Vancouver, B.C.",
     intro: "Vancouver families see the toxic drug crisis every day, and when it reaches your own family the public conversation stops being abstract. The questions become personal: Is my son safe tonight? Should we keep paying his rent? Is it time for an intervention? Sober Helpline helps Vancouver families answer those questions with a plan.",
-    meetingTime: "7:00 PM Pacific, the same time as Vancouver",
+    meetingTime: canadaMeetingTime("BC"),
     localContext: [
       "With a toxic and unpredictable drug supply, families need an overdose safety plan, including naloxone, while they work on getting their loved one into treatment.",
       "Families in Metro Vancouver often have more options than the rest of the province, but sorting public programs, private programs and recovery homes takes time they do not have.",
@@ -188,7 +203,7 @@ export const locationPages: LocationPage[] = [
     ],
     resources: [...bcResources, ...caBase],
     faq: [
-      { question: "Can Vancouver families join the free family meeting?", answer: "Yes. Family Squares meets on Zoom every Monday at 7:00 PM Pacific, which is the same time in Vancouver. It is free and open to any family member." },
+      { question: "Can Vancouver families join the free family meeting?", answer: `Yes. Family Squares is free and open to any family member. On Mondays in Vancouver, it starts at ${canadaMeetingTime("BC")}.` },
       { question: "Does Sober Helpline do interventions in Vancouver?", answer: "Planning and coaching happen by phone and video. In-person interventions are arranged through Freedom Interventions; ask them whether they can travel to Vancouver for your family." },
     ],
     nearby: ["/british-columbia/surrey", "/british-columbia/victoria", "/british-columbia/kelowna", "/washington/seattle", "/washington/bellevue"],
@@ -201,7 +216,7 @@ export const locationPages: LocationPage[] = [
     name: "Victoria", region: "British Columbia", regionAbbr: "BC", regionPath: "/british-columbia-family-support",
     h1: "Addiction intervention and family support in Victoria, B.C.",
     intro: "On Vancouver Island, a family's options can depend on a ferry schedule. When a loved one needs detox or treatment that is not available on the Island, the family has to plan travel as well as the conversation. Sober Helpline helps Victoria families build that plan from start to finish.",
-    meetingTime: "7:00 PM Pacific, the same time as Victoria",
+    meetingTime: canadaMeetingTime("BC"),
     localContext: [
       "Families on the Island often weigh a local program against one on the mainland. The right choice depends on level of care, not just distance.",
       "Victoria has many retirees and older adults. Alcohol problems in later life are easy to miss and can be complicated by medications.",
@@ -210,7 +225,7 @@ export const locationPages: LocationPage[] = [
     resources: [...bcResources, ...caBase],
     faq: [
       { question: "We live on Vancouver Island. Can we still get coaching?", answer: "Yes. All coaching and intervention planning happen by phone and video, so the Island is no barrier." },
-      { question: "What time is the Monday family meeting in Victoria?", answer: "Family Squares is Monday at 7:00 PM Pacific, which is the same time in Victoria. It is free and on Zoom." },
+      { question: "What time is the Monday family meeting in Victoria?", answer: `The free Monday Zoom meeting starts at ${canadaMeetingTime("BC")}.` },
     ],
     nearby: ["/british-columbia/vancouver", "/british-columbia/surrey", "/washington/seattle", "/washington/olympia"],
   },
@@ -222,7 +237,7 @@ export const locationPages: LocationPage[] = [
     name: "Surrey", region: "British Columbia", regionAbbr: "BC", regionPath: "/british-columbia-family-support",
     h1: "Addiction intervention and family support in Surrey, B.C.",
     intro: "Surrey is one of the fastest-growing cities in Canada, and many families here live in multigenerational homes where parents, grandparents and siblings all have a say. When addiction enters a family like that, everyone has an opinion and nobody has a plan. Sober Helpline helps Surrey families get on the same page first.",
-    meetingTime: "7:00 PM Pacific, the same time as Surrey",
+    meetingTime: canadaMeetingTime("BC"),
     localContext: [
       "When several generations share a home, enabling can come from many directions at once: money from one person, a place to sleep from another, excuses from a third.",
       "Some families worry about what the community will think, so they keep the problem private for years. Getting support does not mean telling everyone.",
@@ -243,7 +258,7 @@ export const locationPages: LocationPage[] = [
     name: "Kelowna", region: "British Columbia", regionAbbr: "BC", regionPath: "/british-columbia-family-support",
     h1: "Addiction intervention and family support in Kelowna, B.C.",
     intro: "The Okanagan has a large number of private treatment programs and recovery homes, and families in Kelowna are often surrounded by options without a clear way to judge them. Sober Helpline helps Okanagan families slow down, ask the right questions and choose a plan, including an intervention when a loved one keeps saying no.",
-    meetingTime: "7:00 PM Pacific, the same time as Kelowna",
+    meetingTime: canadaMeetingTime("BC"),
     localContext: [
       "More options means more marketing. Ask any program or recovery home how it is licensed or registered, who provides clinical care, and what happens after discharge.",
       "Tourism and seasonal work can make heavy drinking look normal until it clearly is not.",
@@ -252,7 +267,7 @@ export const locationPages: LocationPage[] = [
     resources: [...bcResources, ...caBase],
     faq: [
       { question: "How do we know if a recovery home in Kelowna is any good?", answer: "Ask whether it is registered with the province, what support staff provide, whether residents are drug tested, and how it handles relapse. Our guide on questions to ask a treatment center covers the rest." },
-      { question: "Can we start with free support?", answer: "Yes. Family Squares is free every Monday at 7:00 PM Pacific on Zoom." },
+      { question: "Can we start with free support?", answer: `Yes. Family Squares is free every Monday on Zoom. In Kelowna it starts at ${canadaMeetingTime("BC")}.` },
     ],
     nearby: ["/british-columbia/vancouver", "/british-columbia/surrey", "/alberta/calgary", "/washington/spokane"],
   },
@@ -264,7 +279,7 @@ export const locationPages: LocationPage[] = [
     name: "Calgary", region: "Alberta", regionAbbr: "AB", regionPath: "/alberta-family-support",
     h1: "Addiction intervention and family support in Calgary, Alberta",
     intro: "Many Calgary families describe the same thing: a loved one who is successful at work and falling apart at home. High incomes and demanding jobs can keep an addiction hidden for a long time. Sober Helpline helps Calgary families see the pattern clearly, stop the enabling, and plan an intervention when it is time.",
-    meetingTime: "8:00 PM Mountain Time in Calgary (7:00 PM Pacific)",
+    meetingTime: canadaMeetingTime("AB"),
     localContext: [
       "Energy-sector and rotation schedules can mean weeks of normal followed by days of chaos. Families need a plan for both.",
       "When a loved one earns good money, the usual consequences come late. Families have to decide which consequences they will stop absorbing.",
@@ -272,7 +287,7 @@ export const locationPages: LocationPage[] = [
     ],
     resources: [...abResources, ...caBase],
     faq: [
-      { question: "What time is Family Squares in Calgary?", answer: "Monday at 8:00 PM Mountain Time, which is 7:00 PM Pacific. It is free and on Zoom." },
+      { question: "What time is Family Squares in Calgary?", answer: `The free Monday Zoom meeting starts at ${canadaMeetingTime("AB")}.` },
       { question: "My husband still works every day. Is an intervention too much?", answer: "Not necessarily. Many people with a serious addiction keep working. The Family Readiness Intensive helps you decide whether a formal intervention fits or whether another step comes first." },
     ],
     nearby: ["/alberta/edmonton", "/british-columbia/kelowna", "/montana/billings", "/british-columbia/vancouver"],
@@ -285,7 +300,7 @@ export const locationPages: LocationPage[] = [
     name: "Edmonton", region: "Alberta", regionAbbr: "AB", regionPath: "/alberta-family-support",
     h1: "Addiction intervention and family support in Edmonton, Alberta",
     intro: "Edmonton is the gateway for families from across northern Alberta and beyond. When a loved one in a camp town or a small community needs help, the plan often runs through Edmonton. Sober Helpline helps families build that plan by phone or video, whether they live in the city or hours away.",
-    meetingTime: "8:00 PM Mountain Time in Edmonton (7:00 PM Pacific)",
+    meetingTime: canadaMeetingTime("AB"),
     localContext: [
       "Families often coordinate from a distance, with a loved one working or living far from home. Coaching covers how to set boundaries and plan treatment when you cannot be there in person.",
       "Long winters, isolation and shift work all come up when families describe how drinking escalated.",
@@ -306,7 +321,7 @@ export const locationPages: LocationPage[] = [
     name: "Saskatoon", region: "Saskatchewan", regionAbbr: "SK", regionPath: "/saskatchewan-family-support",
     h1: "Addiction intervention and family support in Saskatoon, Saskatchewan",
     intro: "Saskatoon families often carry two jobs at once: dealing with a loved one's addiction and holding the rest of the family together. Sober Helpline gives you a free weekly meeting with families who understand, private coaching when you need a plan, and help deciding whether an intervention is the right step.",
-    meetingTime: "9:00 PM in winter and 8:00 PM in summer in Saskatoon (7:00 PM Pacific)",
+    meetingTime: canadaMeetingTime("SK"),
     localContext: [
       "University students and young adults new to the city can slide into heavy use with nobody close enough to notice.",
       "Families from surrounding rural areas often travel into Saskatoon for services and need a plan that works from home.",
@@ -314,7 +329,7 @@ export const locationPages: LocationPage[] = [
     ],
     resources: [...skResources, ...caBase],
     faq: [
-      { question: "What time is Family Squares in Saskatoon?", answer: "Monday at 7:00 PM Pacific, which is 9:00 PM in winter and 8:00 PM in summer in Saskatoon, because Saskatchewan does not change its clocks." },
+      { question: "What time is Family Squares in Saskatoon?", answer: `The free Monday Zoom meeting starts at ${canadaMeetingTime("SK")}.` },
       { question: "Is the meeting free?", answer: "Yes. Family Squares is free and does not require a membership." },
     ],
     nearby: ["/saskatchewan/regina", "/alberta/edmonton", "/saskatchewan-family-support"],
@@ -327,7 +342,7 @@ export const locationPages: LocationPage[] = [
     name: "Regina", region: "Saskatchewan", regionAbbr: "SK", regionPath: "/saskatchewan-family-support",
     h1: "Addiction intervention and family support in Regina, Saskatchewan",
     intro: "When addiction hits a family in Regina, people often do not know who to call first. Sober Helpline is a starting point: a free family meeting every Monday on Zoom, private coaching to build a plan, and intervention planning when your loved one keeps refusing help.",
-    meetingTime: "9:00 PM in winter and 8:00 PM in summer in Regina (7:00 PM Pacific)",
+    meetingTime: canadaMeetingTime("SK"),
     localContext: [
       "Families in southern Saskatchewan often compare programs in Regina, Saskatoon and out of province, and need help choosing the right level of care.",
       "A government or office job can make a drinking problem easy to hide until it affects work.",
@@ -336,7 +351,7 @@ export const locationPages: LocationPage[] = [
     resources: [...skResources, ...caBase],
     faq: [
       { question: "Can we get help without anyone in town knowing?", answer: "Yes. Coaching is private and by phone or video. Family Squares is on Zoom and you can listen without speaking." },
-      { question: "What time is Family Squares in Regina?", answer: "Monday at 7:00 PM Pacific: 9:00 PM in winter and 8:00 PM in summer in Regina." },
+      { question: "What time is Family Squares in Regina?", answer: `The free Monday Zoom meeting starts at ${canadaMeetingTime("SK")}.` },
     ],
     nearby: ["/saskatchewan/saskatoon", "/manitoba/winnipeg", "/saskatchewan-family-support"],
   },
@@ -348,7 +363,7 @@ export const locationPages: LocationPage[] = [
     name: "Winnipeg", region: "Manitoba", regionAbbr: "MB", regionPath: "/manitoba-family-support",
     h1: "Addiction intervention and family support in Winnipeg, Manitoba",
     intro: "Winnipeg families dealing with meth, alcohol or opioids often say the hardest part is not knowing what to do between crises. Sober Helpline helps with that in-between time: a free weekly family meeting on Zoom, private coaching to set boundaries that hold, and intervention planning when it is time.",
-    meetingTime: "9:00 PM Central Time in Winnipeg (7:00 PM Pacific)",
+    meetingTime: canadaMeetingTime("MB"),
     localContext: [
       "Meth-related psychosis and aggression are frightening for families. Safety comes first, and coaching covers when to call 911 and when to step back.",
       "Winnipeg is the hub for families across Manitoba and northwestern Ontario, so many families are planning from a distance.",
@@ -356,7 +371,7 @@ export const locationPages: LocationPage[] = [
     ],
     resources: [...caBase],
     faq: [
-      { question: "What time is Family Squares in Winnipeg?", answer: "Monday at 9:00 PM Central Time, which is 7:00 PM Pacific." },
+      { question: "What time is Family Squares in Winnipeg?", answer: `The free Monday Zoom meeting starts at ${canadaMeetingTime("MB")}.` },
       { question: "My loved one has been violent while using. Should we do an intervention?", answer: "Safety comes first. If anyone is in danger, call 911. A professional interventionist will assess safety risks before recommending any family conversation." },
     ],
     nearby: ["/saskatchewan/regina", "/minnesota/minneapolis", "/manitoba-family-support"],

@@ -7,24 +7,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { trackConversionEvent, trackPhoneClick } from "@/lib/conversionTracking";
 import { freedomBridgeUrl } from "@/lib/freedomBridge";
 import { mattBrownPersonSchema } from "@/lib/mattBrownSchema";
-import { citiesInRegion, locationPagesForHub } from "@/data/locationPages";
+import { citiesInRegion, locationPagesForHub, westernCanadaMeetingTimes } from "@/data/locationPages";
 
 const PAGE_URL = "https://soberhelpline.com/addiction-intervention-western-canada";
 
 const provinces = locationPagesForHub("western-canada").filter((page) => page.kind === "region");
 
-const meetingTimes = [
-  ["British Columbia", "7:00 PM"],
-  ["Alberta", "8:00 PM"],
-  ["Saskatchewan", "9:00 PM in winter, 8:00 PM in summer"],
-  ["Manitoba", "9:00 PM"],
-];
-
 const faqItems = [
   {
     question: "Can Canadian families use Sober Helpline?",
     answer:
-      "Yes. Family Squares is a free family meeting on Zoom every Monday at 7:00 PM Pacific, and families join from British Columbia, Alberta, Saskatchewan and Manitoba. Private coaching and intervention planning happen by phone and video.",
+      "Yes. Family Squares is a free family meeting on Zoom every Monday at 7:00 PM in Bend, Oregon, and families join from British Columbia, Alberta, Saskatchewan and Manitoba. Private coaching and intervention planning happen by phone and video.",
   },
   {
     question: "Who leads the coaching and intervention planning?",
@@ -130,23 +123,28 @@ export default function WesternCanadaInterventionHelp() {
 
             <section className="mt-12" aria-labelledby="times">
               <h2 id="times" className="text-2xl font-bold text-foreground md:text-3xl">Family Squares meeting time in your province</h2>
-              <p className="mt-3 text-muted-foreground">Family Squares meets every Monday at 7:00 PM Pacific on Zoom. It is free and you can listen without speaking.</p>
+              <p className="mt-3 text-muted-foreground">Family Squares meets every Monday at 7:00 PM in Bend, Oregon on Zoom. It is free and you can listen without speaking.</p>
+              <p className="mt-2 text-sm text-muted-foreground">The local start time changes when Oregon changes its clocks. Use the standard-time column from Oregon’s November clock change to its March clock change.</p>
               <table className="mt-5 w-full text-left text-sm">
+                <caption className="sr-only">Local Monday start times for Family Squares</caption>
                 <thead>
                   <tr className="border-b border-border">
                     <th scope="col" className="py-2 pr-4 font-semibold text-foreground">Province</th>
-                    <th scope="col" className="py-2 font-semibold text-foreground">Local time on Monday</th>
+                    <th scope="col" className="py-2 pr-2 font-semibold text-foreground">Oregon standard time</th>
+                    <th scope="col" className="py-2 font-semibold text-foreground">Oregon daylight time</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {meetingTimes.map(([province, time]) => (
-                    <tr key={province} className="border-b border-border/60">
-                      <td className="py-2 pr-4 text-foreground">{province}</td>
-                      <td className="py-2 text-muted-foreground">{time}</td>
+                  {westernCanadaMeetingTimes.map(({ code, label, standard, daylight }) => (
+                    <tr key={code} className="border-b border-border/60">
+                      <th scope="row" className="py-2 pr-3 font-medium text-foreground">{label}</th>
+                      <td className="whitespace-nowrap py-2 pr-2 text-muted-foreground">{standard}</td>
+                      <td className="whitespace-nowrap py-2 text-muted-foreground">{daylight}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+              <p className="mt-3 text-sm text-muted-foreground">Some communities in B.C. and Saskatchewan follow a different time zone. If yours does, convert from 7:00 PM in Bend, Oregon.</p>
             </section>
 
             <section className="mt-12" aria-labelledby="provinces">
