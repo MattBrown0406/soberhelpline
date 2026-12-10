@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Add the December 9 repeat-rehab insurance article as 219 with a hosted no-text photo, all six FAQs, available suggested links and listing entries; 242 article renders pass, desktop/phone card navigation, photos, FAQs, links and width checks pass without page errors, and build OK. Publication authorized and ready to request; no backend changes.
+
 - [x] Add the December 6 out-of-state rehab insurance article as 216 with a hosted photo, five FAQs and related links; desktop/phone blog-card navigation, photo, FAQ and width checks pass, 239 article renders pass, build OK. Publication authorized and ready to request; no backend changes.
 
 - [x] Add the December 1 trauma-informed treatment article as 214 with hosted photo, five FAQs and verified related links; 237 article renders and desktop/phone card navigation, photo, list, FAQ, links and width checks pass; build OK. Publication authorized and ready to request; no backend changes.
