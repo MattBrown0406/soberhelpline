@@ -77,7 +77,7 @@ export default function WashingtonFamilySupport() {
               Families in Washington can connect with Sober Helpline by phone or online for education and coaching. Start with the free Monday Family Squares meeting, compare paid support options, or use the state resource links below. This page describes remote support, not a local office.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2 w-full sm:w-auto">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -332,7 +332,7 @@ export default function WashingtonFamilySupport() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/monday-zoom-registration">
+                <Link to="/family-squares">
                   <Button size="lg" className="gap-2">
                     <Calendar className="h-4 w-4" />
                     Register for This Monday's Zoom
@@ -358,7 +358,7 @@ export default function WashingtonFamilySupport() {
                       No judgment. No shame. No agenda.
                     </div>
                   </div>
-                  <Link to="/monday-zoom-registration" className="block mt-6">
+                  <Link to="/family-squares" className="block mt-6">
                     <Button className="w-full">Reserve Your Spot</Button>
                   </Link>
                 </div>
@@ -511,7 +511,7 @@ export default function WashingtonFamilySupport() {
               Explore the free group meeting and paid support options at your own pace.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares

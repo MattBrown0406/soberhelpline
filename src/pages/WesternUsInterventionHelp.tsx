@@ -15,13 +15,17 @@ const PAGE_URL = "https://soberhelpline.com/addiction-intervention-western-us";
 const westernStates = [
   { name: "Washington", to: "/washington-family-support", cities: [["Seattle", "/washington/seattle"], ["Tacoma", "/washington/tacoma"], ["Spokane", "/washington/spokane"], ["Bellevue", "/washington/bellevue"], ["Everett", "/washington/everett"], ["Olympia", "/washington/olympia"], ["Vancouver", "/washington/vancouver"]] },
   { name: "Oregon", to: "/oregon-family-support", cities: [["Portland", "/oregon/portland"], ["Salem", "/oregon/salem"], ["Eugene", "/oregon/eugene"], ["Bend", "/oregon/bend"], ["Medford", "/oregon/medford"], ["Gresham", "/oregon/gresham"], ["Hillsboro", "/oregon/hillsboro"]] },
-  { name: "California", to: "/california-family-support", cities: [["Sacramento", "/california/sacramento"], ["San Francisco", "/california/san-francisco"], ["Oakland", "/california/oakland"], ["San Jose", "/california/san-jose"], ["Los Angeles", "/california/los-angeles"], ["Long Beach", "/california/long-beach"], ["Orange County", "/california/orange-county"]] },
-  { name: "Idaho", to: "/idaho-family-support", cities: [["Boise", "/idaho/boise"], ["Nampa", "/idaho/nampa"], ["Meridian", "/idaho/meridian"]] },
+  { name: "California", to: "/california-family-support", cities: [["Sacramento", "/california/sacramento"], ["San Francisco", "/california/san-francisco"], ["Oakland", "/california/oakland"], ["San Jose", "/california/san-jose"], ["Los Angeles", "/california/los-angeles"], ["Long Beach", "/california/long-beach"], ["Orange County", "/california/orange-county"], ["San Diego", "/california/san-diego"], ["Fresno", "/california/fresno"], ["Riverside", "/california/riverside"]] },
+  { name: "Idaho", to: "/idaho-family-support", cities: [["Boise", "/idaho/boise"], ["Nampa", "/idaho/nampa"], ["Meridian", "/idaho/meridian"], ["Coeur d'Alene", "/idaho/coeur-d-alene"]] },
   { name: "Nevada", to: "/nevada-family-support", cities: [["Las Vegas", "/nevada/las-vegas"], ["Henderson", "/nevada/henderson"], ["Reno", "/nevada/reno"]] },
   { name: "Arizona", to: "/arizona-family-support", cities: [["Phoenix", "/arizona/phoenix"], ["Tucson", "/arizona/tucson"], ["Scottsdale", "/arizona/scottsdale"]] },
-  { name: "Utah", to: "/utah-family-support", cities: [["Salt Lake City", "/utah/salt-lake-city"], ["Provo", "/utah/provo"], ["Ogden", "/utah/ogden"]] },
-  { name: "Colorado", to: "/colorado-family-support", cities: [["Denver", "/colorado/denver"], ["Colorado Springs", "/colorado/colorado-springs"], ["Fort Collins", "/colorado/fort-collins"]] },
+  { name: "Utah", to: "/utah-family-support", cities: [["Salt Lake City", "/utah/salt-lake-city"], ["Provo", "/utah/provo"], ["Ogden", "/utah/ogden"], ["St. George", "/utah/st-george"]] },
+  { name: "Colorado", to: "/colorado-family-support", cities: [["Denver", "/colorado/denver"], ["Colorado Springs", "/colorado/colorado-springs"], ["Fort Collins", "/colorado/fort-collins"], ["Boulder", "/colorado/boulder"]] },
   { name: "New Mexico", to: "/new-mexico-family-support", cities: [["Albuquerque", "/new-mexico/albuquerque"], ["Santa Fe", "/new-mexico/santa-fe"], ["Las Cruces", "/new-mexico/las-cruces"]] },
+  { name: "Montana", to: "/montana-family-support", cities: [["Billings", "/montana/billings"], ["Missoula", "/montana/missoula"], ["Bozeman", "/montana/bozeman"]] },
+  { name: "Wyoming", to: "/wyoming-family-support", cities: [["Cheyenne", "/wyoming/cheyenne"], ["Casper", "/wyoming/casper"]] },
+  { name: "Alaska", to: "/alaska-family-support", cities: [["Anchorage", "/alaska/anchorage"], ["Fairbanks", "/alaska/fairbanks"]] },
+  { name: "Hawaii", to: "/hawaii-family-support", cities: [["Honolulu", "/hawaii/honolulu"]] },
 ] as const;
 
 const warningSigns = [
@@ -211,6 +215,9 @@ export default function WesternUsInterventionHelp() {
                   </CardContent></Card>
                 ))}
               </div>
+              <p className="mt-6 text-muted-foreground">
+                Families in British Columbia, Alberta, Saskatchewan and Manitoba can use the <Link to="/addiction-intervention-western-canada" className="font-semibold text-primary underline underline-offset-4">Western Canada intervention help</Link> page. For other large U.S. cities, see <Link to="/addiction-intervention-by-city" className="font-semibold text-primary underline underline-offset-4">family support by city</Link>.
+              </p>
             </section>
 
             <section className="mt-12" aria-labelledby="faq">

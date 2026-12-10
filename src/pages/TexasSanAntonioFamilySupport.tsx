@@ -70,7 +70,7 @@ export default function TexasSanAntonioFamilySupport() {
               guidance, not a sales pitch.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -254,7 +254,7 @@ export default function TexasSanAntonioFamilySupport() {
                   ))}
                 </ul>
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <Link to="/monday-zoom-registration">
+                  <Link to="/family-squares">
                     <Button size="lg" className="gap-2">
                       <Calendar className="h-4 w-4" />
                       Register for Family Squares
@@ -323,7 +323,7 @@ export default function TexasSanAntonioFamilySupport() {
               Real support is available right now.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares

@@ -341,7 +341,7 @@ const RoadmapLongTermRecovery = () => {
               <ResourceLink label="Recovery Podcasts" to="/recovery-podcasts" />
               <ResourceLink label="Find a Family Therapist" to="/therapists" />
               <Link
-                to="/monday-zoom-registration"
+                to="/family-squares"
                 className="flex items-center gap-2 text-sm text-primary hover:underline py-1"
               >
                 <Video className="w-3.5 h-3.5 flex-shrink-0" />

@@ -357,6 +357,20 @@ const getRouteMetadataPages = async () => {
   return pages;
 };
 
+// Data-driven location pages (src/data/locationPages.ts). One component serves
+// every path, so the title and description come from the data, not from a
+// string literal in the page file.
+const locationPagesSource = await fs.readFile(path.join(root, 'src', 'data', 'locationPages.ts'), 'utf8');
+const locationPrerenderPages = [...locationPagesSource.matchAll(/\n\s*path:\s*"([^"]+)",\s*\n\s*seoTitle:\s*"([^"]+)",\s*\n\s*metaDescription:\s*"([^"]+)"/g)]
+  .map(([, route, seoTitle, description]) => ({
+    route,
+    pageFile: 'LocationSupportPage',
+    title: buildSeoTitle(decodeStringLiteral(seoTitle)),
+    description: truncateDescription(decodeStringLiteral(description)),
+    noscriptHtml: `<main><h1>${escapeHtml(decodeStringLiteral(seoTitle))}</h1><p>${escapeHtml(decodeStringLiteral(description))}</p><p><a href="https://soberhelpline.com/family-squares">Join Family Squares</a> <a href="https://soberhelpline.com/family-readiness-intensive">Plan an intervention</a> <a href="https://soberhelpline.com/addiction-intervention-by-city">Family support by city</a></p></main>`,
+  }));
+if (locationPrerenderPages.length === 0) throw new Error('No location pages parsed from src/data/locationPages.ts');
+
 const appRoutePages = await getRouteMetadataPages();
 const appSourceForAliases = await fs.readFile(appPath, 'utf8');
 const canonicalBlogPages = new Map(blogPostPages.map((page) => [page.route.replace(/^\/blog\//, ''), page]));
@@ -371,13 +385,14 @@ const legacyBlogAliasPages = [...appSourceForAliases.matchAll(/<Route\s+path="([
     } : null;
   })
   .filter(Boolean);
-const explicitPrerenderRoutes = new Set([...prerenderPages, ...blogPostPages, ...familyAnswerPages, ...legacyBlogAliasPages].map((page) => page.route));
+const explicitPrerenderRoutes = new Set([...prerenderPages, ...blogPostPages, ...familyAnswerPages, ...legacyBlogAliasPages, ...locationPrerenderPages].map((page) => page.route));
 const allPrerenderPages = [
   ...prerenderPages,
   ...appRoutePages.filter((page) => !explicitPrerenderRoutes.has(page.route)),
   ...blogPostPages,
   ...familyAnswerPages,
   ...legacyBlogAliasPages,
+  ...locationPrerenderPages,
 ];
 
 // ---------------------------------------------------------------------------

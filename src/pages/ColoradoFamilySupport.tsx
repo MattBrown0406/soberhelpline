@@ -90,7 +90,7 @@ export default function ColoradoFamilySupport() {
               evidence-based strategies, and real support are available right now.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2 w-full sm:w-auto">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -431,7 +431,7 @@ export default function ColoradoFamilySupport() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/monday-zoom-registration">
+                <Link to="/family-squares">
                   <Button size="lg" className="gap-2">
                     <Calendar className="h-4 w-4" />
                     Register for This Monday's Zoom
@@ -457,7 +457,7 @@ export default function ColoradoFamilySupport() {
                       No judgment. No shame. No agenda.
                     </div>
                   </div>
-                  <Link to="/monday-zoom-registration" className="block mt-6">
+                  <Link to="/family-squares" className="block mt-6">
                     <Button className="w-full">Reserve Your Spot</Button>
                   </Link>
                 </div>
@@ -614,7 +614,7 @@ export default function ColoradoFamilySupport() {
               Join thousands of families who've found clarity, direction, and hope through Sober Helpline.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares

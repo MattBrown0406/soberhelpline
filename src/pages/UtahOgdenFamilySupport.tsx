@@ -68,7 +68,7 @@ export default function UtahOgdenFamilySupport() {
               Sober Helpline is here to help Ogden families find real answers and a path forward.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -235,7 +235,7 @@ export default function UtahOgdenFamilySupport() {
                         </li>
                       ))}
                     </ul>
-                    <Link to="/monday-zoom-registration">
+                    <Link to="/family-squares">
                       <Button className="gap-2">
                         <Calendar className="h-4 w-4" />
                         Reserve Your Spot
@@ -336,7 +336,7 @@ export default function UtahOgdenFamilySupport() {
               Free Family Squares meeting every Monday. Private coaching by appointment.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares

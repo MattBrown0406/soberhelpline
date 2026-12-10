@@ -71,7 +71,7 @@ export default function OregonHillsboroFamilySupport() {
               Sober Helpline offers confidential, judgment-free support for Hillsboro families.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -236,7 +236,7 @@ export default function OregonHillsboroFamilySupport() {
                         </li>
                       ))}
                     </ul>
-                    <Link to="/monday-zoom-registration">
+                    <Link to="/family-squares">
                       <Button className="gap-2">
                         <Calendar className="h-4 w-4" />
                         Reserve Your Spot
@@ -331,7 +331,7 @@ export default function OregonHillsboroFamilySupport() {
               Addiction doesn't discriminate by zip code. Free Family Squares every week. Private coaching by appointment.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares

@@ -106,7 +106,7 @@ const thirtyDayItems: ChecklistItem[] = [
       "The single most common mistake families make in early recovery: they stop taking care of themselves. They were in crisis mode, they went to support groups, they saw a therapist — and now that things are 'better,' they stop. Don't. You are recovering from trauma. Living with active addiction rewires your nervous system just like the drugs rewired theirs. You need ongoing support — therapy, support groups, self-care, boundaries around your own mental health. If you burn out, you can't help anyone. Keep going to your support group. Keep your therapy appointments. This is not selfish — it's survival.",
     icon: Brain,
     extraLinks: [
-      { text: "Join Family Squares, Our Free Monday Meeting", url: "/monday-zoom-registration" },
+      { text: "Join Family Squares, Our Free Monday Meeting", url: "/family-squares" },
     ],
   },
 ];
@@ -432,7 +432,7 @@ const RoadmapEarlyRecovery = () => {
               <ResourceLink label="Recovery Podcasts" to="/recovery-podcasts" />
               <ResourceLink label="Find a Family Therapist" to="/therapists" />
               <Link
-                to="/monday-zoom-registration"
+                to="/family-squares"
                 className="flex items-center gap-2 text-sm text-primary hover:underline py-1"
               >
                 <Video className="w-3.5 h-3.5 flex-shrink-0" />

@@ -174,7 +174,15 @@ export default function InterventionHelp() {
                 <Link to="/addiction-intervention-western-us" className="font-semibold text-primary underline underline-offset-4">
                   intervention help for western U.S. families
                 </Link>
-                , with state and city pages.
+                , with state and city pages. In British Columbia, Alberta, Saskatchewan or Manitoba, see{" "}
+                <Link to="/addiction-intervention-western-canada" className="font-semibold text-primary underline underline-offset-4">
+                  Western Canada intervention help
+                </Link>
+                . Elsewhere, browse{" "}
+                <Link to="/addiction-intervention-by-city" className="font-semibold text-primary underline underline-offset-4">
+                  family support by city
+                </Link>
+                .
               </p>
             </section>
 

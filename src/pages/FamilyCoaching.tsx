@@ -111,7 +111,7 @@ export default function FamilyCoaching() {
                     {!isMember && <Lock className="h-3 w-3 ml-0.5 opacity-60" />}
                   </Button>
                 </Link>
-                <Link to="/monday-zoom-registration">
+                <Link to="/family-squares">
                   <Button variant="outline" size="sm" className="gap-2 border-blue-500/50 text-blue-700 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/30">
                     <Calendar className="h-4 w-4" />
                     Family Squares
@@ -137,7 +137,7 @@ export default function FamilyCoaching() {
                   </div>
                   <div className="flex flex-col sm:flex-row gap-3">
                     <Link to="/book-consultation" onClick={() => trackConversionEvent("coaching_click", { source: "family_coaching_top_path" })}><Button className="gap-2 w-full sm:w-auto"><Calendar className="h-4 w-4" />Book Private Coaching</Button></Link>
-                    <Link to="/monday-zoom-registration" onClick={() => trackConversionEvent("monday_zoom_click", { source: "family_coaching_top_path" })}><Button variant="outline" className="gap-2 w-full sm:w-auto"><Calendar className="h-4 w-4" />Join Free Family Squares</Button></Link>
+                    <Link to="/family-squares" onClick={() => trackConversionEvent("monday_zoom_click", { source: "family_coaching_top_path" })}><Button variant="outline" className="gap-2 w-full sm:w-auto"><Calendar className="h-4 w-4" />Join Free Family Squares</Button></Link>
                     {!fromApp && <Link to="/family-membership"><Button variant="outline" className="gap-2 w-full sm:w-auto"><Users className="h-4 w-4" />Explore Membership</Button></Link>}
                   </div>
                 </div>

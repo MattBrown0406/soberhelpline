@@ -70,7 +70,7 @@ export default function OregonGreshamFamilySupport() {
               to resources. Sober Helpline meets Gresham families where they are with free, accessible support.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -235,7 +235,7 @@ export default function OregonGreshamFamilySupport() {
                         </li>
                       ))}
                     </ul>
-                    <Link to="/monday-zoom-registration">
+                    <Link to="/family-squares">
                       <Button className="gap-2">
                         <Calendar className="h-4 w-4" />
                         Reserve Your Spot
@@ -330,7 +330,7 @@ export default function OregonGreshamFamilySupport() {
               Cost shouldn't stop you from getting help. Free Family Squares meeting every Monday. Call (458) 298-8008.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares

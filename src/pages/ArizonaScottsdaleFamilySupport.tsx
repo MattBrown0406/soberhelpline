@@ -169,7 +169,7 @@ export default function ArizonaScottsdaleFamilySupport() {
                   Scottsdale families often find that connecting with others in similar situations — regardless of zip code or income — is one of the most powerful steps they can take.
                 </p>
                 <Button asChild>
-                  <Link to="/monday-zoom-registration">Join Family Squares →</Link>
+                  <Link to="/family-squares">Join Family Squares →</Link>
                 </Button>
               </CardContent>
             </Card>

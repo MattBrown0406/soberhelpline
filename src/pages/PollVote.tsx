@@ -192,7 +192,7 @@ export default function PollVote() {
                       <Link to="/">Return to home</Link>
                     </Button>
                     <Button asChild variant="ghost">
-                      <Link to="/monday-zoom-registration">Monday meeting info</Link>
+                      <Link to="/family-squares">Monday meeting info</Link>
                     </Button>
                   </div>
                 </>

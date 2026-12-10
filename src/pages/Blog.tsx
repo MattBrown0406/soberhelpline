@@ -98,7 +98,7 @@ const Blog = () => {
             If you want real-time guidance, start with the Monday family Zoom. It is the best first step for many families who need clarity, support, and a plan.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/monday-zoom-registration">
+            <Link to="/family-squares">
               <Button>Join Family Squares</Button>
             </Link>
             {/* No membership button for a visitor who came from the app. */}

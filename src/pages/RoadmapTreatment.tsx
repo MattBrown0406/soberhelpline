@@ -89,7 +89,7 @@ const weekItems: ChecklistItem[] = [
       "If the treatment center offers a family program — family therapy, education sessions, multi-family groups — you attend. All of it. This is not a nice-to-have. Research consistently shows that family involvement during treatment is one of the strongest predictors of long-term recovery. These programs teach you things you need to know: what enabling looks like in recovery (it changes form), how to communicate without triggering, what to expect in early recovery, and how to set boundaries that support sobriety instead of undermining it. If you can't attend in person, ask about virtual options. If the facility doesn't offer a family program, find one independently. Al-Anon, our Monday support group, or a family therapist who specializes in addiction.",
     icon: Users,
     extraLinks: [
-      { text: "Join Family Squares, Our Free Monday Meeting", url: "/monday-zoom-registration" },
+      { text: "Join Family Squares, Our Free Monday Meeting", url: "/family-squares" },
     ],
   },
   {
@@ -113,7 +113,7 @@ const weekItems: ChecklistItem[] = [
       "You've been the crisis manager. Now you need support — not for them, for YOU. During treatment is the best time to start because you're not putting out fires for once. Options: a therapist who understands addiction and family systems (not just any therapist — one who specializes), Al-Anon or Nar-Anon meetings, Family Squares (our free Monday meeting), a faith community if that's meaningful to you, or even just one friend who gets it and won't judge. You need at least one person you can call at 11 PM when things get hard. Line that up now.",
     icon: Heart,
     extraLinks: [
-      { text: "Join Family Squares, Our Free Monday Meeting", url: "/monday-zoom-registration" },
+      { text: "Join Family Squares, Our Free Monday Meeting", url: "/family-squares" },
     ],
   },
 ];
@@ -267,7 +267,7 @@ const RoadmapTreatment = () => {
                   If you haven't already, this may be the perfect time to join our free Family Squares Zoom. You'll be with other families who understand exactly what you're feeling — many of them in this same stage. You don't have to talk. You just have to show up.
                 </p>
                 <Link
-                  to="/monday-zoom-registration"
+                  to="/family-squares"
                   className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline font-medium mt-2"
                 >
                   <Video className="w-4 h-4" />
@@ -457,7 +457,7 @@ const RoadmapTreatment = () => {
               <ResourceLink label="Recovery Podcasts" to="/recovery-podcasts" />
               <ResourceLink label="Vetted Provider Directory" to="/inpatient-treatment" />
               <Link
-                to="/monday-zoom-registration"
+                to="/family-squares"
                 className="flex items-center gap-2 text-sm text-primary hover:underline py-1"
               >
                 <Video className="w-3.5 h-3.5 flex-shrink-0" />

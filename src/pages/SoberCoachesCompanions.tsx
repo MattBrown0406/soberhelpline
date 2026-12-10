@@ -328,7 +328,7 @@ const SoberCoachesCompanions = () => {
             <Link to="/intervention-help">
               <Button variant="outline" className="w-full sm:w-auto">Intervention help</Button>
             </Link>
-            <Link to="/monday-zoom-registration">
+            <Link to="/family-squares">
               <Button variant="outline" className="w-full sm:w-auto">Join the free Monday Family Squares Zoom</Button>
             </Link>
           </div>

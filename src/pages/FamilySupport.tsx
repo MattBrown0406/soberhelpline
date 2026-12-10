@@ -91,7 +91,7 @@ export default function FamilySupport() {
             If addiction has taken over the emotional weather in your home, start here. Find clear guidance, practical tools, and support that helps you think straight again.
           </p>
           {!hasMembership && (
-            <Link to="/monday-zoom-registration">
+            <Link to="/family-squares">
               <Button variant="secondary" size="sm" className="font-semibold">
                 Join Family Squares, Free Every Monday
               </Button>
@@ -111,7 +111,7 @@ export default function FamilySupport() {
                     If things feel confusing, keep it simple. Start with the free Family Squares meeting, use membership for ongoing support, and reach for private coaching when you need more direct help.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center flex-wrap">
-                    <Link to="/monday-zoom-registration">
+                    <Link to="/family-squares">
                       <Button size="lg" className="gap-2 w-full sm:w-auto">
                         <Calendar className="h-4 w-4" />
                         Join Family Squares, Free Every Monday
@@ -352,7 +352,7 @@ export default function FamilySupport() {
                   <p className="text-muted-foreground text-sm">
                     Join our free weekly Zoom meeting led by a certified interventionist. Bring your questions, hear what helps, and connect with other families. No membership required.
                   </p>
-                  <Link to="/monday-zoom-registration" className="block text-primary hover:underline">
+                  <Link to="/family-squares" className="block text-primary hover:underline">
                     Register for This Monday's Meeting →
                   </Link>
                 </CardContent>
@@ -446,7 +446,7 @@ export default function FamilySupport() {
                   Start with Family Squares if you can. If you need more support after that, membership is the next layer. If the situation is urgent or too specific for a group setting, private coaching is available.
                 </p>
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
-                  <Link to="/monday-zoom-registration">
+                  <Link to="/family-squares">
                     <Button size="lg" className="gap-2 w-full sm:w-auto">
                       <Calendar className="h-4 w-4" />
                       Join Family Squares

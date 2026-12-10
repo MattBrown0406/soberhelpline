@@ -70,7 +70,7 @@ export default function OregonEugeneFamilySupport() {
               Sober Helpline helps Eugene families navigate that impossible tension with clear, evidence-based guidance.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -236,7 +236,7 @@ export default function OregonEugeneFamilySupport() {
                         </li>
                       ))}
                     </ul>
-                    <Link to="/monday-zoom-registration">
+                    <Link to="/family-squares">
                       <Button className="gap-2">
                         <Calendar className="h-4 w-4" />
                         Reserve Your Spot
@@ -331,7 +331,7 @@ export default function OregonEugeneFamilySupport() {
               Join our free Family Squares or call to get started with coaching. No judgment. No agenda. Just help.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares

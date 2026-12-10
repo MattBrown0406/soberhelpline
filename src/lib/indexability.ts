@@ -25,6 +25,7 @@ const NOINDEX_ROUTES = new Set([
   "/member-home",
   "/workbook",
   "/member-qa",
+  "/communication-guide",
   // Universal links into the iOS app (pages/AppLinkFallback).
   "/app",
 ]);

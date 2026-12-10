@@ -316,6 +316,10 @@ export const sitemapPriority = new Map([
   ['/family-readiness-intensive', '0.85'],
   ['/intervention-help', '0.9'],
   ['/addiction-intervention-western-us', '0.9'],
+  ['/addiction-intervention-western-canada', '0.9'],
+  ['/addiction-intervention-by-city', '0.85'],
+  ['/family-addiction-education', '0.9'],
+  ['/help-for-families-of-alcoholics', '0.9'],
   ['/interventionists', '0.8'],
   ['/oregon-family-support', '0.85'],
   ['/california-family-support', '0.85'],
@@ -413,4 +417,6 @@ export const excludedSitemapRoutes = new Set([
   '/ai-prompts',
   '/member-learning-paths',
   '/member-qa',
+  // Members-only page: signed-out visitors and crawlers see a short sign-in prompt.
+  '/communication-guide',
 ]);

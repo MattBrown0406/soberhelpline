@@ -70,7 +70,7 @@ export default function OregonBendFamilySupport() {
               Sober Helpline gives Bend families the tools to act — before crisis hits.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -235,7 +235,7 @@ export default function OregonBendFamilySupport() {
                         </li>
                       ))}
                     </ul>
-                    <Link to="/monday-zoom-registration">
+                    <Link to="/family-squares">
                       <Button className="gap-2">
                         <Calendar className="h-4 w-4" />
                         Reserve Your Spot
@@ -329,7 +329,7 @@ export default function OregonBendFamilySupport() {
               Free Family Squares every week. Private coaching by appointment. You don't have to figure this out alone.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares

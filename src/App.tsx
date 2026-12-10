@@ -272,6 +272,11 @@ const TexasDallasFamilySupport = React.lazy(() => import("./pages/TexasDallasFam
 const TexasAustinFamilySupport = React.lazy(() => import("./pages/TexasAustinFamilySupport"));
 const TexasSanAntonioFamilySupport = React.lazy(() => import("./pages/TexasSanAntonioFamilySupport"));
 const WesternUsInterventionHelp = React.lazy(() => import("./pages/WesternUsInterventionHelp"));
+const WesternCanadaInterventionHelp = React.lazy(() => import("./pages/WesternCanadaInterventionHelp"));
+const InterventionByCity = React.lazy(() => import("./pages/InterventionByCity"));
+const LocationSupportPage = React.lazy(() => import("./pages/LocationSupportPage"));
+const FamilyAddictionEducationGuide = React.lazy(() => import("./pages/FamilyAddictionEducationGuide"));
+const HelpForFamiliesOfAlcoholics = React.lazy(() => import("./pages/HelpForFamiliesOfAlcoholics"));
 
 const queryClient = new QueryClient();
 
@@ -477,6 +482,57 @@ const App = () => (
               <Route path="/family-readiness-intensive" element={<FamilyReadinessIntensivePage />} />
               <Route path="/intervention-help" element={<InterventionHelpPage />} />
               <Route path="/addiction-intervention-western-us" element={<WesternUsInterventionHelp />} />
+              <Route path="/addiction-intervention-western-canada" element={<WesternCanadaInterventionHelp />} />
+              <Route path="/addiction-intervention-by-city" element={<InterventionByCity />} />
+              <Route path="/family-addiction-education" element={<FamilyAddictionEducationGuide />} />
+              <Route path="/help-for-families-of-alcoholics" element={<HelpForFamiliesOfAlcoholics />} />
+              {/* Location pages: content lives in src/data/locationPages.ts */}
+              <Route path="/british-columbia-family-support" element={<LocationSupportPage />} />
+              <Route path="/alberta-family-support" element={<LocationSupportPage />} />
+              <Route path="/saskatchewan-family-support" element={<LocationSupportPage />} />
+              <Route path="/manitoba-family-support" element={<LocationSupportPage />} />
+              <Route path="/british-columbia/vancouver" element={<LocationSupportPage />} />
+              <Route path="/british-columbia/victoria" element={<LocationSupportPage />} />
+              <Route path="/british-columbia/surrey" element={<LocationSupportPage />} />
+              <Route path="/british-columbia/kelowna" element={<LocationSupportPage />} />
+              <Route path="/alberta/calgary" element={<LocationSupportPage />} />
+              <Route path="/alberta/edmonton" element={<LocationSupportPage />} />
+              <Route path="/saskatchewan/saskatoon" element={<LocationSupportPage />} />
+              <Route path="/saskatchewan/regina" element={<LocationSupportPage />} />
+              <Route path="/manitoba/winnipeg" element={<LocationSupportPage />} />
+              <Route path="/montana-family-support" element={<LocationSupportPage />} />
+              <Route path="/wyoming-family-support" element={<LocationSupportPage />} />
+              <Route path="/alaska-family-support" element={<LocationSupportPage />} />
+              <Route path="/hawaii-family-support" element={<LocationSupportPage />} />
+              <Route path="/montana/billings" element={<LocationSupportPage />} />
+              <Route path="/montana/missoula" element={<LocationSupportPage />} />
+              <Route path="/montana/bozeman" element={<LocationSupportPage />} />
+              <Route path="/wyoming/cheyenne" element={<LocationSupportPage />} />
+              <Route path="/wyoming/casper" element={<LocationSupportPage />} />
+              <Route path="/alaska/anchorage" element={<LocationSupportPage />} />
+              <Route path="/alaska/fairbanks" element={<LocationSupportPage />} />
+              <Route path="/hawaii/honolulu" element={<LocationSupportPage />} />
+              <Route path="/california/san-diego" element={<LocationSupportPage />} />
+              <Route path="/california/fresno" element={<LocationSupportPage />} />
+              <Route path="/california/riverside" element={<LocationSupportPage />} />
+              <Route path="/colorado/boulder" element={<LocationSupportPage />} />
+              <Route path="/utah/st-george" element={<LocationSupportPage />} />
+              <Route path="/idaho/coeur-d-alene" element={<LocationSupportPage />} />
+              <Route path="/new-york/new-york-city" element={<LocationSupportPage />} />
+              <Route path="/illinois/chicago" element={<LocationSupportPage />} />
+              <Route path="/georgia/atlanta" element={<LocationSupportPage />} />
+              <Route path="/florida/miami" element={<LocationSupportPage />} />
+              <Route path="/florida/tampa" element={<LocationSupportPage />} />
+              <Route path="/massachusetts/boston" element={<LocationSupportPage />} />
+              <Route path="/pennsylvania/philadelphia" element={<LocationSupportPage />} />
+              <Route path="/district-of-columbia/washington-dc" element={<LocationSupportPage />} />
+              <Route path="/minnesota/minneapolis" element={<LocationSupportPage />} />
+              <Route path="/michigan/detroit" element={<LocationSupportPage />} />
+              <Route path="/tennessee/nashville" element={<LocationSupportPage />} />
+              <Route path="/north-carolina/charlotte" element={<LocationSupportPage />} />
+              <Route path="/missouri/st-louis" element={<LocationSupportPage />} />
+              <Route path="/missouri/kansas-city" element={<LocationSupportPage />} />
+              <Route path="/ohio/columbus" element={<LocationSupportPage />} />
               <Route path="/coaching-onboarding" element={<CoachingOnboarding />} />
               <Route path="/testimonials" element={<Testimonials />} />
               <Route path="/recovery-resources" element={<RecoveryResources />} />

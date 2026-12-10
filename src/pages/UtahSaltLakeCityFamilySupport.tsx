@@ -70,7 +70,7 @@ export default function UtahSaltLakeCityFamilySupport() {
               build a strategy that actually works.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -227,7 +227,7 @@ export default function UtahSaltLakeCityFamilySupport() {
                         </li>
                       ))}
                     </ul>
-                    <Link to="/monday-zoom-registration">
+                    <Link to="/family-squares">
                       <Button className="gap-2"><Calendar className="h-4 w-4" />Reserve Your Spot</Button>
                     </Link>
                   </div>
@@ -299,7 +299,7 @@ export default function UtahSaltLakeCityFamilySupport() {
               Whether you're in crisis or just starting to recognize the problem, Sober Helpline is here. Free Family Squares meeting every Monday. Private coaching by appointment.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/monday-zoom-registration"><Button className="gap-2"><Calendar className="h-4 w-4" />Join Free Family Squares</Button></Link>
+              <Link to="/family-squares"><Button className="gap-2"><Calendar className="h-4 w-4" />Join Free Family Squares</Button></Link>
               <a href="tel:4582988008"><Button variant="outline" className="gap-2"><Phone className="h-4 w-4" />(458) 298-8008</Button></a>
             <WhatsAppLink source="utah_salt_lake_city_cta_2" variant="button" />
             </div>

@@ -20,7 +20,7 @@
     <title>Addiction Help for Families &amp; Interventions | Sober Helpline</title>
     <meta name="description" content="Help for families when someone they love has an addiction: a free Monday meeting, private coaching, and intervention planning with a certified interventionist." />
     <meta name="author" content="Sober Helpline" />
-    <meta name="keywords" content="family addiction support, addiction recovery, rehab, treatment centers, interventionist, sober living, family support, substance abuse help" />
+    <meta name="keywords" content="addiction intervention, family addiction support, help for families of alcoholics, family education for addiction, interventionist, alcoholism help, addiction recovery, family support" />
     <meta name="robots" content="index,follow" />
     <link rel="ai-context" href="/llms.txt" />
     <link rel="ai-context-full" href="/llms-full.txt" />
@@ -53,34 +53,47 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://soberhelpline.com/#organization",
       "name": "Sober Helpline",
       "url": "https://soberhelpline.com",
       "logo": "https://soberhelpline.com/og-image.png",
-      "description": "Sober Helpline gives families education, support, private consultation options, intervention readiness guidance, and ethical treatment navigation without referral pressure.",
+      "description": "Sober Helpline gives families of people with addiction free education, a free weekly Family Squares meeting on Zoom, private family coaching, and intervention planning with a Certified Intervention Professional. It is not a treatment center and takes no referral fees from treatment programs.",
       "telephone": "+1-458-298-8008",
+      "email": "support@soberhelpline.com",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://soberhelpline.com/about#matt-brown",
+        "name": "Matt Brown",
+        "jobTitle": "Certified Intervention Professional",
+        "url": "https://soberhelpline.com/about"
+      },
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+1-458-298-8008",
         "contactType": "customer service",
         "availableLanguage": "English",
-        "areaServed": "US"
+        "areaServed": ["US", "CA"]
       },
+      "sameAs": [
+        "https://apps.apple.com/us/app/sober-helpline/id6780034996"
+      ],
       "knowsAbout": [
-        "addiction treatment",
-        "substance use disorder",
+        "addiction intervention",
         "family support for addiction",
-        "intervention services",
+        "family education for addiction",
+        "alcoholism and alcohol use disorder",
+        "enabling and boundaries",
+        "substance use disorder",
+        "addiction treatment options",
         "medical detox",
-        "inpatient rehabilitation",
-        "outpatient treatment",
         "sober living",
         "recovery coaching"
       ],
       "slogan": "Find Ethical Addiction Recovery Services",
-      "areaServed": {
-        "@type": "Country",
-        "name": "United States"
-      }
+      "areaServed": [
+        { "@type": "Country", "name": "United States" },
+        { "@type": "Country", "name": "Canada" }
+      ]
     }
     </script>
 
@@ -93,9 +106,7 @@
       "name": "Sober Helpline",
       "description": "Education, support, and ethical resources for families affected by addiction.",
       "publisher": {
-        "@type": "Organization",
-        "name": "Sober Helpline",
-        "url": "https://soberhelpline.com"
+        "@id": "https://soberhelpline.com/#organization"
       }
     }
     </script>

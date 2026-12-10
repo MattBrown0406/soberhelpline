@@ -3113,7 +3113,7 @@ Most importantly, remember that your child said yes to help. Your calm, informed
 
 ## Get Ongoing Support at Sober Helpline
 
-You don't have to figure out insurance, privacy, and family boundaries on your own. Sober Helpline offers ongoing education, [LINK:one-on-one family coaching:/family-coaching], and the free Monday night [LINK:Family Squares:/monday-zoom-registration] call to help you stay steady and connected while your loved one heals.`,
+You don't have to figure out insurance, privacy, and family boundaries on your own. Sober Helpline offers ongoing education, [LINK:one-on-one family coaching:/family-coaching], and the free Monday night [LINK:Family Squares:/family-squares] call to help you stay steady and connected while your loved one heals.`,
   },
   {
     id: 186,
@@ -3194,7 +3194,7 @@ Gather the facts, talk with HR, and ask the treatment program for help with pape
 
 ## Ready for Support on the Road Ahead?
 
-Balancing work, insurance, and treatment at the same time can feel overwhelming, but you don't have to do it alone. Sober Helpline offers ongoing education, [LINK:one-on-one family coaching:/family-coaching], and the free Monday night [LINK:Family Squares:/monday-zoom-registration] call. If the stress is wearing on you, a support group like [LINK:Al-Anon:https://al-anon.org] can help too.
+Balancing work, insurance, and treatment at the same time can feel overwhelming, but you don't have to do it alone. Sober Helpline offers ongoing education, [LINK:one-on-one family coaching:/family-coaching], and the free Monday night [LINK:Family Squares:/family-squares] call. If the stress is wearing on you, a support group like [LINK:Al-Anon:https://al-anon.org] can help too.
 
 *This article is for general education and is not legal advice. Employment laws vary by state and situation.*`,
   },
@@ -3288,7 +3288,7 @@ Choosing a health plan may not feel like an act of love, but it can be one. By t
 
 ## Get Ongoing Support From Sober Helpline
 
-Insurance is just one piece of helping someone you love. At Sober Helpline, families find clear education, [LINK:one-on-one family coaching:/family-coaching], and steady support for every stage, including the free Monday night [LINK:Family Squares:/monday-zoom-registration] call. If the stress of all this is wearing on you, a support group like [LINK:Al-Anon:https://al-anon.org] can help too. Take your next step with a team that understands what you're going through.`,
+Insurance is just one piece of helping someone you love. At Sober Helpline, families find clear education, [LINK:one-on-one family coaching:/family-coaching], and steady support for every stage, including the free Monday night [LINK:Family Squares:/family-squares] call. If the stress of all this is wearing on you, a support group like [LINK:Al-Anon:https://al-anon.org] can help too. Take your next step with a team that understands what you're going through.`,
   },
   {
     id: 184,
@@ -3360,7 +3360,7 @@ You can't guarantee a perfect holiday, and trying to control every variable will
 
 ## You Don't Have to Navigate This Season Alone
 
-Every family's holiday season looks a little different, and there's no single script that works for everyone. If you want help building a plan that fits your situation, explore [LINK:family coaching:/family-coaching] or join [LINK:Family Squares Monday night call:/monday-zoom-registration] for real-time support from other families.`,
+Every family's holiday season looks a little different, and there's no single script that works for everyone. If you want help building a plan that fits your situation, explore [LINK:family coaching:/family-coaching] or join [LINK:Family Squares Monday night call:/family-squares] for real-time support from other families.`,
   },
   {
     id: 183,
@@ -3435,7 +3435,7 @@ Twenty-three years into my own recovery, I can tell you what I remember from the
 
 You are allowed to have a good life now, not later, not after, not once they are better. Start with one protected hour this week. Let the guilt show up if it wants to. Go anyway.
 
-If you want ongoing support in building a life that holds both love and joy, Sober Helpline offers family education, [LINK:one-on-one coaching:/family-coaching], and a free Monday night [LINK:Family Squares:/monday-zoom-registration] call with people who understand exactly where you are. You do not have to figure this out alone, and you do not have to wait.`,
+If you want ongoing support in building a life that holds both love and joy, Sober Helpline offers family education, [LINK:one-on-one coaching:/family-coaching], and a free Monday night [LINK:Family Squares:/family-squares] call with people who understand exactly where you are. You do not have to figure this out alone, and you do not have to wait.`,
     tags: ["family education", "self-care", "guilt", "boundaries", "addiction"],
     faqItems: [
       { question: "Is it selfish to be happy when my loved one is still using?", answer: "No. Your happiness does not take anything away from your loved one. Living a full life while holding clear boundaries is one of the healthiest things you can model for someone in active addiction. Selfishness would be ignoring the problem; joy is simply refusing to be consumed by it." },
@@ -3533,7 +3533,7 @@ The goal here isn't to stop caring about your loved one. You won't, and you shou
 
 Learning how to stop obsessing over a loved one's addiction is really about learning to trust that you can respond to whatever comes without rehearsing it a thousand times first. Start with one step this week. That's enough to begin.
 
-You don't have to figure this out alone, and you don't have to wait for your loved one to change before your life gets better. Sober Helpline offers ongoing education, one-on-one family coaching, and a community of people who understand exactly what the worry loop feels like. Join a free Monday night [LINK:Family Squares:/monday-zoom-registration] call, or book a coaching session when you're ready.`,
+You don't have to figure this out alone, and you don't have to wait for your loved one to change before your life gets better. Sober Helpline offers ongoing education, one-on-one family coaching, and a community of people who understand exactly what the worry loop feels like. Join a free Monday night [LINK:Family Squares:/family-squares] call, or book a coaching session when you're ready.`,
     tags: ["family education", "anxiety", "self-care", "boundaries", "addiction"],
     faqItems: [
       { question: "Why do I constantly think about my loved one's addiction?", answer: "Your brain treats their addiction as an unresolved danger and keeps replaying it in an attempt to solve it. Because you can't control their choices, the loop never closes." },
@@ -3636,7 +3636,7 @@ If you have stopped lecturing, set clear boundaries, and your loved one is still
 
 You lecture because you love someone and you are watching them hurt. That love is not the problem. The delivery is. When you trade the speech for one honest sentence and a real question, you are not going soft. You are becoming the one person in their life who tells the truth without making them defend themselves. That is rare, and it is powerful.
 
-You do not have to figure this out alone. Sober Helpline exists for families exactly where you are, with practical education, [LINK:one-on-one family coaching sessions:/family-coaching], and a community of people learning to talk to the person they love without losing themselves. You can also join a Monday night [LINK:Family Squares:/monday-zoom-registration] call and hear how other families handle the same conversations.`,
+You do not have to figure this out alone. Sober Helpline exists for families exactly where you are, with practical education, [LINK:one-on-one family coaching sessions:/family-coaching], and a community of people learning to talk to the person they love without losing themselves. You can also join a Monday night [LINK:Family Squares:/family-squares] call and hear how other families handle the same conversations.`,
     tags: ["family communication", "addiction", "boundaries", "family support"],
     faqItems: [
       { question: "Why does my addicted loved one get so defensive when I try to talk to them?", answer: "Defensiveness is a protective response to feeling judged or cornered. When a conversation sounds like an accusation, the brain focuses on self-defense rather than reflection. Shorter statements, open questions, and speaking about your own feelings reduce it." },
@@ -3709,7 +3709,7 @@ If the pattern keeps repeating no matter what you try, that's a signal the two o
 
 The goal is not a perfectly united front. It's a united enough front. If you can agree on the goal, name the handful of decisions that matter, and hold a position you can both keep, you've taken away the thing the addiction was counting on. And you'll have a partner in this instead of an opponent, which matters more than most people realize when the road gets long.
 
-If you and your spouse or co-parent can't seem to get there on your own, that's exactly what [LINK:family coaching:/family-coaching] is for. At Sober Helpline, we help parents build a plan they can both stand behind, with education, coaching, and a community of families who've been where you are. Start with our free Monday night [LINK:Family Squares:/monday-zoom-registration] call, or explore [LINK:membership:/family-membership] when you're ready. You don't have to figure this out alone, and you don't have to figure it out perfectly.`,
+If you and your spouse or co-parent can't seem to get there on your own, that's exactly what [LINK:family coaching:/family-coaching] is for. At Sober Helpline, we help parents build a plan they can both stand behind, with education, coaching, and a community of families who've been where you are. Start with our free Monday night [LINK:Family Squares:/family-squares] call, or explore [LINK:membership:/family-membership] when you're ready. You don't have to figure this out alone, and you don't have to figure it out perfectly.`,
     faqItems: [
       { question: "What should parents do if they disagree about sending their child to rehab?", answer: "Start by agreeing on what would need to be true for both of you to say yes. Often the hesitant parent isn't against treatment; they're against a specific fear, like cost, distance, or the child's reaction. Name those fears specifically, get real information on each one, and revisit the decision together. A consultation with a treatment professional can also give you a shared set of facts to work from." },
       { question: "What if one parent is enabling and the other one is not?", answer: "Enabling is almost always driven by fear, not weakness, so shaming the enabling parent rarely helps. Instead, figure out what that parent is afraid will happen, address it directly, and build a smaller boundary they can actually keep. A boundary both of you will hold beats a stronger one only one of you will." },
@@ -3808,7 +3808,7 @@ There is a myth that people only change when things fall apart. Some do. Many ot
 
 Speaking up early is not overreacting. It is one of the kindest things you can do. If the conversation goes sideways, that is not the end of the story, and you do not have to walk the rest of it alone.
 
-Sober Helpline exists for exactly this stage, when you know something is off but are not sure what to do yet. Our education library, [LINK:family coaching sessions:/family-coaching], and free Monday night [LINK:Family Squares:/monday-zoom-registration] calls can help you find the words and figure out the right next step. Start free and take it from there.`,
+Sober Helpline exists for exactly this stage, when you know something is off but are not sure what to do yet. Our education library, [LINK:family coaching sessions:/family-coaching], and free Monday night [LINK:Family Squares:/family-squares] calls can help you find the words and figure out the right next step. Start free and take it from there.`,
     faqItems: [
       { question: "How do I bring up someone's drinking without making them angry?", answer: "Choose a sober, private moment and describe specific things you have observed rather than labeling them. Lead with care, keep it brief, and ask an open question instead of making demands. Some defensiveness is normal; staying calm keeps the door open for later." },
       { question: "Should I wait until I'm sure they have a drinking problem?", answer: "No. You do not need certainty to share a concern. Waiting for proof usually means waiting for things to get worse. If a pattern has started to worry you, that is reason enough to speak up gently." },
@@ -3907,7 +3907,7 @@ You cannot reason with the substance. You can only reach the person, and the per
 
 Get through tonight calmly. Keep them safe. Then, in the daylight, say the true thing once, clearly, with love. That is how families change the pattern, one well-timed conversation at a time.
 
-If you want help preparing for that conversation, Sober Helpline offers ongoing [LINK:family coaching and support:/family-coaching], plus a free Monday night [LINK:Family Squares:/monday-zoom-registration] call with families who have been exactly where you are.`,
+If you want help preparing for that conversation, Sober Helpline offers ongoing [LINK:family coaching and support:/family-coaching], plus a free Monday night [LINK:Family Squares:/family-squares] call with families who have been exactly where you are.`,
     faqItems: [
       { question: "Should I confront my loved one while they are drunk?", answer: "No. Confronting someone while they are intoxicated rarely leads to change and often leads to a fight they will not remember. Keep the moment brief and safe, and have the real conversation when they are sober." },
       { question: "What do I say to someone who is high and wants to argue?", answer: "Use one calm sentence and repeat it as needed: 'I'm not going to talk about this while you're high. We can talk tomorrow.' Then step away. Refusing to argue is a boundary, not a punishment." },
@@ -4007,7 +4007,7 @@ Have a concrete next step ready, such as the name of an assessment provider or p
 
 ## You Don't Have to Figure This Out Alone
 
-Sober Helpline offers ongoing family education, [family coaching sessions](/family-coaching) to help you plan the next conversation, and a community of people walking the same road. Join a free Monday night [Family Squares](/monday-zoom-registration) call, and explore [membership](/family-membership) when you're ready for a full plan.`,
+Sober Helpline offers ongoing family education, [family coaching sessions](/family-coaching) to help you plan the next conversation, and a community of people walking the same road. Join a free Monday night [Family Squares](/family-squares) call, and explore [membership](/family-membership) when you're ready for a full plan.`,
   },
   {
     id: 176,
@@ -4114,7 +4114,7 @@ No. Family support, coaching, and community are for you, right now, regardless o
 
 ## Ready for Support That Actually Helps?
 
-If you're grieving someone who is still in the room, Sober Helpline was built for you. You'll find ongoing education about how addiction works, [family coaching](/family-coaching) to help you decide what to do next, and a community of people who understand exactly what it's like to miss someone you see every day. Start with our free Monday night [Family Squares](/monday-zoom-registration) call, and explore [membership](/family-membership) when you're ready.`,
+If you're grieving someone who is still in the room, Sober Helpline was built for you. You'll find ongoing education about how addiction works, [family coaching](/family-coaching) to help you decide what to do next, and a community of people who understand exactly what it's like to miss someone you see every day. Start with our free Monday night [Family Squares](/family-squares) call, and explore [membership](/family-membership) when you're ready.`,
   },
   {
     id: 175,
@@ -4216,7 +4216,7 @@ Wait until they're sober, describe specific facts calmly, and focus on the patte
 
 ## You Don't Have to Figure This Out Alone
 
-Sober Helpline exists for families living with drinking that scares them. You'll find education on how addiction works, [family coaching](/family-coaching) to help you decide what to say and when, and a community of families who know what a blackout morning feels like. Start with our free Monday night [Family Squares](/monday-zoom-registration) call, and explore [membership](/family-membership) when you're ready.`,
+Sober Helpline exists for families living with drinking that scares them. You'll find education on how addiction works, [family coaching](/family-coaching) to help you decide what to say and when, and a community of families who know what a blackout morning feels like. Start with our free Monday night [Family Squares](/family-squares) call, and explore [membership](/family-membership) when you're ready.`,
   },
   {
     id: 174,
@@ -4310,7 +4310,7 @@ Usually not. SCAs cover clinical levels of care such as detox, residential, part
 
 ## You Do Not Have to Figure This Out Alone
 
-Getting a loved one into the right treatment is hard enough without feeling outmatched by the insurance side of it. Sober Helpline exists to make that part easier. Explore the education library, join the free Monday night [Family Squares](/monday-zoom-registration) call, book [one-on-one family coaching](/family-coaching) with a specialist who has walked families through exactly this kind of call, or explore [membership](/family-membership) when you're ready.`,
+Getting a loved one into the right treatment is hard enough without feeling outmatched by the insurance side of it. Sober Helpline exists to make that part easier. Explore the education library, join the free Monday night [Family Squares](/family-squares) call, book [one-on-one family coaching](/family-coaching) with a specialist who has walked families through exactly this kind of call, or explore [membership](/family-membership) when you're ready.`,
   },
   {
     id: 173,
@@ -4417,7 +4417,7 @@ Not necessarily. Many programs will continue treatment during an expedited appea
 
 ## Keep Learning, Keep Moving Forward
 
-Navigating insurance mid-treatment is easier with someone in your corner who has seen it before. Sober Helpline offers ongoing education, [one-on-one family coaching](/family-coaching), and a community of families who understand what you're carrying. Join our free Monday night [Family Squares](/monday-zoom-registration) call, or explore [membership](/family-membership) when you're ready.`,
+Navigating insurance mid-treatment is easier with someone in your corner who has seen it before. Sober Helpline offers ongoing education, [one-on-one family coaching](/family-coaching), and a community of families who understand what you're carrying. Join our free Monday night [Family Squares](/family-squares) call, or explore [membership](/family-membership) when you're ready.`,
   },
   {
 
@@ -5246,7 +5246,7 @@ It happens, and researchers call it natural recovery. But it's more common with 
 
 **What support groups exist for family members?**
 
-[LINK:Al-Anon:https://al-anon.org] and [LINK:Nar-Anon:https://www.nar-anon.org] are the best known. SMART Recovery Family & Friends offers a CBT-based option, and Families Anonymous is another. Sober Helpline also hosts a [LINK:free Monday night family support call:/monday-zoom-registration] if you want a place to start this week.
+[LINK:Al-Anon:https://al-anon.org] and [LINK:Nar-Anon:https://www.nar-anon.org] are the best known. SMART Recovery Family & Friends offers a CBT-based option, and Families Anonymous is another. Sober Helpline also hosts a [LINK:free Monday night family support call:/family-squares] if you want a place to start this week.
 
 **How many meetings should someone try before deciding a program isn't right?**
 
@@ -5378,7 +5378,7 @@ It depends entirely on how it is used. Testing that is agreed upon, predictable,
 
 **Keep Going**
 
-You do not have to figure out monitoring, boundaries, and aftercare on your own or invent the rules as you go. Sober Helpline offers [LINK:family education:/family-education], [LINK:family coaching:/family-coaching], and a community of people working through exactly these decisions. Start with the free resources, [LINK:join a Monday night family support call:/monday-zoom-registration], or book a coaching session when you want help building a plan that fits your family specifically.`,
+You do not have to figure out monitoring, boundaries, and aftercare on your own or invent the rules as you go. Sober Helpline offers [LINK:family education:/family-education], [LINK:family coaching:/family-coaching], and a community of people working through exactly these decisions. Start with the free resources, [LINK:join a Monday night family support call:/family-squares], or book a coaching session when you want help building a plan that fits your family specifically.`,
   },
   {
     id: 164,
@@ -5500,7 +5500,7 @@ Usually. Most centers now run virtual alumni meetings and maintain online alumni
 
 **Keep Going**
 
-Families do better when they are educated, supported, and not doing this alone. Sober Helpline offers ongoing [LINK:family education:/family-education], [LINK:family coaching:/family-coaching], and a community of people who understand exactly what this stretch of road feels like. Start with our free resources, [LINK:join a Monday night family support call:/monday-zoom-registration], or book a coaching session when you are ready for a plan built around your specific situation.`,
+Families do better when they are educated, supported, and not doing this alone. Sober Helpline offers ongoing [LINK:family education:/family-education], [LINK:family coaching:/family-coaching], and a community of people who understand exactly what this stretch of road feels like. Start with our free resources, [LINK:join a Monday night family support call:/family-squares], or book a coaching session when you are ready for a plan built around your specific situation.`,
   },
   {
 
@@ -5619,11 +5619,11 @@ Tell them the truth at their level. Younger children need to know something is w
 
 **Where can I find people who actually understand?**
 
-Family support groups are the fastest path. [LINK:Al-Anon:https://al-anon.org], [LINK:Nar-Anon:https://www.nar-anon.org], and SMART Recovery Family & Friends all offer free in-person and online meetings. Online family communities — including the [LINK:free Monday night family support calls:/monday-zoom-registration] through Sober Helpline — connect you with people who will not flinch at what you say.
+Family support groups are the fastest path. [LINK:Al-Anon:https://al-anon.org], [LINK:Nar-Anon:https://www.nar-anon.org], and SMART Recovery Family & Friends all offer free in-person and online meetings. Online family communities — including the [LINK:free Monday night family support calls:/family-squares] through Sober Helpline — connect you with people who will not flinch at what you say.
 
 **Get Support That Doesn't Require Explaining Yourself**
 
-You should not have to educate people in order to be supported. Sober Helpline offers [LINK:family education:/family-education], [LINK:one-on-one family coaching:/family-coaching], and a community already living what you are living — plus [LINK:free weekly family support calls:/monday-zoom-registration] where you can listen before you ever say a word.
+You should not have to educate people in order to be supported. Sober Helpline offers [LINK:family education:/family-education], [LINK:one-on-one family coaching:/family-coaching], and a community already living what you are living — plus [LINK:free weekly family support calls:/family-squares] where you can listen before you ever say a word.
 
 You do not have to carry this quietly anymore.`,
   },
@@ -5749,7 +5749,7 @@ Sooner than most families think. A family coach or interventionist can help you 
 
 **You Don't Have to Wait Alone**
 
-If you're in the middle of a silence right now, you don't have to guess your way through it. Sober Helpline offers [LINK:family education:/family-education], [LINK:family coaching:/family-coaching], and a community of people who understand this exact kind of waiting — including the [LINK:free Monday night family support call:/monday-zoom-registration] where you can talk with others walking the same road.
+If you're in the middle of a silence right now, you don't have to guess your way through it. Sober Helpline offers [LINK:family education:/family-education], [LINK:family coaching:/family-coaching], and a community of people who understand this exact kind of waiting — including the [LINK:free Monday night family support call:/family-squares] where you can talk with others walking the same road.
 
 Come learn what to say, what to hold, and how to be ready when the phone rings.`,
   },
@@ -5882,7 +5882,7 @@ Consider professional help when conversations consistently end in fights, when t
 
 **Get Support for Your Family**
 
-You don't have to figure out these conversations alone. Sober Helpline offers [LINK:family education:/family-education], [LINK:one-on-one family coaching:/family-coaching], and a supportive community for people navigating a loved one's addiction — including the [LINK:free Monday night family support call:/monday-zoom-registration] where you can ask questions and hear from families a few steps ahead of you.
+You don't have to figure out these conversations alone. Sober Helpline offers [LINK:family education:/family-education], [LINK:one-on-one family coaching:/family-coaching], and a supportive community for people navigating a loved one's addiction — including the [LINK:free Monday night family support call:/family-squares] where you can ask questions and hear from families a few steps ahead of you.
 
 Bring your real situation. We'll help you find the next right step.`,
   },
@@ -6004,7 +6004,7 @@ No. You can love someone and still end a conversation that has turned hostile. S
 
 Being blamed for something you did not cause is one of the loneliest parts of loving someone with addiction. It is also one of the most workable, once you have language for it and people around you who understand.
 
-Sober Helpline exists for exactly this. You will find ongoing [LINK:family education:/family-education], [LINK:coaching:/family-coaching] with people who have lived this from both sides, and a community of families working through the same conversations you are having this week. Start with the [LINK:free Monday night family support call:/monday-zoom-registration], or reach out for one-on-one coaching when you are ready for a plan built around your situation. You do not have to have the perfect response. You just have to stop carrying what was never yours.`,
+Sober Helpline exists for exactly this. You will find ongoing [LINK:family education:/family-education], [LINK:coaching:/family-coaching] with people who have lived this from both sides, and a community of families working through the same conversations you are having this week. Start with the [LINK:free Monday night family support call:/family-squares], or reach out for one-on-one coaching when you are ready for a plan built around your situation. You do not have to have the perfect response. You just have to stop carrying what was never yours.`,
   },
   {
     id: 159,
@@ -6104,7 +6104,7 @@ Support the person, not the addiction. Helping with treatment logistics, transpo
 
 **One Clear Next Step Is Enough for Today**
 
-You do not have to figure out the next conversation alone. Sober Helpline offers [LINK:family education:/family-education], [LINK:one-on-one family coaching:/family-coaching], and a community of people who have stood exactly where you are standing. Join our [LINK:free Monday night Family Squares call:/monday-zoom-registration] and build a plan for your specific situation. One clear next step is enough for today.`,
+You do not have to figure out the next conversation alone. Sober Helpline offers [LINK:family education:/family-education], [LINK:one-on-one family coaching:/family-coaching], and a community of people who have stood exactly where you are standing. Join our [LINK:free Monday night Family Squares call:/family-squares] and build a plan for your specific situation. One clear next step is enough for today.`,
   },
   {
     id: 158,
@@ -6196,7 +6196,7 @@ Yes — gently. Many people in early recovery fear they've permanently damaged t
 
 **Keep Learning, Keep Going**
 
-Early recovery asks a lot of families — including the patience to sit with a loved one who is sober but not yet okay. You don't have to figure this out alone. Sober Helpline offers ongoing [LINK:family education:/family-education], [LINK:one-on-one family coaching:/family-coaching], and a membership community built for exactly this stretch of the road, plus our [LINK:free Monday night Family Squares call:/monday-zoom-registration] where you can talk with other families walking the same path. The flatness is temporary. The support doesn't have to be.`,
+Early recovery asks a lot of families — including the patience to sit with a loved one who is sober but not yet okay. You don't have to figure this out alone. Sober Helpline offers ongoing [LINK:family education:/family-education], [LINK:one-on-one family coaching:/family-coaching], and a membership community built for exactly this stretch of the road, plus our [LINK:free Monday night Family Squares call:/family-squares] where you can talk with other families walking the same path. The flatness is temporary. The support doesn't have to be.`,
   },
   {
     id: 157,
@@ -6284,7 +6284,7 @@ Check every employer in the household, plus unions and professional associations
 
 **Keep Learning, Keep Moving**
 
-Navigating benefits is one piece of a bigger journey, and you don't have to figure out the rest alone. At Sober Helpline, we help families understand addiction and take practical steps toward recovery — through ongoing [LINK:family education:/family-education], [LINK:one-on-one family coaching:/family-coaching], and a supportive membership community. You can also join our [LINK:free Monday night Family Squares call:/monday-zoom-registration]. You'll leave with more clarity than you came with.`,
+Navigating benefits is one piece of a bigger journey, and you don't have to figure out the rest alone. At Sober Helpline, we help families understand addiction and take practical steps toward recovery — through ongoing [LINK:family education:/family-education], [LINK:one-on-one family coaching:/family-coaching], and a supportive membership community. You can also join our [LINK:free Monday night Family Squares call:/family-squares]. You'll leave with more clarity than you came with.`,
   },
   {
     id: 156,
@@ -6383,7 +6383,7 @@ Seek help when the AI relationship is displacing sleep, work, school, or human r
 
 **You Don't Have to Figure This Out Alone**
 
-If your loved one is lost in an AI relationship and won't hear your concerns, you don't have to sort through it by yourself. Explore our [LINK:family education resources:/family-education], join a [LINK:free Monday night Family Squares call:/monday-zoom-registration], or book [LINK:family coaching:/family-coaching] to talk through what's happening in your home. We'll help you understand your options and build a plan to bring your loved one back to the people who actually love them.`,
+If your loved one is lost in an AI relationship and won't hear your concerns, you don't have to sort through it by yourself. Explore our [LINK:family education resources:/family-education], join a [LINK:free Monday night Family Squares call:/family-squares], or book [LINK:family coaching:/family-coaching] to talk through what's happening in your home. We'll help you understand your options and build a plan to bring your loved one back to the people who actually love them.`,
   },
   {
     id: 155,
@@ -6579,7 +6579,7 @@ If your loved one is on your policy, you can generally ask about benefits, costs
 
 Verifying insurance benefits feels overwhelming until you've done it — then you realize it was a checklist all along. Make the calls, write everything down, and let the admissions team do the heavy lifting they do every day. Every answer you gather turns fear into a plan.
 
-If you'd like help thinking through treatment options, insurance conversations, or how to support your loved one through this next chapter, that's exactly what Sober Helpline is here for. Explore our [LINK:family education resources:/family-education], join a [LINK:free Monday night Family Squares call:/monday-zoom-registration], or book [LINK:family coaching:/family-coaching] with someone who has walked this road. You bring the willingness — we'll help you with the map.`,
+If you'd like help thinking through treatment options, insurance conversations, or how to support your loved one through this next chapter, that's exactly what Sober Helpline is here for. Explore our [LINK:family education resources:/family-education], join a [LINK:free Monday night Family Squares call:/family-squares], or book [LINK:family coaching:/family-coaching] with someone who has walked this road. You bring the willingness — we'll help you with the map.`,
   },
   {
     id: 153,
@@ -6685,7 +6685,7 @@ That's normal — many conditions go undiagnosed until someone gets sober and a 
 
 **Keep Learning, Keep Moving Forward**
 
-Sorting out co-occurring conditions is one of the harder decisions families face, and you don't have to make it alone. Sober Helpline offers [LINK:family coaching:/family-coaching], ongoing [LINK:family education:/family-education], and a membership community built for families exactly where you are right now. Explore our resources, join a [LINK:free Monday night Family Squares call:/monday-zoom-registration], or connect with a coach who can help you think through your specific situation. Start free — we're here when you're ready.`,
+Sorting out co-occurring conditions is one of the harder decisions families face, and you don't have to make it alone. Sober Helpline offers [LINK:family coaching:/family-coaching], ongoing [LINK:family education:/family-education], and a membership community built for families exactly where you are right now. Explore our resources, join a [LINK:free Monday night Family Squares call:/family-squares], or connect with a coach who can help you think through your specific situation. Start free — we're here when you're ready.`,
   },
   {
     id: 152,
@@ -6782,7 +6782,7 @@ Go where the care fits. A program that matches your loved one's clinical needs �
 
 **Keep Learning, Keep Moving Forward**
 
-Choosing where your loved one gets treatment is one of several decisions you'll navigate in the weeks ahead — and you don't have to make any of them alone. Sober Helpline offers [LINK:family coaching:/family-coaching], ongoing [LINK:family education:/family-education], and a membership community built for families exactly where you are right now. Explore our resources, join a [LINK:free Monday night Family Squares call:/monday-zoom-registration], or connect with a coach who can help you think through your specific situation. Start free — we're here when you're ready.`,
+Choosing where your loved one gets treatment is one of several decisions you'll navigate in the weeks ahead — and you don't have to make any of them alone. Sober Helpline offers [LINK:family coaching:/family-coaching], ongoing [LINK:family education:/family-education], and a membership community built for families exactly where you are right now. Explore our resources, join a [LINK:free Monday night Family Squares call:/family-squares], or connect with a coach who can help you think through your specific situation. Start free — we're here when you're ready.`,
   },
   {
     id: 151,
@@ -6919,7 +6919,7 @@ Pack using the program's list, arrange pet care and childcare, handle work leave
 
 **Keep Learning and Get Support**
 
-Waiting for a bed is one of dozens of moments in this process where families feel like they are guessing. You do not have to guess. Sober Helpline offers ongoing [LINK:family education:/family-education], [LINK:coaching sessions:/family-coaching], and a community of people navigating the same terrain — including [LINK:free weekly family support calls:/monday-zoom-registration].`,
+Waiting for a bed is one of dozens of moments in this process where families feel like they are guessing. You do not have to guess. Sober Helpline offers ongoing [LINK:family education:/family-education], [LINK:coaching sessions:/family-coaching], and a community of people navigating the same terrain — including [LINK:free weekly family support calls:/family-squares].`,
   },
   {
     id: 150,
@@ -7051,7 +7051,7 @@ Sometimes partially, but most luxury programs are out of network and require you
 
 **Keep Learning and Get Support**
 
-Choosing a treatment program is one decision inside a much longer process, and you do not have to make it alone. Sober Helpline offers [LINK:family education:/family-education], [LINK:coaching sessions:/family-coaching], and a membership community of people navigating the same decisions — including [LINK:free Monday night family support calls:/monday-zoom-registration]. If you want help comparing specific programs or building a twelve-month plan, start there.`,
+Choosing a treatment program is one decision inside a much longer process, and you do not have to make it alone. Sober Helpline offers [LINK:family education:/family-education], [LINK:coaching sessions:/family-coaching], and a membership community of people navigating the same decisions — including [LINK:free Monday night family support calls:/family-squares]. If you want help comparing specific programs or building a twelve-month plan, start there.`,
   },
   {
     id: 149,
@@ -7170,7 +7170,7 @@ You still have options: attend the education portion if allowed, work with a fam
 
 **Keep Learning and Get Support**
 
-Family week is a few days. The learning curve is longer, and you should not have to climb it alone. Sober Helpline offers ongoing [LINK:family education:/family-education], coaching, and a community of families walking the same road — including [LINK:free Monday night family support calls:/monday-zoom-registration] where you can ask real questions and get straight answers.
+Family week is a few days. The learning curve is longer, and you should not have to climb it alone. Sober Helpline offers ongoing [LINK:family education:/family-education], coaching, and a community of families walking the same road — including [LINK:free Monday night family support calls:/family-squares] where you can ask real questions and get straight answers.
 
 If you have family week coming up and want help preparing what to say, that is what a [LINK:family coaching session:/family-coaching] is for.`,
   },
@@ -7271,7 +7271,7 @@ You don't have to be perfect at this. You just have to not decide anything impor
 
 **Keep Learning and Get Support**
 
-If you are navigating treatment with someone you love, you don't have to figure it out alone. SoberHelpline.com offers [LINK:family coaching sessions:/family-coaching], structured [LINK:aftercare planning support:/blog/aftercare-planning-addiction-recovery-family-guide], and a community of people going through the same thing — plus our free [LINK:Monday night Family Squares support call:/monday-zoom-registration] where you can ask questions like this one out loud.
+If you are navigating treatment with someone you love, you don't have to figure it out alone. SoberHelpline.com offers [LINK:family coaching sessions:/family-coaching], structured [LINK:aftercare planning support:/blog/aftercare-planning-addiction-recovery-family-guide], and a community of people going through the same thing — plus our free [LINK:Monday night Family Squares support call:/family-squares] where you can ask questions like this one out loud.
 
 Start where you are. Bring your questions. We'll help you find the next right step.`,
     tags: ["family education", "rehab", "treatment", "boundaries", "early recovery"],
@@ -7389,7 +7389,7 @@ You don't need to get this perfect. You need to stay steady and keep showing up.
 
 **Keep Learning and Get Support**
 
-The first 90 days after rehab go better when families aren't figuring it out alone. SoberHelpline.com offers ongoing family education, coaching, and a community built for exactly this stretch. Explore our guide to [LINK:sober living homes:/blog/sober-living-homes-addiction-recovery-families], join our free [LINK:Monday night Family Squares support call:/monday-zoom-registration], or book a [LINK:family coaching session:/family-coaching] to build a plan that fits your family.`,
+The first 90 days after rehab go better when families aren't figuring it out alone. SoberHelpline.com offers ongoing family education, coaching, and a community built for exactly this stretch. Explore our guide to [LINK:sober living homes:/blog/sober-living-homes-addiction-recovery-families], join our free [LINK:Monday night Family Squares support call:/family-squares], or book a [LINK:family coaching session:/family-coaching] to build a plan that fits your family.`,
     tags: ["family education", "aftercare", "early recovery", "relapse prevention", "boundaries"],
     faqItems: [
       { question: "How long does it take for someone to stabilize after rehab?", answer: "Most people notice meaningful improvement in sleep, mood, and focus within three to six months, though it varies. The first 90 days after rehab are typically the most unsettled." },
@@ -7484,7 +7484,7 @@ Find a meeting this week. Sit in the back if you need to. You only have to do on
 
 **You Don't Have to Figure This Out Alone**
 
-A weekly meeting is a powerful start — and if you want more personalized guidance, that's what SoberHelpline.com is for. Explore our family education resources, join our membership community, or book a [LINK:family coaching session:/family-coaching] to build a plan that fits your specific situation. Join us for our [LINK:free Family Squares support call:/monday-zoom-registration] on Monday nights to see what family support feels like. You've carried this alone long enough.`,
+A weekly meeting is a powerful start — and if you want more personalized guidance, that's what SoberHelpline.com is for. Explore our family education resources, join our membership community, or book a [LINK:family coaching session:/family-coaching] to build a plan that fits your specific situation. Join us for our [LINK:free Family Squares support call:/family-squares] on Monday nights to see what family support feels like. You've carried this alone long enough.`,
     tags: ["family education", "Al-Anon", "support groups", "families of alcoholics", "recovery"],
     faqItems: [
       { question: "Is Al-Anon free to attend?", answer: "Yes. Al-Anon has no dues or fees. Groups pass a basket for voluntary contributions to cover rent and literature, but giving nothing is completely acceptable, especially as a newcomer." },
@@ -7564,7 +7564,7 @@ This is exactly the work we do at SoberHelpline. You don't have to figure out th
 
 Denial can make you feel invisible — like everything you say bounces off. But people in recovery consistently tell a different story. They remember the calm conversations. They remember who told them the truth with love instead of anger. When the moment of willingness finally came, they knew exactly who was safe to call.
 
-Keep being that person. Speak honestly, hold your boundaries, take care of yourself, and trust that seeds are being planted even when nothing looks like it's growing. If you'd like guidance for your specific situation — the exact words, the family strategy, the next step — explore the coaching, education, and community at SoberHelpline.com. Join our free Monday night [LINK:Family Squares:/monday-zoom-registration] call to connect with other families who genuinely understand. You don't have to do this alone.`,
+Keep being that person. Speak honestly, hold your boundaries, take care of yourself, and trust that seeds are being planted even when nothing looks like it's growing. If you'd like guidance for your specific situation — the exact words, the family strategy, the next step — explore the coaching, education, and community at SoberHelpline.com. Join our free Monday night [LINK:Family Squares:/family-squares] call to connect with other families who genuinely understand. You don't have to do this alone.`,
     tags: ["family education", "denial", "communication", "addiction", "boundaries"],
     faqItems: [
       { question: "Why do addicts deny they have a problem?", answer: "Denial is a psychological defense that protects the person from a painful truth, and substance use itself impairs the brain's ability to self-assess. Most people in denial aren't simply lying — they're protecting themselves from a reality that feels unbearable to face." },
@@ -7655,7 +7655,7 @@ If your loved one ever mentions harming themselves, take it seriously — respon
 
 The money conversation is really a love conversation in disguise. Your loved one is asking, "Will you rescue me?" and the most loving long-term answer is, "No — but I will walk with you toward something better." That answer takes practice, and it is far easier with people beside you who understand.
 
-That is what we do at SoberHelpline.com. Our education library, [LINK:family coaching and support membership:/family-coaching], and community exist to help you find the words, hold the line, and keep loving your person through it. You do not have to figure this out alone — join our free Monday night [LINK:Family Squares:/monday-zoom-registration] call to start.`,
+That is what we do at SoberHelpline.com. Our education library, [LINK:family coaching and support membership:/family-coaching], and community exist to help you find the words, hold the line, and keep loving your person through it. You do not have to figure this out alone — join our free Monday night [LINK:Family Squares:/family-squares] call to start.`,
     tags: ["family education", "enabling", "boundaries", "addiction", "money"],
     faqItems: [
       { question: "Should I give money to a family member with addiction?", answer: "Direct cash to someone in active addiction almost always supports the addiction, even when the stated need is real. Meet needs directly instead — buy the groceries, pay the treatment program, offer the ride. Your generosity stays; the cash pipeline closes." },
@@ -7747,7 +7747,7 @@ Either way, the family should debrief afterward — what worked, what didn't, an
 
 Here is the truth that takes the pressure off: there is no perfect script, and you will not say everything exactly right. What your loved one will remember is not your wording. It is that the people who love them sat down together, told the truth with kindness, and offered a way forward. That is something no addiction can easily argue with. Take a breath, prepare well, and trust that showing up with love and a plan is enough to begin.
 
-A family meeting is one conversation in a longer journey — and you don't have to navigate that journey alone. Explore our [LINK:family education library:/family-education], book a [LINK:family coaching session:/family-coaching], or join our free [LINK:Family Squares:/monday-zoom-registration] support call every Monday night. Your family's voice is stronger together — let us help you use it.`,
+A family meeting is one conversation in a longer journey — and you don't have to navigate that journey alone. Explore our [LINK:family education library:/family-education], book a [LINK:family coaching session:/family-coaching], or join our free [LINK:Family Squares:/family-squares] support call every Monday night. Your family's voice is stronger together — let us help you use it.`,
     tags: ["family meeting", "addiction conversation", "family intervention", "family recovery", "boundaries"],
     faqItems: [
       { question: "What is the difference between a family meeting and an intervention?", answer: "A family meeting is a calm, planned conversation where the family shares concerns and asks a loved one to take a next step, such as an assessment or counseling. An intervention is a more structured, often professionally led event used when a loved one is in denial or crisis, and it typically includes specific consequences if help is refused." },
@@ -7834,7 +7834,7 @@ Cross-addiction sounds discouraging, but understand what it actually reveals: yo
 
 Families who learn this pattern stop chasing individual behaviors and start supporting the deeper change — and that shift, more than any confrontation about a gaming habit, is what helps recovery take root. You don't have to have this conversation perfectly. You just have to have it honestly, and you don't have to do it alone.
 
-If any of this sounds like your household, explore our [LINK:family education library:/family-education] and [LINK:one-on-one family coaching:/family-coaching] for guidance built for exactly this stage of recovery. You can also join our free Monday night [LINK:Family Squares:/monday-zoom-registration] call — a no-commitment place to start with families walking the same road.`,
+If any of this sounds like your household, explore our [LINK:family education library:/family-education] and [LINK:one-on-one family coaching:/family-coaching] for guidance built for exactly this stage of recovery. You can also join our free Monday night [LINK:Family Squares:/family-squares] call — a no-commitment place to start with families walking the same road.`,
     tags: ["cross-addiction", "addiction transfer", "family education", "early recovery", "relapse prevention"],
     faqItems: [
       { question: "What is cross-addiction in simple terms?", answer: "Cross-addiction is when someone recovering from one addiction develops a compulsive relationship with a different substance or behavior — like an alcoholic who stops drinking and starts gambling compulsively. The substance changes, but the addictive pattern stays the same." },
@@ -7924,7 +7924,7 @@ If you take one thing from this article, take this: the fact that your loved one
 
 You don't have to wait for the wheels to come off, and you don't have to figure this out alone. Trust what you see. Start where you are.
 
-If any of this sounded like your kitchen table, don't file it away for later. Explore our [LINK:family education library:/family-education] and [LINK:one-on-one family coaching:/family-coaching] for ongoing support built for families in exactly this position. You can also join our free Monday night [LINK:Family Squares:/monday-zoom-registration] call — no commitment, just a place to start — or connect with peer communities like [LINK:Al-Anon:https://al-anon.org] and [LINK:Nar-Anon:https://www.nar-anon.org].`,
+If any of this sounded like your kitchen table, don't file it away for later. Explore our [LINK:family education library:/family-education] and [LINK:one-on-one family coaching:/family-coaching] for ongoing support built for families in exactly this position. You can also join our free Monday night [LINK:Family Squares:/family-squares] call — no commitment, just a place to start — or connect with peer communities like [LINK:Al-Anon:https://al-anon.org] and [LINK:Nar-Anon:https://www.nar-anon.org].`,
     tags: ["high-functioning addiction", "family education", "denial", "alcohol use disorder", "early intervention"],
     faqItems: [
       { question: "Is high-functioning addiction a real diagnosis?", answer: "No. Clinicians diagnose substance use disorder on a spectrum of mild, moderate, or severe based on specific criteria. \"High-functioning\" simply describes someone whose external life hasn't visibly collapsed. A person can be high-functioning and still have a severe substance use disorder." },
@@ -8009,7 +8009,7 @@ A ten-minute phone call to your insurer and a few direct questions to the treatm
 
 Navigating in-network vs out-of-network rehab decisions can feel like a second full-time job at the worst possible moment. Take a breath. You do not have to get every detail perfect — ask direct questions, write down the answers, and choose the best available option for your loved one and your finances. The fact that you are researching this carefully means your loved one already has an advocate most people never get.
 
-If you want help thinking through treatment options, insurance questions, or how to talk with your loved one about getting help, our [LINK:family coaching:/family-coaching] and [LINK:family education library:/family-education] offer ongoing education and one-on-one support built for families exactly where you are. You can also join our free Monday night [LINK:Family Squares:/monday-zoom-registration] call, or connect with peer support communities like [LINK:Al-Anon:https://al-anon.org] and [LINK:Nar-Anon:https://www.nar-anon.org]. You do not have to figure this out alone.`,
+If you want help thinking through treatment options, insurance questions, or how to talk with your loved one about getting help, our [LINK:family coaching:/family-coaching] and [LINK:family education library:/family-education] offer ongoing education and one-on-one support built for families exactly where you are. You can also join our free Monday night [LINK:Family Squares:/family-squares] call, or connect with peer support communities like [LINK:Al-Anon:https://al-anon.org] and [LINK:Nar-Anon:https://www.nar-anon.org]. You do not have to figure this out alone.`,
     tags: ["treatment", "insurance", "rehab costs", "single case agreement", "family support"],
     faqItems: [
       { question: "Is out-of-network rehab covered by insurance?", answer: "Sometimes. PPO plans usually include out-of-network benefits with a higher deductible and coinsurance, while HMO and EPO plans generally cover out-of-network treatment only in emergencies. Call member services to confirm before assuming coverage either way." },
@@ -8089,7 +8089,7 @@ FMLA protects the job, but the leave itself is unpaid. Several other workplace b
 
 Fear of job loss keeps people sick. But the reality is that federal law, state law, and most employer benefit packages are built to support treatment, not punish it. If you or someone you love has been putting off getting help because of work, the path is clearer than it feels: confirm FMLA eligibility, loop in the EAP, verify short-term disability, and let the treatment program's admissions team handle the paperwork alongside you. People go to treatment and return to their careers every single day. Recovery and employment are not competing goals — protecting one is how you protect the other.
 
-Navigating leave, insurance, and treatment decisions is a lot to carry alone — and you don't have to. Our [LINK:family coaching:/family-coaching] and [LINK:family education library:/family-education] help families build a plan that protects your loved one, your family, and your future. You can also join our free Monday night [LINK:Family Squares:/monday-zoom-registration] call, or explore our guide to [LINK:questions to ask a treatment center:/treatment-questions] before you commit. Peer support communities like [LINK:Al-Anon:https://al-anon.org] and [LINK:Nar-Anon:https://www.nar-anon.org] can also help family members through this stretch.`,
+Navigating leave, insurance, and treatment decisions is a lot to carry alone — and you don't have to. Our [LINK:family coaching:/family-coaching] and [LINK:family education library:/family-education] help families build a plan that protects your loved one, your family, and your future. You can also join our free Monday night [LINK:Family Squares:/family-squares] call, or explore our guide to [LINK:questions to ask a treatment center:/treatment-questions] before you commit. Peer support communities like [LINK:Al-Anon:https://al-anon.org] and [LINK:Nar-Anon:https://www.nar-anon.org] can also help family members through this stretch.`,
     tags: ["treatment", "FMLA", "job protection", "insurance", "family support"],
     faqItems: [
       { question: "Does FMLA cover going to rehab?", answer: "Yes. Substance use disorder is a serious health condition under FMLA, and eligible employees can take up to 12 weeks of unpaid, job-protected leave for inpatient or outpatient addiction treatment provided by a healthcare provider." },
@@ -8177,7 +8177,7 @@ Healing starts with separating what is actually yours to carry from what never w
 
 The child who held your family together deserved protection, not a job. And the adult reading this deserves a life that isn't organized around someone else's addiction. Letting go of the caretaker role doesn't mean you love your person any less — it means you're finally including yourself among the people worth taking care of. Start small, stay decided, and let someone help you for a change.
 
-If you're ready for guidance, our [LINK:family coaching:/family-coaching] and [LINK:family education library:/family-education] are built for exactly this — untangling old roles, setting limits that hold, and getting your life back. You can also join our free Monday night [LINK:Family Squares:/monday-zoom-registration] call and land somewhere steady while you find your footing.`,
+If you're ready for guidance, our [LINK:family coaching:/family-coaching] and [LINK:family education library:/family-education] are built for exactly this — untangling old roles, setting limits that hold, and getting your life back. You can also join our free Monday night [LINK:Family Squares:/family-squares] call and land somewhere steady while you find your footing.`,
     tags: ["family recovery", "parentification", "adult children", "codependency", "enabling"],
     faqItems: [
       { question: "What is parentification in simple terms?", answer: "Parentification is a role reversal where a child takes on adult responsibilities — practical tasks, emotional caretaking, or both — because the adults in the home are unable to. In addicted families it's common, because the addiction consumes the parents' capacity and a child fills the gap." },
@@ -8342,7 +8342,7 @@ For families, the hardest part is often the drive home. That quiet can feel like
 
 Getting someone to the point of admission takes more than most people realize. If that day is close, take a breath: the process is more predictable than it feels right now. You do not have to know everything — just take the next step, and then the one after that.
 
-Stay decided. The center's job is to treat your loved one. Your job is to hand them off well and then take care of yourself so you can be steady for the long road of recovery ahead. If you want a place to land after that drive home, join our free Monday night [LINK:Family Squares:/monday-zoom-registration] call or talk with our [LINK:family coaching team:/family-coaching] — they have walked this exact stretch with hundreds of families.`,
+Stay decided. The center's job is to treat your loved one. Your job is to hand them off well and then take care of yourself so you can be steady for the long road of recovery ahead. If you want a place to land after that drive home, join our free Monday night [LINK:Family Squares:/family-squares] call or talk with our [LINK:family coaching team:/family-coaching] — they have walked this exact stretch with hundreds of families.`,
     tags: ["treatment", "rehab admissions", "family support", "intake day", "insurance"],
     faqItems: [
       { question: "How long does the rehab admissions process take?", answer: "It can take anywhere from a few hours to a few days. When a bed is available and the situation is urgent, some centers admit the same day. Insurance verification and clinical assessment are usually what determine the timeline." },
@@ -8438,7 +8438,7 @@ You do not have to become an expert overnight. You just have to ask better quest
 
 **Keep Learning and Get Support**
 
-You do not have to navigate the treatment world alone. SoberHelpline.com offers ongoing education, [family coaching](/family-coaching), and a supportive community for families learning how to help a loved one and take care of themselves in the process. Explore our resources, [join a free Monday night family support call](/monday-zoom-registration), or connect with a coach when you are ready for a plan built around your situation.`,
+You do not have to navigate the treatment world alone. SoberHelpline.com offers ongoing education, [family coaching](/family-coaching), and a supportive community for families learning how to help a loved one and take care of themselves in the process. Explore our resources, [join a free Monday night family support call](/family-squares), or connect with a coach when you are ready for a plan built around your situation.`,
     faqItems: [
       { question: "What is the average success rate of drug rehab?", answer: "There is no reliable, standardized average, because programs define and measure success differently and no independent body audits their claims. Research on addiction as a chronic condition suggests that relapse is common and recovery often takes multiple attempts, so any single tidy percentage should be treated with caution." },
       { question: "Why do rehabs advertise such high success rates?", answer: "Treatment is a competitive business, and an impressive statistic helps attract admissions. Because outcome reporting is largely unregulated, a program can choose a flattering definition of success — such as counting only clients who completed the program or who responded positively to a follow-up survey — and publish a high number without proving it." },
@@ -8525,7 +8525,7 @@ Keep it small, keep it sincere, and keep coming back. Steady recognition, offere
 
 **Keep Learning and Find Support**
 
-Supporting a loved one through recovery is a long road, and you do not have to walk it without guidance. SoberHelpline.com offers ongoing [family coaching](/family-coaching), education, and support designed to help you respond with clarity and confidence at every stage. Explore our resources, [join a free family support call](/monday-zoom-registration), or connect with a coach when you are ready for a second set of eyes and a plan that holds under stress.`,
+Supporting a loved one through recovery is a long road, and you do not have to walk it without guidance. SoberHelpline.com offers ongoing [family coaching](/family-coaching), education, and support designed to help you respond with clarity and confidence at every stage. Explore our resources, [join a free family support call](/family-squares), or connect with a coach when you are ready for a second set of eyes and a plan that holds under stress.`,
     faqItems: [
       { question: "What is a good gift for a recovery milestone?", answer: "Good milestone gifts are meaningful without being pressuring. Sober milestone coins or chips, a thoughtful book, a journal, or a shared experience like a hike or concert all work well. Avoid anything that hints at expectations about the future, and skip gifts involving alcohol." },
       { question: "Should I throw a surprise party for someone in recovery?", answer: "Usually not, especially in early recovery. Surprise parties can put a person on the spot in front of a crowd and may include triggers they are not ready for. Ask first how they want to mark the milestone, and let their comfort guide the plan." },
@@ -8638,7 +8638,7 @@ Recovery is not the absence of temptation. It's the ability to face temptation a
 
 Navigating your loved one's recovery — through summer, holidays, and every ordinary Tuesday in between — is one of the hardest things a family can do. It requires patience with your loved one and with yourself.
 
-If you're looking for ongoing education, support, and practical guidance, SoberHelpline.com is here for you. From [family coaching sessions](/family-coaching) to a supportive membership community and our free Monday night [Family Squares](/monday-zoom-registration) call, you'll find real help from people who understand what you're going through.
+If you're looking for ongoing education, support, and practical guidance, SoberHelpline.com is here for you. From [family coaching sessions](/family-coaching) to a supportive membership community and our free Monday night [Family Squares](/family-squares) call, you'll find real help from people who understand what you're going through.
 
 This summer can be different. For your loved one — and for your whole family.`,
     faqItems: [
@@ -9470,7 +9470,7 @@ You don't need a medical degree to use this knowledge well. A few practical shif
 
 Tolerance and withdrawal aren't moral failings — they're biology doing what biology does. That doesn't mean there's nothing you can do, and it doesn't mean your loved one is off the hook for their choices. It means the path forward usually requires more than willpower: it requires the right kind of support, often medical, often professional, and almost always sustained over time.
 
-You don't have to figure this out alone. SoberHelpline.com offers ongoing education, coaching, and a community of families who understand exactly what you're carrying — including free Monday night [LINK:Family Squares:/monday-zoom-registration] calls where you can ask questions and hear from others walking the same road.`,
+You don't have to figure this out alone. SoberHelpline.com offers ongoing education, coaching, and a community of families who understand exactly what you're carrying — including free Monday night [LINK:Family Squares:/family-squares] calls where you can ask questions and hear from others walking the same road.`,
     tags: ["family education", "tolerance", "withdrawal", "medical detox", "addiction"],
     faqItems: [
       { question: "Is it dangerous to stop drinking or using drugs suddenly?", answer: "For some substances — especially alcohol and benzodiazepines — yes, it can be medically dangerous and in rare cases life-threatening due to seizure risk. Opioid withdrawal is rarely fatal on its own but can be severe and is often a major relapse trigger. Anyone considering stopping after heavy or prolonged use should talk to a medical professional first." },
@@ -9541,7 +9541,7 @@ Relapse is hard — for the person living it and for everyone who loves them. Bu
 
 **Keep Learning, Keep Going**
 
-If you're navigating a relapse — or trying to prevent one — you don't have to figure it out alone. SoberHelpline.com offers ongoing education, family coaching, and a free Monday night [LINK:Family Squares:/monday-zoom-registration] call for families facing exactly this. Come as you are.`,
+If you're navigating a relapse — or trying to prevent one — you don't have to figure it out alone. SoberHelpline.com offers ongoing education, family coaching, and a free Monday night [LINK:Family Squares:/family-squares] call for families facing exactly this. Come as you are.`,
     tags: ["family education", "relapse", "brain science", "recovery", "addiction"],
     faqItems: [
       { question: "Does relapse mean treatment didn't work?", answer: "No. Relapse rates for addiction are similar to those of other chronic illnesses, and a relapse is often a signal that the treatment plan needs to be adjusted — not that it failed entirely. Many people who relapse go on to build lasting recovery, often with a stronger plan in place." },
@@ -9714,7 +9714,7 @@ What matters more than the label is what your family does next: getting clear on
 
 **You Don't Have to Sort This Out Alone**
 
-If you're trying to understand where your loved one's situation fits and what kind of support actually makes sense, that's exactly the kind of thing a coaching conversation can help untangle. SoberHelpline.com offers [family coaching](/family-coaching), a [member community](/family-membership), and free [Monday night Family Squares calls](/monday-zoom-registration) — a place to bring your specific situation and get grounded, practical guidance instead of guesswork.
+If you're trying to understand where your loved one's situation fits and what kind of support actually makes sense, that's exactly the kind of thing a coaching conversation can help untangle. SoberHelpline.com offers [family coaching](/family-coaching), a [member community](/family-membership), and free [Monday night Family Squares calls](/family-squares) — a place to bring your specific situation and get grounded, practical guidance instead of guesswork.
 
 **Frequently Asked Questions**
 
@@ -10847,7 +10847,7 @@ Understanding why someone uses does not mean tolerating the harm their use creat
 
 When you understand self-medication and addiction, the question shifts from "Why won't they just stop?" to "What are they carrying, and how do we get them real help for it?" That shift matters. It softens shame, sharpens strategy, and reminds everyone involved that recovery is not just about removing a substance — it's about healing what the substance was covering up.
 
-You don't have to figure this out alone, and you don't have to wait for a crisis to start learning. The more you understand, the more effective your love becomes. Sober Helpline offers ongoing family education, one-on-one [family coaching](/family-coaching), and a supportive membership community built for exactly this situation. Join our free [Monday night Family Squares Zoom](/monday-zoom-registration), or explore coaching to build a plan that fits your family. For peer support, organizations like [Al-Anon](https://al-anon.org) and [Nar-Anon](https://nar-anon.org) offer meetings for families navigating a loved one's substance use.
+You don't have to figure this out alone, and you don't have to wait for a crisis to start learning. The more you understand, the more effective your love becomes. Sober Helpline offers ongoing family education, one-on-one [family coaching](/family-coaching), and a supportive membership community built for exactly this situation. Join our free [Monday night Family Squares Zoom](/family-squares), or explore coaching to build a plan that fits your family. For peer support, organizations like [Al-Anon](https://al-anon.org) and [Nar-Anon](https://nar-anon.org) offer meetings for families navigating a loved one's substance use.
 
 ## Frequently Asked Questions About Self-Medication and Addiction
 
@@ -10974,7 +10974,7 @@ Navigating your loved one's treatment — including decisions about medication �
 
 At Sober Helpline, we work with families every day who are sitting with exactly these questions: Is this the right treatment? Am I helping or enabling? What should I actually be doing right now? Our [family coaching team](/family-coaching) can help you understand what your loved one's clinical team is recommending, process your own concerns without judgment, and find the most effective role you can play in their recovery.
 
-Your loved one's recovery matters. So does yours. Explore [family coaching](/family-coaching), [family education](/family-education), and the free [Monday night Family Squares Zoom](/monday-zoom-registration) — a space to ask the hard questions alongside people who genuinely understand what you're going through. For peer-based family support, organizations like [Al-Anon](https://al-anon.org) and [Nar-Anon](https://nar-anon.org) also offer meetings for families navigating a loved one's substance use.
+Your loved one's recovery matters. So does yours. Explore [family coaching](/family-coaching), [family education](/family-education), and the free [Monday night Family Squares Zoom](/family-squares) — a space to ask the hard questions alongside people who genuinely understand what you're going through. For peer-based family support, organizations like [Al-Anon](https://al-anon.org) and [Nar-Anon](https://nar-anon.org) also offer meetings for families navigating a loved one's substance use.
 
 ## Frequently Asked Questions About Medication-Assisted Treatment
 
@@ -11082,7 +11082,7 @@ It tends to be strongest in the first year, when the brain's reward system is st
 
 **What Should the Family Do Next?**
 
-If romanticizing alcohol or drug use is frequent or appears alongside isolation, skipped recovery support, or other relapse warning signs, book [LINK:private family coaching:/family-coaching] and make a response plan before the next crisis. If there is no immediate risk and you need a place to start, join the free [LINK:Monday night Family Squares Zoom:/monday-zoom-registration] with one specific question. Choose the next step that matches the risk; do not try to argue your loved one out of euphoric recall.`,
+If romanticizing alcohol or drug use is frequent or appears alongside isolation, skipped recovery support, or other relapse warning signs, book [LINK:private family coaching:/family-coaching] and make a response plan before the next crisis. If there is no immediate risk and you need a place to start, join the free [LINK:Monday night Family Squares Zoom:/family-squares] with one specific question. Choose the next step that matches the risk; do not try to argue your loved one out of euphoric recall.`,
   },
   {
     id: 111,
@@ -24388,7 +24388,7 @@ The families who get their loved ones into treatment are not always the ones wit
 
 At SoberHelpline.com, we work with families every day to help them understand their insurance options, advocate for their loved ones, and make informed decisions about treatment. Whether you're just starting to research or you've already hit your first denial, we're here to help you take the next right step.
 
-Visit [LINK:SoberHelpline.com:/family-coaching] to explore our family coaching services, join our [LINK:membership community:/family-membership], or sign up for our free Monday night [LINK:Family Squares support call:/monday-zoom-registration]. You've already done the hardest part — deciding that something needs to change. Let us help you figure out what comes next.
+Visit [LINK:SoberHelpline.com:/family-coaching] to explore our family coaching services, join our [LINK:membership community:/family-membership], or sign up for our free Monday night [LINK:Family Squares support call:/family-squares]. You've already done the hardest part — deciding that something needs to change. Let us help you figure out what comes next.
 
 **Frequently Asked Questions About Prior Authorization for Addiction Treatment**
 
@@ -25094,6 +25094,10 @@ You don't have to pretend it's easy. You don't have to minimize what you've been
 That's the promise of neuroplasticity. That's the foundation of real hope.
 
 At SoberHelpline.com, we help families understand the science behind addiction and navigate the recovery journey — through education, one-on-one coaching, and a community that knows exactly what you're going through. If you're supporting a loved one in recovery, you don't have to figure this out alone. [LINK:Explore family coaching:/family-coaching] or [LINK:join the Monday family Zoom:/family-squares] to take the next step.`,
+    author: "Matt Brown",
+    date: "2026-05-13",
+    category: "Family Education",
+    readTime: "9 min read",
     image: brainRecoveryNeuroplasticityImg,
     keywords: ["brain recovery from addiction", "neuroplasticity addiction recovery", "how long does brain take to heal addiction", "addiction brain healing", "family support brain recovery", "PAWS brain recovery"],
     tags: ["brain science", "neuroplasticity", "recovery", "family education", "PAWS"],
@@ -25687,7 +25691,7 @@ Ambiguous grief asks something very hard of families: to stay present with loss 
 
 But you don't have to carry it silently, or alone, or until the situation resolves. You can grieve what has been lost. You can acknowledge the love that makes this hard. You can take care of yourself right now — not as a betrayal of your loved one, but as a commitment to your own life and the people who depend on you.
 
-If you're looking for a place where your grief is understood — where you can connect with others who get it, access coaching from someone who has been in the middle of this work for 20+ years, and find practical support at every step — SoberHelpline.com was built for exactly this. Join our free Monday night [LINK:Family Squares:/monday-zoom-registration] call to connect with other families who genuinely understand. You don't have to wait for things to get better over there before things get better for you.`,
+If you're looking for a place where your grief is understood — where you can connect with others who get it, access coaching from someone who has been in the middle of this work for 20+ years, and find practical support at every step — SoberHelpline.com was built for exactly this. Join our free Monday night [LINK:Family Squares:/family-squares] call to connect with other families who genuinely understand. You don't have to wait for things to get better over there before things get better for you.`,
     image: ambiguousGriefLovingSomeoneAddictionImg,
     keywords: ["grief when loved one is addicted", "ambiguous grief addiction", "ambiguous loss addiction", "grieving someone still alive", "family grief addiction"],
     tags: ["family education", "grief", "ambiguous loss", "addiction", "mental health"],

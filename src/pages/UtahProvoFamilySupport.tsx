@@ -70,7 +70,7 @@ export default function UtahProvoFamilySupport() {
               without anyone in your community knowing.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -233,7 +233,7 @@ export default function UtahProvoFamilySupport() {
                         </li>
                       ))}
                     </ul>
-                    <Link to="/monday-zoom-registration">
+                    <Link to="/family-squares">
                       <Button className="gap-2"><Calendar className="h-4 w-4" />Reserve Your Spot</Button>
                     </Link>
                   </div>
@@ -306,7 +306,7 @@ export default function UtahProvoFamilySupport() {
               Free Family Squares meeting every Monday — anonymous and judgment-free.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/monday-zoom-registration"><Button className="gap-2"><Calendar className="h-4 w-4" />Join Free Family Squares</Button></Link>
+              <Link to="/family-squares"><Button className="gap-2"><Calendar className="h-4 w-4" />Join Free Family Squares</Button></Link>
               <a href="tel:4582988008"><Button variant="outline" className="gap-2"><Phone className="h-4 w-4" />(458) 298-8008</Button></a>
             <WhatsAppLink source="utah_provo_cta_2" variant="button" />
             </div>

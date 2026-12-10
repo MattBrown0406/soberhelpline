@@ -148,7 +148,7 @@ export default function FamilyForumLanding() {
                 Judgment-free. Anonymous. Always available.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/monday-zoom-registration">
+                <Link to="/family-squares">
                   <Button size="lg" className="gap-2 bg-logo-blue hover:bg-logo-blue/90 text-white px-8">
                     <Calendar className="h-4 w-4" />
                     Start with Family Squares, Free Every Monday
@@ -429,7 +429,7 @@ export default function FamilyForumLanding() {
               You can join them today.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2 bg-logo-blue hover:bg-logo-blue/90 text-white px-8">
                   <Calendar className="h-4 w-4" />
                   Join Family Squares, Free Every Monday
@@ -451,7 +451,7 @@ export default function FamilyForumLanding() {
               </Link>
             </div>
             <p className="text-xs text-muted-foreground mt-4">
-              Not ready to join? The <Link to="/monday-zoom-registration" className="text-primary hover:underline">free Family Squares meeting</Link> is open to everyone, no membership required.
+              Not ready to join? The <Link to="/family-squares" className="text-primary hover:underline">free Family Squares meeting</Link> is open to everyone, no membership required.
             </p>
           </div>
         </section>

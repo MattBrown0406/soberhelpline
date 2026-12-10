@@ -74,7 +74,7 @@ export default function CaliforniaSanFranciscoFamilySupport() {
               devastating addiction environments in the country. Free expert support is available now.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2 w-full sm:w-auto">
                   <Calendar className="h-4 w-4" />
                   Free Family Squares — Mondays, 7:00 PM Pacific
@@ -262,7 +262,7 @@ export default function CaliforniaSanFranciscoFamilySupport() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/monday-zoom-registration">
+                <Link to="/family-squares">
                   <Button className="gap-2">
                     <Calendar className="h-4 w-4" />
                     Register for Family Squares
@@ -346,7 +346,7 @@ export default function CaliforniaSanFranciscoFamilySupport() {
               Free Family Squares on Mondays or private coaching by appointment, for SF families.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares

@@ -409,7 +409,7 @@ export default function ZoomRecordings() {
                 Join us live every Monday at 7:00 PM Pacific!
               </p>
               <Button asChild variant="outline" className="mt-4 min-h-11 gap-2 rounded-xl px-5">
-                <Link to="/monday-zoom-registration">
+                <Link to="/family-squares">
                   <Calendar className="w-4 h-4" aria-hidden="true" />
                   Register for Next Session
                 </Link>

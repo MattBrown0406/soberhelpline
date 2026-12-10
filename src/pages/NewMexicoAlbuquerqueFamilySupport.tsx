@@ -69,7 +69,7 @@ export default function NewMexicoAlbuquerqueFamilySupport() {
               Albuquerque are navigating one of the most severe addiction crises in the country — and deserve real support.
             </p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2 w-full sm:w-auto h-auto min-h-11 whitespace-normal py-3">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -256,7 +256,7 @@ export default function NewMexicoAlbuquerqueFamilySupport() {
                   ))}
                 </ul>
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <Link to="/monday-zoom-registration">
+                  <Link to="/family-squares">
                     <Button size="lg" className="gap-2">
                       <Calendar className="h-4 w-4" />
                       Register for Family Squares
@@ -325,7 +325,7 @@ export default function NewMexicoAlbuquerqueFamilySupport() {
               Real support is available right now.
             </p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares

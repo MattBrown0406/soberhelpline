@@ -89,7 +89,7 @@ export default function NewMexicoFamilySupport() {
               New Mexico families can start with the free Family Squares meeting, book private coaching, or call when the situation may require intervention planning.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2 w-full sm:w-auto">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares — Mondays, 7:00 PM Pacific
@@ -456,7 +456,7 @@ export default function NewMexicoFamilySupport() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/monday-zoom-registration">
+                <Link to="/family-squares">
                   <Button size="lg" className="gap-2">
                     <Calendar className="h-4 w-4" />
                     Register for This Monday's Zoom
@@ -482,7 +482,7 @@ export default function NewMexicoFamilySupport() {
                       No judgment. No shame. No agenda.
                     </div>
                   </div>
-                  <Link to="/monday-zoom-registration" className="block mt-6">
+                  <Link to="/family-squares" className="block mt-6">
                     <Button className="w-full">Reserve Your Spot</Button>
                   </Link>
                 </div>
@@ -639,7 +639,7 @@ export default function NewMexicoFamilySupport() {
               Join thousands of families who've found clarity, direction, and hope through Sober Helpline.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/monday-zoom-registration">
+              <Link to="/family-squares">
                 <Button size="lg" className="gap-2">
                   <Calendar className="h-4 w-4" />
                   Join Free Family Squares
