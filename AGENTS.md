@@ -10,3 +10,4 @@
 - Preserve the generated cron-auth helper and use managed HTTP scheduling controls rather than hand-authored HTTP cron SQL; this keeps callback credentials under platform management.
 - Keep private-guide startup isolated from site bootstrap; catch both startup imports with a single storage-guarded document retry and a visible fallback so transient fetch failures cannot leave a blank screen or reload loop.
 - Ecosystem Spine hub events are sent directly from `_shared/spine.ts` (no outbox table or cron) and need the HUB_INGEST_KEY secret; keep it sending, since the hub feeds HubSpot and Mailchimp for every site.
+- PayPal membership webhooks must return retryable errors for failed writes/lookups or missing checkout rows, and activate only verified ACTIVE agreements while preserving admin revocations; this prevents acknowledged payments leaving members pending.

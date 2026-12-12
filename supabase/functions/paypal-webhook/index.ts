@@ -1,4 +1,6 @@
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { z } from 'npm:zod@3';
 import {
   centsToPayPalValue,
   COACHING_MEMBER_CENTS,
@@ -29,10 +31,11 @@ const COACHING_CAPTURE_VALUES = new Set([
   centsToPayPalValue(COACHING_MEMBER_CENTS),
 ]);
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
+const WebhookSchema = z.object({
+  id: z.string().min(1),
+  event_type: z.string().min(1),
+  resource: z.record(z.any()),
+}).passthrough();
 
 // PayPal webhook event types we care about
 const SUBSCRIPTION_ACTIVATED = 'BILLING.SUBSCRIPTION.ACTIVATED';
@@ -158,7 +161,13 @@ Deno.serve(async (req) => {
 
     console.log('PayPal webhook signature verified successfully');
 
-    const body = JSON.parse(bodyText);
+    const parsed = WebhookSchema.safeParse(JSON.parse(bodyText));
+    if (!parsed.success) {
+      return new Response(JSON.stringify({ error: 'Invalid webhook payload' }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const body = parsed.data;
     const eventType = body.event_type;
     const resource = body.resource;
     handledEventType = typeof eventType === 'string' ? eventType : null;
@@ -222,6 +231,12 @@ Deno.serve(async (req) => {
             JSON.stringify({ error: 'Failed to activate subscription' }),
             { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
           );
+        }
+
+        if (!data || data.length === 0) {
+          // The notification can beat the checkout row insert. Ask PayPal to
+          // redeliver instead of permanently acknowledging an unapplied event.
+          throw new Error('Subscription row not yet available');
         }
 
         console.log('Subscription activated successfully:', data);
@@ -319,13 +334,12 @@ Deno.serve(async (req) => {
       }
 
       case PAYMENT_COMPLETED: {
-        // Update next billing date when payment is completed
+        // A payment notice is also a safety net for a missed activation notice.
         const billingAgreementId = resource.billing_agreement_id;
         if (billingAgreementId) {
           console.log(`Payment completed for subscription: ${billingAgreementId}`);
           
           // Fetch latest subscription details from PayPal to get updated next_billing_time
-          try {
             const accessToken = await getPayPalAccessToken();
             const subResponse = await fetch(
               `${PAYPAL_API_BASE}/v1/billing/subscriptions/${billingAgreementId}`,
@@ -341,7 +355,6 @@ Deno.serve(async (req) => {
               const subDetails = await subResponse.json();
               const nextBillingTime = subDetails.billing_info?.next_billing_time;
 
-              if (nextBillingTime) {
                 // Only (re)activate when PayPal itself reports the agreement ACTIVE.
                 // A late sale on an agreement that was already cancelled must not
                 // reopen an open-ended membership; it only refreshes the billing date.
@@ -349,30 +362,30 @@ Deno.serve(async (req) => {
                 const paypalActive = String(subDetails.status ?? '').toUpperCase() === 'ACTIVE' &&
                   !(await hasAdminRevokedRow(supabaseClient, billingAgreementId));
                 const saleUpdate: Record<string, unknown> = {
-                  next_billing_date: nextBillingTime,
                   updated_at: new Date().toISOString(),
                 };
+                if (nextBillingTime) saleUpdate.next_billing_date = nextBillingTime;
                 if (paypalActive) {
                   saleUpdate.status = 'active';
                   saleUpdate.access_ends_at = null;
+                  if (subDetails.start_time) saleUpdate.start_date = subDetails.start_time;
                 }
-                const { error: updateError } = await supabaseClient
+                const { data: updatedRows, error: updateError } = await supabaseClient
                   .from('provider_subscriptions')
                   .update(saleUpdate)
-                  .eq('paypal_subscription_id', billingAgreementId);
+                  .eq('paypal_subscription_id', billingAgreementId)
+                  .select('id');
 
                 if (updateError) {
-                  console.error('Error updating next_billing_date:', updateError);
+                  throw new Error(`Payment membership update failed: ${updateError.message}`);
+                } else if (!updatedRows || updatedRows.length === 0) {
+                  throw new Error('Subscription row not yet available');
                 } else {
                   console.log(`Updated next_billing_date to ${nextBillingTime} for ${billingAgreementId}`);
                 }
-              }
             } else {
-              console.error('Failed to fetch subscription details after payment:', await subResponse.text());
+              throw new Error(`PayPal subscription lookup failed: ${subResponse.status}`);
             }
-          } catch (fetchErr) {
-            console.error('Error fetching subscription details after payment:', fetchErr);
-          }
         }
         break;
       }
