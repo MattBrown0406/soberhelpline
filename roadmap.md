@@ -1,6 +1,7 @@
 # Current tasks
 
-- [ ] Connect PayPal payment/activation notifications, make membership updates retryable, run synthetic handler tests, and deploy only paypal-webhook. Verify configuration and unsigned-request rejection; real next-payment delivery remains a live-event check.
+- [x] Connect PayPal payment/activation notifications and deploy only paypal-webhook with retryable failed writes/lookups/missing rows. Synthetic handler tests pass; one matching PayPal endpoint, saved verification ID and payment/activation events verified; deployed unsigned request rejected with 401. Build OK. No payments, replayed real events, membership-row changes, or schedule changes.
+- [ ] Verify delivery and automatic activation after the next genuine PayPal subscription payment; waits on a new real payment, with no test charges or historical replays.
 
 - [x] Add the December 9 repeat-rehab insurance article as 219 with a hosted no-text photo, all six FAQs, available suggested links and listing entries; 242 article renders pass, desktop/phone card navigation, photos, FAQs, links and width checks pass without page errors, and build OK. Publication authorized and ready to request; no backend changes.
 
