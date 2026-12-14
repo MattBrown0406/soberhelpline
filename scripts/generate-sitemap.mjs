@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
 import { SITE_URL, sitemapPriority, sitemapChangefreq, excludedSitemapRoutes, canonicalRouteAliases, isAppLinkRoute } from './seo-routes.mjs';
 
 const root = process.cwd();
@@ -8,7 +7,10 @@ const appPath = path.join(root, 'src', 'App.tsx');
 const blogPath = path.join(root, 'src', 'data', 'blogPosts.ts');
 const familyAnswersPath = path.join(root, 'src', 'data', 'familyAddictionAnswers.ts');
 const outPath = path.join(root, 'public', 'sitemap.xml');
-const now = new Date().toISOString().slice(0, 10);
+// Keep existing dates whose content-change provenance is unknown; never invent dates at generation time.
+const existingXml = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : '';
+const existingLastModified = new Map([...existingXml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)]
+  .map(([, loc, date]) => [loc.replace(SITE_URL, '') || '/', date]));
 
 const appSource = fs.readFileSync(appPath, 'utf8');
 const routeMatches = [...appSource.matchAll(/<Route\s+path="([^"]+)"/g)].map((m) => m[1]);
@@ -56,21 +58,6 @@ const urls = [...new Set([...routes, ...blogSlugs, ...familyAnswerRoutes])].sort
   return a.localeCompare(b);
 });
 
-const gitDateCache = new Map();
-const gitLastModified = (relativePath) => {
-  if (!relativePath) return now;
-  if (gitDateCache.has(relativePath)) return gitDateCache.get(relativePath);
-  const result = spawnSync('git', ['log', '-1', '--format=%cs', '--', relativePath], {
-    cwd: root,
-    encoding: 'utf8',
-  });
-  const date = result.status === 0 && /^\d{4}-\d{2}-\d{2}$/.test(result.stdout.trim())
-    ? result.stdout.trim()
-    : now;
-  gitDateCache.set(relativePath, date);
-  return date;
-};
-
 const componentFiles = new Map();
 for (const [, component, pageFile] of appSource.matchAll(/import\s+([A-Za-z0-9_]+)\s+from\s+["']\.\/pages\/([^"']+)["']/g)) {
   componentFiles.set(component, `src/pages/${pageFile}.tsx`);
@@ -86,14 +73,16 @@ const routeSourceFiles = new Map();
 for (const [, route, component] of appSource.matchAll(/<Route\s+path="([^"]+)"\s+element=\{<([A-Za-z0-9_]+)/g)) {
   routeSourceFiles.set(route, componentFiles.get(component) || 'src/App.tsx');
 }
-const familyAnswersDate = gitLastModified('src/data/familyAddictionAnswers.ts');
 const lastModifiedFor = (route) => {
   if (blogLastModified.get(route)) return blogLastModified.get(route);
-  if (route.startsWith('/family-addiction-answers/')) return familyAnswersDate;
-  return gitLastModified(routeSourceFiles.get(route) || 'src/App.tsx');
+  // Shared-file and App.tsx dates are not page-specific content timestamps.
+  if (route.startsWith('/family-addiction-answers/')) return undefined;
+  const source = routeSourceFiles.get(route);
+  if (!source || source === 'src/App.tsx') return undefined;
+  return existingLastModified.get(route);
 };
 
-const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((route) => `  <url>\n    <loc>${SITE_URL}${route === '/' ? '/' : route}</loc>\n    <lastmod>${lastModifiedFor(route)}</lastmod>\n    <changefreq>${sitemapChangefreq.get(route) ?? (route.startsWith('/blog/') ? 'monthly' : 'monthly')}</changefreq>\n    <priority>${sitemapPriority.get(route) ?? (route.startsWith('/blog/') ? '0.7' : '0.6')}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
+const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((route) => `  <url>\n    <loc>${SITE_URL}${route === '/' ? '/' : route}</loc>\n${lastModifiedFor(route) ? `    <lastmod>${lastModifiedFor(route)}</lastmod>\n` : ''}    <changefreq>${sitemapChangefreq.get(route) ?? (route.startsWith('/blog/') ? 'monthly' : 'monthly')}</changefreq>\n    <priority>${sitemapPriority.get(route) ?? (route.startsWith('/blog/') ? '0.7' : '0.6')}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
 
 fs.writeFileSync(outPath, xml);
 console.log(`Generated sitemap with ${urls.length} URLs -> ${path.relative(root, outPath)}`);

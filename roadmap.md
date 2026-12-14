@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Add the December 13 benzodiazepine article with a hosted text-free photo, five FAQs, related links, and authored sitemap/index date. All 246 article renders and desktop/phone navigation/photo/FAQ/link/width checks pass; build OK. Publication authorized and ready to request; no backend changes.
+
 - [x] Connect PayPal payment/activation notifications and deploy only paypal-webhook with retryable failed writes/lookups/missing rows. Synthetic handler tests pass; one matching PayPal endpoint, saved verification ID and payment/activation events verified; deployed unsigned request rejected with 401. Build OK. No payments, replayed real events, membership-row changes, or schedule changes.
 - [ ] Verify delivery and automatic activation after the next genuine PayPal subscription payment; waits on a new real payment, with no test charges or historical replays.
 
