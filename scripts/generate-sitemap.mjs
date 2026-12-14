@@ -36,7 +36,11 @@ const blogSlugMatches = [...blogSource.matchAll(/slug:\s*"([^"]+)"/g)];
 const blogSlugs = blogSlugMatches
   .map((m) => `/blog/${m[1]}`)
   .filter((route) => !canonicalRouteAliases.has(route));
-const blogLastModified = new Map(blogSlugMatches.map((match) => {
+// Match BlogArticle's first-record selection for repeated explicit slugs.
+const blogLastModified = new Map();
+for (const match of blogSlugMatches) {
+  const route = `/blog/${match[1]}`;
+  if (blogLastModified.has(route)) continue;
   const objectStart = blogSource.lastIndexOf('\n  {', match.index);
   const nextObjectStart = blogSource.indexOf('\n  {', match.index + match[0].length);
   const block = blogSource.slice(
@@ -44,8 +48,8 @@ const blogLastModified = new Map(blogSlugMatches.map((match) => {
     nextObjectStart >= 0 ? nextObjectStart : blogSource.length,
   );
   const date = block.match(/date:\s*"(\d{4}-\d{2}-\d{2})"/)?.[1];
-  return [`/blog/${match[1]}`, date];
-}));
+  blogLastModified.set(route, date);
+}
 const familyAnswersSource = fs.readFileSync(familyAnswersPath, 'utf8');
 const familyAnswerRoutes = [...familyAnswersSource.matchAll(/slug:\s*"([^"]+)"/g)]
   .map((m) => `/family-addiction-answers/${m[1]}`);
@@ -75,8 +79,9 @@ for (const [, route, component] of appSource.matchAll(/<Route\s+path="([^"]+)"\s
 }
 const lastModifiedFor = (route) => {
   if (blogLastModified.get(route)) return blogLastModified.get(route);
-  // Shared-file and App.tsx dates are not page-specific content timestamps.
-  if (route.startsWith('/family-addiction-answers/')) return undefined;
+  // Maintain each answer's lastmod in sitemap.xml when its record changes.
+  // Never substitute the shared data file's timestamp for a missing date.
+  if (route.startsWith('/family-addiction-answers/')) return existingLastModified.get(route);
   const source = routeSourceFiles.get(route);
   if (!source || source === 'src/App.tsx') return undefined;
   return existingLastModified.get(route);

@@ -175,7 +175,14 @@ const familyAnswerPages = [...familyAnswersSource.matchAll(/slug:\s*"([^"]+)"[\s
     };
   });
 
-const blogPostPages = await getBlogPostPages();
+// BlogArticle and the static body use the first record for an explicit slug.
+// Do not let a later duplicate overwrite that article's head on disk.
+const seenBlogRoutes = new Set();
+const blogPostPages = (await getBlogPostPages()).filter(({ route }) => {
+  if (seenBlogRoutes.has(route)) return false;
+  seenBlogRoutes.add(route);
+  return true;
+});
 // Compile the exact public React content renderer through Vite. No application,
 // auth, network data, or private routes enter this build-only module graph.
 const { createServer } = await import('vite');
@@ -252,9 +259,8 @@ try {
   // Every article with its own slug, body and author is rendered into the first
   // HTML response below (inside the site layout), not only the original pilot.
   for (const slug of staticArticleSlugs()) {
-    // A slug listed twice in blogPosts yields two shells for one URL; the live
-    // page shows the first post, and so does every shell written for it.
-    for (const page of blogPostPages.filter(page => page.route === `/blog/${slug}`)) page.staticArticle = slug;
+    const page = blogPostPages.find(page => page.route === `/blog/${slug}`);
+    if (page) page.staticArticle = slug;
   }
 } catch (error) {
   await articleCompiler.close();
