@@ -72,3 +72,4 @@
 - [x] Prepare and synthetically test a separate owner-only app notification candidate with app attribution, suppression, and replay guards.
 - [ ] Connect verified new app RSVP events and receipt/control contracts; blocked by app-side event integration and revised database/release review.
 - [ ] Enable app owner notifications; blocked by missing verified app-event contracts and separate deployment/activation authorization.
+- [x] Add the December 17 reconnecting-with-estranged-family article with a text-free photo, five FAQs, and related links; preview checks pass, live publication unconfirmed.
