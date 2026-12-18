@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Add the December 18 apology article as 225 with a hosted text-free photo, all five FAQs, related guides and support links; 248 article renders pass, desktop/phone card navigation, photo, FAQs, links and width checks pass without browser errors, and build OK. Publication authorized and ready to request; no backend changes.
+
 - [x] Add the December 13 benzodiazepine article with a hosted text-free photo, five FAQs, related links, and authored sitemap/index date. All 246 article renders and desktop/phone navigation/photo/FAQ/link/width checks pass; build OK. Publication authorized and ready to request; no backend changes.
 
 - [x] Connect PayPal payment/activation notifications and deploy only paypal-webhook with retryable failed writes/lookups/missing rows. Synthetic handler tests pass; one matching PayPal endpoint, saved verification ID and payment/activation events verified; deployed unsigned request rejected with 401. Build OK. No payments, replayed real events, membership-row changes, or schedule changes.
