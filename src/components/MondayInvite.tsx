@@ -1,8 +1,11 @@
-import { Link } from "react-router-dom";
+import { lazy, Suspense, useState } from "react";
 import { Calendar, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackConversionEvent } from "@/lib/conversionTracking";
 import { formatMeetingDay, formatViewerTime, getMondayMeeting } from "@/data/memberLibrary";
+
+// The sign-up form (and the registration code behind it) loads only when someone asks for it.
+const MondayQuickSignup = lazy(() => import("@/components/MondayQuickSignup"));
 
 interface MondayInviteProps {
   /** Where the invitation is shown, for click tracking (e.g. "blog_article_end"). */
@@ -22,6 +25,7 @@ const MondayInvite = ({
   body = "Family Squares is a free family support meeting on Zoom, every Monday night. Listen with your camera off or ask your question. No membership is needed.",
   className = "",
 }: MondayInviteProps) => {
+  const [open, setOpen] = useState(false);
   const meeting = getMondayMeeting();
   const when = meeting.isLive
     ? "Happening now"
@@ -43,17 +47,31 @@ const MondayInvite = ({
           <h2 className="text-lg font-bold text-foreground sm:text-xl">{heading}</h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">{body}</p>
         </div>
-        <Link
-          to="/family-squares"
-          onClick={() => trackConversionEvent("monday_zoom_click", { source })}
-          className="shrink-0"
+        <Button
+          type="button"
+          size="lg"
+          aria-expanded={open}
+          onClick={() => {
+            if (!open) trackConversionEvent("monday_zoom_click", { source });
+            setOpen(true);
+          }}
+          className={`w-full shrink-0 gap-2 bg-logo-blue text-white hover:bg-logo-blue/90 sm:w-auto ${open ? "hidden" : ""}`}
+          data-testid="monday-invite-open"
         >
-          <Button size="lg" className="w-full gap-2 bg-logo-blue text-white hover:bg-logo-blue/90 sm:w-auto">
-            Save my free spot
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        </Link>
+          Save my free spot
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Button>
       </div>
+      {/* Signs up right here: a first name and an email. /family-squares keeps the full form. */}
+      {open ? (
+        <Suspense fallback={<p className="mt-6 text-sm text-muted-foreground">Loading…</p>}>
+          <MondayQuickSignup source={source} />
+        </Suspense>
+      ) : (
+        <noscript>
+          <a href="/family-squares" className="mt-4 inline-block underline">Register for the Monday meeting</a>
+        </noscript>
+      )}
     </aside>
   );
 };

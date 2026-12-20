@@ -13,3 +13,5 @@
 - PayPal membership webhooks must return retryable errors for failed writes/lookups or missing checkout rows, and activate only verified ACTIVE agreements while preserving admin revocations; this prevents acknowledged payments leaving members pending.
 
 - Sitemap lastmod uses authored page-specific blog dates; preserve existing unknown page dates, omit shared-source and generation-time fallbacks, and never invent new timestamps for undated pages.
+- The Monday meeting invitation (`MondayInvite`) signs people up in place through `MondayQuickSignup` (loaded on demand) using the same `public-register-monday-zoom` registration as /family-squares; library guides lead with it and show the membership second, because connection with other families is the first next step.
+- The weekly meeting report lists first-time attendees by name so each can get a personal note within a day; keep that list when changing the report.

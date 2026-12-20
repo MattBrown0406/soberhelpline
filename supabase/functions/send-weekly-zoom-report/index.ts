@@ -112,6 +112,8 @@ interface TrendRow { meeting_date: string; participant_email: string | null; par
  *  - average: the four-week average, to compare with the target of 30
  *  - firstTime / returning: tonight's attendees split by whether any earlier
  *    attendance row carries their email, full name or one of their registrations
+ *  - firstTimePeople: who the first-timers are (name and email where known), so
+ *    each one can be contacted personally the next day
  * A person is counted once per Monday by email, else full name, else display name.
  */
 export function attendanceTrends(
@@ -124,7 +126,7 @@ export function attendanceTrends(
   const perMonday = new Map<string, Set<string>>();
   const earlierEmails = new Set<string>();
   const earlierNames = new Set<string>();
-  const tonight = new Map<string, { emails: Set<string>; names: Set<string> }>();
+  const tonight = new Map<string, { emails: Set<string>; names: Set<string>; shownName: string; shownEmail: string }>();
 
   // The after-meeting sync files rows under Monday; rows written live during
   // the meeting are filed under Tuesday. Where a Monday has synced rows, the
@@ -146,16 +148,21 @@ export function attendanceTrends(
       emails.forEach((e) => earlierEmails.add(e));
       names.forEach((n) => earlierNames.add(n));
     } else {
-      const person = tonight.get(key) ?? { emails: new Set<string>(), names: new Set<string>() };
+      const person = tonight.get(key) ?? { emails: new Set<string>(), names: new Set<string>(), shownName: "", shownEmail: "" };
       emails.forEach((e) => person.emails.add(e));
       names.forEach((n) => person.names.add(n));
+      // What to show in the report: the name and email they registered with, else what Zoom showed.
+      person.shownName ||= (owner?.name ?? "").trim() || (a.participant_name ?? "").trim();
+      person.shownEmail ||= norm(owner?.email) || norm(a.participant_email);
       tonight.set(key, person);
     }
   }
 
   let returning = 0;
+  const firstTimePeople: Array<{ name: string; email: string }> = [];
   for (const person of tonight.values()) {
     if ([...person.emails].some((e) => earlierEmails.has(e)) || [...person.names].some((n) => earlierNames.has(n))) returning += 1;
+    else firstTimePeople.push({ name: person.shownName, email: person.shownEmail });
   }
   const firstTime = tonight.size - returning;
 
@@ -166,7 +173,7 @@ export function attendanceTrends(
   });
   const held = weekly.filter((w) => w.people > 0);
   const average = held.length ? Math.round((held.reduce((sum, w) => sum + w.people, 0) / held.length) * 10) / 10 : 0;
-  return { weekly, average, weeksCounted: held.length, firstTime, returning };
+  return { weekly, average, weeksCounted: held.length, firstTime, returning, firstTimePeople };
 }
 
 // deno-lint-ignore no-explicit-any
@@ -425,6 +432,11 @@ Deno.serve(async (req) => {
   <p style="margin:4px 0 0;font-size:12px;color:#888;">Counts include the host. First time and returning are matched by email, full name or registration, so a person who joins under a device name can be counted as new.</p>
 </div>`
       : `<p style="color:#888;font-size:13px;">Trend numbers were not available this week.</p>`;
+    // The people to call or write tomorrow: a personal note within a day is what brings a first-timer back.
+    const firstTimeHtml = trends && trends.firstTimePeople.length
+      ? `${listBlock("First time in the room: reach out by tomorrow", trends.firstTimePeople)}
+<p style="margin:6px 0 0;font-size:12px;color:#888;">A short personal note within a day is what brings a first-time family back. People with no email joined without registering.</p>`
+      : "";
     const englishCount = languageCounts.get("en") || 0;
     const spanishCount = languageCounts.get("es") || 0;
 
@@ -441,6 +453,7 @@ Deno.serve(async (req) => {
   }%</p>
 </div>
 ${trendHtml}
+${firstTimeHtml}
 ${listBlock("Registered and attended", registeredAndAttended)}
 ${listBlock("Registered but did not attend", registeredNoShow)}
 ${listBlock("Attended without registering", unregisteredAttendees)}
