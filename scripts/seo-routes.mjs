@@ -22,7 +22,7 @@ export const prerenderPages = [
     route: '/referralfit',
     title: 'ReferralFit | Referral & Case Management',
     description: 'Organize referrals, family cases, placement matches, and follow-ups with ReferralFit. Professional tools for intervention and treatment coordination.',
-    noscriptHtml: '<main><h1>ReferralFit: Keep every next step in view.</h1><p>Professional referral and case management for iPhone and iPad. Organize daily follow-ups, compare placement matches, keep family case files together, and track referral activity. Business analytics and team invitations require Pro.</p><p>Client fit comes first. Verify availability, benefits, and clinical suitability with each provider.</p><p><a href="/referralfit-support">ReferralFit support</a> · <a href="mailto:support@soberhelpline.com?subject=ReferralFit%20Information">Contact us about ReferralFit</a></p></main>',
+    noscriptHtml: '<main><h1>ReferralFit: Keep every next step in view.</h1><p>Professional referral and case management. Organize daily follow-ups, compare placement matches, keep family case files together, and track referral activity. Business analytics and team invitations require Pro.</p><p>Client fit comes first. Verify availability, benefits, and clinical suitability with each provider.</p><p><a href="/referralfit-support">ReferralFit support</a> · <a href="mailto:support@soberhelpline.com?subject=ReferralFit%20Information">Contact us about ReferralFit</a></p></main>',
   },
   {
     route: '/referralfit-support',
@@ -106,15 +106,15 @@ export const prerenderPages = [
   },
   {
     route: '/sober-helpline-app',
-    title: 'Sober Helpline App for iPhone and iPad | Sober Helpline',
+    title: 'Sober Helpline App | Sober Helpline',
     description: 'The free Sober Helpline app saves your seat at Family Squares every Monday, reminds you before the meeting, and gives families scripts and safety tools.',
-    noscriptHtml: '<main><h1>The Sober Helpline app</h1><p>Free for iPhone and iPad. Save your seat at Family Squares once and it is held every Monday. You get a reminder before the meeting and join Zoom in one tap.</p><p>Free in the app: Family Squares, the crisis guide and safety tools, boundaries, a daily check-in and tracker, the script library, a treatment finder and planning tools.</p><p><a href="https://apps.apple.com/us/app/sober-helpline/id6780034996">Download the Sober Helpline app on the App Store</a> · <a href="https://soberhelpline.com/family-squares">Family Squares on the website</a> · <a href="https://soberhelpline.com/support">App support</a></p><p>The app is not an emergency service. If someone is in immediate danger, call 911.</p></main>'
+    noscriptHtml: '<main><h1>The Sober Helpline app</h1><p>Free to download. Save your seat at Family Squares once and it is held every Monday. You get a reminder before the meeting and join Zoom in one tap.</p><p>Free in the app: Family Squares, the crisis guide and safety tools, boundaries, a daily check-in and tracker, the script library, a treatment finder and planning tools.</p><p><a href="https://apps.apple.com/us/app/sober-helpline/id6780034996">Download the Sober Helpline app on the App Store</a> · <a href="https://soberhelpline.com/family-squares">Family Squares on the website</a> · <a href="https://soberhelpline.com/support">App support</a></p><p>The app is not an emergency service. If someone is in immediate danger, call 911.</p></main>'
   },
   {
     route: '/sober-helpline-app/tour',
     title: 'See the Sober Helpline App in Action | Sober Helpline',
-    description: 'A short tour of real screens from the free Sober Helpline app for iPhone and iPad: Family Squares, the daily check-in, conversation scripts and tools.',
-    noscriptHtml: '<main><h1>See the Sober Helpline app in action</h1><p>A short tour of real screens from the free Sober Helpline app for iPhone and iPad: saving your spot for Family Squares, the daily check-in, scripts for hard conversations, and tools to plan next steps.</p><p><a href="https://apps.apple.com/us/app/sober-helpline/id6780034996">Download the Sober Helpline app on the App Store</a> · <a href="https://soberhelpline.com/sober-helpline-app">Everything the app does</a></p><p>The app is not an emergency service. If someone is in immediate danger, call 911.</p></main>'
+    description: 'A short tour of real screens from the free Sober Helpline app: Family Squares, the daily check-in, conversation scripts and tools.',
+    noscriptHtml: '<main><h1>See the Sober Helpline app in action</h1><p>A short tour of real screens from the free Sober Helpline app: saving your spot for Family Squares, the daily check-in, scripts for hard conversations, and tools to plan next steps.</p><p><a href="https://apps.apple.com/us/app/sober-helpline/id6780034996">Download the Sober Helpline app on the App Store</a> · <a href="https://soberhelpline.com/sober-helpline-app">Everything the app does</a></p><p>The app is not an emergency service. If someone is in immediate danger, call 911.</p></main>'
   },
   {
     route: '/privacy',
@@ -126,13 +126,13 @@ export const prerenderPages = [
     route: '/delete-account',
     title: 'Delete Your Sober Helpline Account | Sober Helpline',
     description: 'Delete your Sober Helpline mobile app account and associated data, or initiate an account-deletion request without access to the app.',
-    noscriptHtml: '<main><h1>Delete Your Sober Helpline Account</h1><p>Delete your account in the Sober Helpline app under Settings, or initiate a deletion request by emailing <a href="mailto:support@soberhelpline.com?subject=Account%20Deletion%20Request">support@soberhelpline.com</a> from the address connected to your account.</p><p>Account-linked app data is deleted or de-identified unless limited retention is required for legal, transaction, fraud-prevention, or security purposes. Cancel any active Apple App Store subscription separately.</p></main>'
+    noscriptHtml: '<main><h1>Delete Your Sober Helpline Account</h1><p>Delete your account in the Sober Helpline app under Settings, or initiate a deletion request by emailing <a href="mailto:support@soberhelpline.com?subject=Account%20Deletion%20Request">support@soberhelpline.com</a> from the address connected to your account.</p><p>Account-linked app data is deleted or de-identified unless limited retention is required for legal, transaction, fraud-prevention, or security purposes. Cancel any active Apple App Store or Google Play subscription separately.</p></main>'
   },
   {
     route: '/app-terms',
     title: 'Sober Helpline App Terms of Use | Sober Helpline',
     description: 'Terms governing use of the Sober Helpline mobile app, subscriptions, family-support tools, accounts, acceptable use, and safety limitations.',
-    noscriptHtml: '<main><h1>Sober Helpline App Terms of Use</h1><p>These Terms govern use of the Sober Helpline mobile app, accounts, subscriptions, educational tools, family-support features, and related services.</p><p>Sober Helpline is not emergency, medical, psychiatric, detox, or legal care. Digital subscriptions are billed and managed by the Apple App Store.</p><p>Questions: <a href="mailto:support@soberhelpline.com">support@soberhelpline.com</a>.</p></main>'
+    noscriptHtml: '<main><h1>Sober Helpline App Terms of Use</h1><p>These Terms govern use of the Sober Helpline mobile app, accounts, subscriptions, educational tools, family-support features, and related services.</p><p>Sober Helpline is not emergency, medical, psychiatric, detox, or legal care. Digital subscriptions are billed and managed by the Apple App Store or Google Play.</p><p>Questions: <a href="mailto:support@soberhelpline.com">support@soberhelpline.com</a>.</p></main>'
   },
   {
     route: '/start-here',

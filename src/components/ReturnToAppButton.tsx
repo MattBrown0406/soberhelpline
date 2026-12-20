@@ -1,3 +1,4 @@
+import { isAndroid, playLive, playUrl } from "@/lib/googlePlay";
 import { Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SOBER_HELPLINE_APP_STORE_URL } from "@/components/AppStoreBadge";
@@ -28,6 +29,7 @@ interface ReturnToAppButtonProps {
 /** "Return to the Sober Helpline app" — only for visitors who came here from the app. */
 export default function ReturnToAppButton({ destination, className }: ReturnToAppButtonProps) {
   const deepLinks = appLinksSupported();
+  const android = isAndroid();
   return (
     <div className={cn("flex flex-col items-center gap-1.5", className)}>
       <Button asChild size="lg" className="w-full gap-2 bg-logo-blue text-white hover:bg-logo-blue/90 sm:w-auto">
@@ -36,17 +38,21 @@ export default function ReturnToAppButton({ destination, className }: ReturnToAp
           {deepLinks ? "Return to the Sober Helpline app" : "Open the Sober Helpline app"}
         </a>
       </Button>
-      <p className="text-xs text-muted-foreground">
-        App didn't open?{" "}
-        <a
-          href={SOBER_HELPLINE_APP_STORE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-logo-blue underline-offset-2 hover:underline"
-        >
-          Open the App Store
-        </a>
-      </p>
+      {android && !playLive ? (
+        <p className="text-xs text-muted-foreground">If the app did not open, return to Sober Helpline on your device.</p>
+      ) : (
+        <p className="text-xs text-muted-foreground">
+          App didn't open?{" "}
+          <a
+            href={android ? playUrl : SOBER_HELPLINE_APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-logo-blue underline-offset-2 hover:underline"
+          >
+            {android ? "Open Google Play" : "Open the App Store"}
+          </a>
+        </p>
+      )}
     </div>
   );
 }

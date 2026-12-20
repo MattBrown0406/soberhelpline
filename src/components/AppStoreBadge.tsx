@@ -1,6 +1,6 @@
 import appStoreBadge from "@/assets/app-store-badge.svg";
 
-// The Sober Helpline app is iOS-only (App Store id6780034996).
+// Apple listing for Sober Helpline.
 export const SOBER_HELPLINE_APP_STORE_URL = "https://apps.apple.com/us/app/sober-helpline/id6780034996";
 
 interface AppStoreBadgeProps {

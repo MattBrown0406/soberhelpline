@@ -7,7 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import { arrivedFromApp } from "@/lib/webSession";
 import MemberPagePreview from "@/components/MemberPagePreview";
 
-const SOBER_HELPLINE_APP_URL = "https://apps.apple.com/app/id6780034996";
+const SOBER_HELPLINE_APP_URL = "https://soberhelpline.com/app";
 
 // Why an app sign-in didn't work is shown above the page by AppSsoHandoff.
 interface AppSubscriberGateProps {

@@ -65,7 +65,7 @@ const screenshots = [
 ];
 
 const steps = [
-  { title: "Download the app", text: "It is free on the App Store, for iPhone and iPad." },
+  { title: "Download the app", text: "Choose your app store and download Sober Helpline for free." },
   { title: "Create your account", text: "Your name, your email address and a password." },
   { title: "Save your spot for Monday", text: "Open Today and tap \"Save my spot\"." },
 ];
@@ -79,7 +79,7 @@ export default function SoberHelplineApp() {
   return (
     <>
       <SEOHead
-        title="Sober Helpline App for iPhone and iPad | Sober Helpline"
+        title="Sober Helpline App | Sober Helpline"
         description="The free Sober Helpline app saves your seat at Family Squares every Monday, reminds you before the meeting, and gives families scripts and safety tools."
       />
 
@@ -87,7 +87,7 @@ export default function SoberHelplineApp() {
         <section className="border-b bg-gradient-to-br from-primary/10 via-background to-background">
           <div className="container py-12 md:py-16">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-primary">Free for iPhone and iPad</p>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-primary">Free to download</p>
               <h1 className="mb-4 text-4xl font-bold tracking-tight text-foreground md:text-5xl">The Sober Helpline app</h1>
               <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
                 Save your seat at Family Squares once and it is held every Monday. You get a reminder, you join in one
@@ -97,7 +97,7 @@ export default function SoberHelplineApp() {
                 <SoberHelplineAppStoreBadge height={52} source="app_page_hero" />
                 <p className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Smartphone className="h-4 w-4" aria-hidden="true" />
-                  Free for iPhone and iPad
+                  Free to download
                 </p>
                 <Link
                   to="/sober-helpline-app/tour"
@@ -233,7 +233,7 @@ export default function SoberHelplineApp() {
           <section className="mx-auto mt-12 max-w-3xl rounded-xl border border-logo-blue/20 bg-logo-blue/5 p-6 text-center md:p-8" aria-labelledby="app-get">
             <h2 id="app-get" className="text-2xl font-bold tracking-tight text-foreground">Get the Sober Helpline app</h2>
             <p className="mx-auto mt-2 max-w-xl text-muted-foreground">
-              Free for iPhone and iPad. Save your seat for Monday in one tap.
+              Free to download. Save your seat for Monday in one tap.
             </p>
             <div className="mt-5 flex justify-center">
               <SoberHelplineAppStoreBadge height={52} source="app_page_bottom" />
