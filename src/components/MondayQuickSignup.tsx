@@ -97,6 +97,9 @@ const MondayQuickSignup = ({ source }: Props) => {
 
   return (
     <form onSubmit={submit} onFocusCapture={trackStart} className="mt-6 border-t border-logo-blue/20 pt-6" noValidate data-testid="monday-quick-form">
+      <p className="mb-3 text-sm text-muted-foreground">
+        By registering, you acknowledge that this meeting is recorded and archived. Recordings are available to paid Sober Helpline members inside the membership area.
+      </p>
       <div className="grid gap-3 sm:grid-cols-[1fr_1.4fr_auto] sm:items-end">
         <div>
           <Label htmlFor="monday-quick-name">First name</Label>
