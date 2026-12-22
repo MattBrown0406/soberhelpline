@@ -65,14 +65,14 @@ export default function ArticleContent({ content, images = {} }: { content: stri
       blocks.push(<Heading key={key} className="text-xl font-semibold text-foreground mt-6 mb-3">{inline(heading?.[2] ?? legacy![1])}</Heading>);
       continue;
     }
-    const list = line.match(/^(?:([-*])|\d+\.)\s+(.+)$/);
+    const list = line.match(/^(?:([-*])|(\d+)\.)\s+(.+)$/);
     if (list) {
       const ordered = !list[1];
       const pattern = ordered ? /^\d+\.\s+(.+)$/ : /^[-*]\s+(.+)$/;
-      const items = [list[2]];
+      const items = [list[3]];
       while (i < lines.length && pattern.test(lines[i].trim())) items.push(lines[i++].trim().replace(pattern, '$1'));
       const List = ordered ? 'ol' : 'ul';
-      blocks.push(<List key={key} className={`${ordered ? 'list-decimal' : 'list-disc'} pl-6 mb-4 text-muted-foreground space-y-2`}>{items.map((item, j) => <li key={j}>{inline(item)}</li>)}</List>);
+      blocks.push(<List key={key} {...(ordered && Number(list[2]) > 1 ? { start: Number(list[2]) } : {})} className={`${ordered ? 'list-decimal' : 'list-disc'} pl-6 mb-4 text-muted-foreground space-y-2`}>{items.map((item, j) => <li key={j}>{inline(item)}</li>)}</List>);
       continue;
     }
     const paragraph = [line];
