@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Add the December 23 loved-one-in-rehab-for-Christmas article as 229 with a hosted text-free photo, all five FAQs, related guides and support links; 252 article renders pass, desktop/phone card navigation, photo, FAQs, links and width checks pass without browser errors. Publication authorized and ready to request; no backend changes.
+
 - [x] Add the December 22 journaling article as 228 with a hosted text-free photo, all 15 prompts, five FAQs, related guides and support links. The two unavailable suggested addresses were replaced with the existing Al-Anon family-support-groups guide and the worry-loop guide.
 - [x] Add the December 21 self-care resolutions article as 227 with a hosted text-free sunrise photo, all five FAQs, related guides and support links; 250 article renders pass, desktop/phone card navigation, photo, FAQs, links and width checks pass without browser errors. Publication authorized and ready to request; no backend changes. The unavailable suggested burnout address was replaced with the existing addiction-anxiety-family-burnout guide.
 
