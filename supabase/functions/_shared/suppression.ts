@@ -1,6 +1,13 @@
 // Side-effect module shared by SendGrid callers. Fail closed on lookup/parse
 // failures; never reuse stale opt-out data or treat a capped page as exhaustive.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  isInternalAddress,
+  UNSUBSCRIBE_MAILTO,
+  UNSUBSCRIBE_TAG,
+  unsubscribeLinks,
+  withFooter,
+} from "./emailUnsubscribe.ts";
 
 const SENDGRID_URL = "https://api.sendgrid.com/v3/mail/send";
 const g = globalThis as any;
@@ -36,6 +43,32 @@ export async function getSuppressedRecipients(emails: string[]): Promise<Set<str
   return suppressed;
 }
 
+/**
+ * Adds an unsubscribe footer to the email body and, per recipient, the link
+ * that fills it plus List-Unsubscribe headers (one-click, RFC 8058). Emails
+ * that only go to the site's own staff are left as they are.
+ */
+export async function addUnsubscribe(payload: any): Promise<void> {
+  const people = (p: any) => [...(p.to || []), ...(p.cc || []), ...(p.bcc || [])].map((r: any) => String(r.email));
+  if (!payload.personalizations.some((p: any) => people(p).some((e: string) => !isInternalAddress(e)))) return;
+  if (!Array.isArray(payload.content)) return;
+  payload.content = payload.content.map(withFooter);
+  for (const p of payload.personalizations) {
+    const outside = people(p).filter((e: string) => !isInternalAddress(e));
+    // One outside person: their own signed link. Several people sharing one
+    // personalization (rare: notices to a provider's team): the reply-by-email
+    // fallback, so nobody can unsubscribe someone else.
+    const links = outside.length === 1 ? await unsubscribeLinks(outside[0]) : null;
+    p.substitutions = { ...(p.substitutions || {}), [UNSUBSCRIBE_TAG]: links?.page ?? UNSUBSCRIBE_MAILTO };
+    if (outside.length === 0) continue;
+    p.headers = {
+      ...(p.headers || {}),
+      "List-Unsubscribe": links ? `<${links.oneClick}>, <${UNSUBSCRIBE_MAILTO}>` : `<${UNSUBSCRIBE_MAILTO}>`,
+      ...(links ? { "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : {}),
+    };
+  }
+}
+
 if (!g.__suppressionPatched) {
   g.__suppressionPatched = true;
   const originalFetch = globalThis.fetch.bind(globalThis);
@@ -61,8 +94,12 @@ if (!g.__suppressionPatched) {
       if (payload.personalizations.length === 0) {
         return new Response(null, { status: 202, headers: { "x-email-suppressed": "true" } });
       }
+      await addUnsubscribe(payload);
+      // Our own footer and List-Unsubscribe header replace SendGrid's
+      // subscription tracking, which never showed a link in these emails.
+      // Addresses already on SendGrid's own unsubscribe list stay blocked there.
       payload.tracking_settings = {
-        ...(payload.tracking_settings || {}), subscription_tracking: { enable: true },
+        ...(payload.tracking_settings || {}), subscription_tracking: { enable: false },
       };
       init = { ...init, body: JSON.stringify(payload) };
     } catch {

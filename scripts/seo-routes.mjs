@@ -404,6 +404,7 @@ export const excludedSitemapRoutes = new Set([
   '/cancel-membership',
   '/cancel',
   '/stop-weekly-registration',
+  '/unsubscribe',
   '/family-education',
   '/family-education/tracks',
   '/family-forum',
