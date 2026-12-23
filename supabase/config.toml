@@ -197,3 +197,6 @@ verify_jwt = true
 # The Sober Helpline app says a member deleted their app account (secret header).
 [functions.app-account-deleted]
 verify_jwt = false
+
+[functions.email-unsubscribe]
+verify_jwt = false
