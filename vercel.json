@@ -2,6 +2,10 @@
   "cleanUrls": true,
   "headers": [
     {
+      "source": "/.well-known/assetlinks.json",
+      "headers": [{ "key": "Content-Type", "value": "application/json" }]
+    },
+    {
       "source": "/.well-known/apple-app-site-association",
       "headers": [{ "key": "Content-Type", "value": "application/json" }]
     }
@@ -30,6 +34,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/app/:path*", "destination": "/index.html" },
     { "source": "/auth/:path*", "destination": "/index.html" },
     { "source": "/admin/:path*", "destination": "/index.html" },
     { "source": "/provider-application/:path*", "destination": "/index.html" },

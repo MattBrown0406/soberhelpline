@@ -544,7 +544,7 @@ function AppIncludedCard() {
           <div className="min-w-0">
             <h2 className="text-base font-semibold leading-snug text-foreground">Your membership includes the app</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              The Sober Helpline app for iPhone and iPad is free to download. Sign in there with the same email
+              The Sober Helpline app is free to download. Sign in there with the same email
               address you use here, and your membership is already active in the app.
             </p>
           </div>

@@ -80,7 +80,7 @@ export default function Privacy() {
                 <ul className="list-disc space-y-2 pl-6">
                   <li><strong>Account information:</strong> name, email address, login identifiers, and authentication information.</li>
                   <li><strong>Contact information:</strong> phone number, email address, and details you provide when requesting support or coaching.</li>
-                  <li><strong>Payment and subscription information:</strong> subscription status, plan type, purchase history, and billing-related identifiers. App Store purchases are processed by Apple, not directly by Sober Helpline.</li>
+                  <li><strong>Payment and subscription information:</strong> subscription status, plan type, purchase history, and billing-related identifiers. Apple or Google Play processes in-app payments. RevenueCat helps us verify purchases and provide membership access.</li>
                   <li><strong>App usage information:</strong> pages viewed, features used, device type, browser/app version, crash data, diagnostics, and approximate technical logs.</li>
                   <li><strong>Family Squares meeting information:</strong> for the free Monday meeting, we keep the seat you saved and, in the app, note when you tap Join and when you come back to the app, so we can count attendance. The app does not capture the meeting's audio or video.</li>
                   <li><strong>User-provided content:</strong> form responses, assessment answers, notes, forum/community posts, support messages, coaching intake information, and other information you choose to enter.</li>
@@ -126,7 +126,7 @@ export default function Privacy() {
                 </p>
                 <ul className="list-disc space-y-2 pl-6">
                   <li><strong>Technology providers:</strong> hosting, database, analytics, authentication, error logging, email delivery, and customer support tools.</li>
-                  <li><strong>Payment platforms:</strong> Apple and other payment processors handle billing and subscription transactions according to their own policies.</li>
+                  <li><strong>Payment platforms:</strong> Apple, Google Play and other payment processors handle billing and subscription transactions according to their own policies.</li>
                   <li><strong>Professional or legal needs:</strong> advisors, compliance support, or legal authorities when required by law or necessary to protect rights and safety.</li>
                   <li><strong>With your direction:</strong> if you ask us to connect you with a resource, provider, support option, or consultation path.</li>
                 </ul>

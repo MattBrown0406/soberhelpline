@@ -57,7 +57,7 @@ const benefits = [
   {
     icon: Smartphone,
     title: "The Sober Helpline app, included",
-    description: "Your membership unlocks the Essential plan in the Sober Helpline app for iPhone and iPad: coach messaging, groups, conversation rehearsal and the intervention planner. Use the same email address in the app.",
+    description: "Your membership unlocks the Essential plan in the Sober Helpline app: coach messaging, groups, conversation rehearsal and the intervention planner. Use the same email address in the app.",
   },
 ];
 

@@ -1,3 +1,4 @@
+import StoreSubscriptionHelp from "@/components/StoreSubscriptionHelp";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -147,7 +148,7 @@ export default function MemberBilling() {
   };
 
   const isFree = isFreeBypassId(membership?.paypal_subscription_id);
-  // Membership that comes with a Sober Helpline app plan. Apple bills it (or a
+  // Membership that comes with a Sober Helpline app plan. The app store bills it (or a
   // provider organization covers it), so there is nothing to show or cancel
   // through PayPal here.
   const isAppPlan = membership?.plan_type === "app";
@@ -255,9 +256,7 @@ export default function MemberBilling() {
                     <div className="space-y-3 text-sm">
                       <p className="font-medium text-foreground">Your membership comes with your Sober Helpline app plan.</p>
                       <p className="text-muted-foreground">
-                        Nothing is billed through this website. If you subscribed in the app, Apple bills you: to
-                        change or cancel, open Settings on your iPhone or iPad, tap your name, then Subscriptions,
-                        then Sober Helpline.
+                        This plan is not billed through the website. <StoreSubscriptionHelp />
                       </p>
                       <p className="text-muted-foreground">
                         Website access follows your app plan. If the plan ends, access here ends a few days later.
