@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Add the December 24 adult children of alcoholics article as 230 with a hosted text-free photo, five FAQs, related guides and support links; 253 article renders and desktop/phone navigation, photo, FAQ, link and width checks pass. Authored sitemap/index date verified; publication authorized and ready to request. No backend changes.
+
 - [x] Add the December 23 loved-one-in-rehab-for-Christmas article as 229 with a hosted text-free photo, all five FAQs, related guides and support links; 252 article renders pass, desktop/phone card navigation, photo, FAQs, links and width checks pass without browser errors. Publication authorized and ready to request; no backend changes.
 
 - [x] Add the December 22 journaling article as 228 with a hosted text-free photo, all 15 prompts, five FAQs, related guides and support links. The two unavailable suggested addresses were replaced with the existing Al-Anon family-support-groups guide and the worry-loop guide.
