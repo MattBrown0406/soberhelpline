@@ -27,13 +27,26 @@ const howToSteps = [
 
 const faqItems = familyAddictionAnswers.slice(0, 8).map(({ question, shortAnswer }) => ({ question, answer: shortAnswer }));
 
+const topicTerms = (phrase: string) => phrase.toLowerCase()
+  .replace(/young adults?|adult (son|daughter|children|child)/g, 'child')
+  .replace(/\b(son|daughter)\b/g, 'child')
+  .replace(/\b(wife|husband|partner)\b/g, 'spouse')
+  .replace(/\b(alcoholic|alcoholism|drinking)\b/g, 'alcohol')
+  .replace(/\brehab\b/g, 'treatment')
+  .replace(/\b(refuses|refusing|refusal)\b/g, 'refuse')
+  .replace(/\b(relapses|relapsed)\b/g, 'relapse')
+  .split(/[^a-z0-9]+/)
+  .filter(term => term && !/^(a|an|the|my|our|i|do|does|how|should|to|for|what|if|is|can|needs?|help|with|me|we|you)$/.test(term));
+
 export default function FamilyAddictionAnswers() {
+  const staticPage = import.meta.env.SSR;
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const featuredAnswers = familyAddictionAnswers.slice(0, 4);
   const categories = useMemo(() => ["All", ...Array.from(new Set(familyAddictionAnswers.map((answer) => answer.category)))], []);
   const filteredAnswers = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
+    const terms = topicTerms(normalizedQuery);
 
     return familyAddictionAnswers.filter((answer) => {
       const matchesCategory = activeCategory === "All" || answer.category === activeCategory;
@@ -44,7 +57,11 @@ export default function FamilyAddictionAnswers() {
         answer.bestNextStep,
         ...answer.keywords,
       ].join(" ").toLowerCase();
-      const matchesQuery = !normalizedQuery || searchableText.includes(normalizedQuery);
+      const topics = new Set(topicTerms(searchableText));
+      // The general refusal answer applies even when a parent specifies a son or daughter.
+      if (answer.slug === 'what-if-loved-one-refuses-treatment' && terms.includes('refuse')) topics.add('child');
+      const matchesQuery = !normalizedQuery || searchableText.includes(normalizedQuery) ||
+        (terms.length > 0 && terms.every(term => topics.has(term)));
 
       return matchesCategory && matchesQuery;
     });
@@ -91,7 +108,7 @@ export default function FamilyAddictionAnswers() {
                 Answers for families who need a next step, not more confusion.
               </h1>
               <p className="aeo-answer-summary mt-5 text-lg leading-relaxed text-muted-foreground">
-                Sober Helpline routes families to three practical options: join the free Family Squares support meeting, book a private coaching session when you cannot wait, or check intervention readiness when risk is escalating.
+                You can join a free Family Squares meeting, book a paid private coaching session, or explore whether an intervention makes sense for your family.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button asChild size="lg">
@@ -151,7 +168,7 @@ export default function FamilyAddictionAnswers() {
                       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
                       <Button asChild className="mt-5" variant="outline">
                         <Link to={item.to}>
-                          Open path
+                          {item.title}
                           <ArrowRight className="h-4 w-4" />
                         </Link>
                       </Button>
@@ -202,20 +219,21 @@ export default function FamilyAddictionAnswers() {
             <div className="mb-7 max-w-3xl">
               <p className="text-sm font-semibold text-primary">Answer library</p>
               <h2 className="mt-1 text-2xl font-bold tracking-normal text-logo-blue md:text-3xl">
-                Short answers that route families to the right next step
+                What’s happening in your family?
               </h2>
               <p className="mt-3 text-muted-foreground">
-                These pages are built for answer engines and real families: free support first, private help when needed, intervention readiness when risk is rising.
+                Start with what worries you most. You can read about <Link className="underline" to="/help-for-families-of-alcoholics">a loved one’s drinking</Link>, <Link className="underline" to="/family-addiction-answers/how-do-we-set-boundaries-with-adult-child">boundaries with an adult child</Link>, or <Link className="underline" to="/family-addiction-answers/what-if-loved-one-refuses-treatment">what to do when someone refuses treatment</Link>.
               </p>
             </div>
             <div className="mb-6 rounded-xl border border-primary/15 bg-card p-4">
               <label htmlFor="family-answer-search" className="text-sm font-semibold text-foreground">
-                Ask the family question
+                Search family questions by topic
               </label>
               <div className="mt-3 flex items-center gap-3 rounded-lg border border-border bg-background px-3 py-2">
                 <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
                 <input
                   id="family-answer-search"
+                  disabled={staticPage}
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search relapse, spouse, intervention, money, treatment, adult child..."
@@ -226,6 +244,8 @@ export default function FamilyAddictionAnswers() {
                 {categories.map((category) => (
                   <button
                     key={category}
+                    disabled={staticPage}
+                    aria-pressed={activeCategory === category}
                     type="button"
                     onClick={() => setActiveCategory(category)}
                     className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
@@ -237,6 +257,12 @@ export default function FamilyAddictionAnswers() {
                     {category}
                   </button>
                 ))}
+              </div>
+              <div className="mt-3 flex items-center gap-4 text-sm">
+                <span role="status">{filteredAnswers.length} {filteredAnswers.length === 1 ? 'answer' : 'answers'}</span>
+                {(query || activeCategory !== 'All') && (
+                  <button type="button" className="min-h-11 font-semibold underline" onClick={() => { setQuery(''); setActiveCategory('All'); document.getElementById('family-answer-search')?.focus(); }}>Clear filters</button>
+                )}
               </div>
             </div>
             <div className="grid gap-5 md:grid-cols-2">

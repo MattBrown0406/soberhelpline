@@ -285,8 +285,8 @@ const Index = () => {
         <CommonFamilyQuestions
           source="homepage_common_family_questions"
           eyebrow="Questions families ask before they act"
-          title="Turn the search into the right next step."
-          description="Families often arrive with one urgent question. These answers guide them toward Family Squares, private coaching, or intervention readiness without disrupting the free meeting path."
+          title="What can our family do today?"
+          description="If someone you love refuses treatment, has started using again, or keeps asking for money, start with the question closest to yours."
           slugs={[
             "what-if-we-cannot-wait-until-monday",
             "should-we-stage-an-intervention",
