@@ -53,6 +53,7 @@ export default function FamilyAddictionAnswers() {
       const searchableText = [
         answer.question,
         answer.shortAnswer,
+        ...answer.deeperAnswer,
         answer.category,
         answer.bestNextStep,
         ...answer.keywords,
@@ -146,7 +147,7 @@ export default function FamilyAddictionAnswers() {
                 },
                 {
                   icon: PhoneCall,
-                  title: "Private answers",
+                  title: "Paid private coaching",
                   body: "Book coaching when Monday feels too far away or your family needs a direct plan.",
                   to: "/book-consultation",
                 },
@@ -168,7 +169,7 @@ export default function FamilyAddictionAnswers() {
                       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
                       <Button asChild className="mt-5" variant="outline">
                         <Link to={item.to}>
-                          {item.title}
+                          {item.to === '/book-consultation' ? 'Book paid coaching' : item.title}
                           <ArrowRight className="h-4 w-4" />
                         </Link>
                       </Button>
@@ -310,11 +311,11 @@ export default function FamilyAddictionAnswers() {
                 <div>
                   <div className="mb-3 flex items-center gap-2 text-primary">
                     <ClipboardCheck className="h-5 w-5" />
-                    <span className="text-sm font-semibold uppercase tracking-wide">Use the hierarchy</span>
+                    <span className="text-sm font-semibold uppercase tracking-wide">Family support</span>
                   </div>
-                  <h2 className="text-2xl font-bold text-logo-blue md:text-3xl">Free support first, private answers when needed, intervention readiness when risk is rising.</h2>
+                  <h2 className="text-2xl font-bold text-logo-blue md:text-3xl">Still unsure where to start?</h2>
                   <p className="mt-3 text-muted-foreground">
-                    That keeps the funnel honest. Families can receive help without pressure, but the site still gives urgent situations a clear path to coaching or professional intervention.
+                    Join Family Squares for free, or call us to talk through what’s happening. You don’t need to decide about coaching or an intervention before you reach out.
                   </p>
                 </div>
                 <div className="flex flex-col gap-3">

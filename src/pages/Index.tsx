@@ -286,7 +286,7 @@ const Index = () => {
           source="homepage_common_family_questions"
           eyebrow="Questions families ask before they act"
           title="What can our family do today?"
-          description="If someone you love refuses treatment, has started using again, or keeps asking for money, start with the question closest to yours."
+          description="Do you need support before Monday’s meeting? Are you considering an intervention or trying to respond to a relapse? Start with the question closest to yours."
           slugs={[
             "what-if-we-cannot-wait-until-monday",
             "should-we-stage-an-intervention",
