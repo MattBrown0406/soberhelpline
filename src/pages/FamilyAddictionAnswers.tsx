@@ -97,7 +97,7 @@ export default function FamilyAddictionAnswers() {
         personJsonLd={mattBrownPersonSchema}
       />
 
-      <main className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background">
         <section className="bg-gradient-to-b from-primary/10 to-background py-14 md:py-20">
           <div className="container mx-auto max-w-6xl px-4">
             <div className="max-w-3xl">
@@ -223,7 +223,7 @@ export default function FamilyAddictionAnswers() {
                 What’s happening in your family?
               </h2>
               <p className="mt-3 text-muted-foreground">
-                Start with what worries you most. You can read about <Link className="underline" to="/help-for-families-of-alcoholics">a loved one’s drinking</Link>, <Link className="underline" to="/family-addiction-answers/how-do-we-set-boundaries-with-adult-child">boundaries with an adult child</Link>, or <Link className="underline" to="/family-addiction-answers/what-if-loved-one-refuses-treatment">what to do when someone refuses treatment</Link>.
+                Start with what worries you most. You can read about <Link className="underline" to="/help-for-families-of-alcoholics">a loved one’s drinking</Link>, <Link className="underline" to="/family-addiction-answers/how-do-we-set-boundaries-with-adult-child">boundaries with an adult child</Link>, or <Link className="underline" to="/family-addiction-answers/what-if-loved-one-refuses-treatment">what to do when someone refuses treatment</Link>. If you’d like help applying an answer to your situation, see <Link className="underline" to="/family-coaching">how family coaching works</Link>.
               </p>
             </div>
             <div className="mb-6 rounded-xl border border-primary/15 bg-card p-4">
@@ -339,7 +339,7 @@ export default function FamilyAddictionAnswers() {
         </section>
 
         <FamilyProofStrip />
-      </main>
+      </div>
     </>
   );
 }

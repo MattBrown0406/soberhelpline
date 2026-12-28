@@ -2,12 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, Phone } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { isValidElement, type ReactNode } from "react";
 
 interface FAQ {
   question: string;
@@ -259,12 +254,13 @@ Recovery is rarely a straight line. Each attempt at sobriety can build toward la
 ];
 
 // Generate plain text answers for schema (strip JSX)
-const getPlainTextAnswer = (answer: string | React.ReactNode): string => {
-  if (typeof answer === 'string') {
-    return answer.replace(/\*\*/g, '').trim();
+const getPlainTextAnswer = (answer: ReactNode): string => {
+  if (typeof answer === 'string' || typeof answer === 'number') return String(answer);
+  if (Array.isArray(answer)) return answer.map(getPlainTextAnswer).join('');
+  if (isValidElement<{ children?: ReactNode }>(answer)) {
+    return answer.type === 'br' ? '\n' : getPlainTextAnswer(answer.props.children);
   }
-  // For JSX, return a simplified version
-  return "See the full answer on our FAQ page.";
+  return '';
 };
 
 // JSON-LD FAQPage Schema with AEO speakable optimization
@@ -276,14 +272,14 @@ const faqSchema = {
   "url": "https://soberhelpline.com/faqs",
   "speakable": {
     "@type": "SpeakableSpecification",
-    "cssSelector": ["h1", ".accordion-trigger", ".accordion-content p:first-of-type"]
+    "cssSelector": ["h1", ".faq-item summary", ".faq-answer"]
   },
   "mainEntity": faqs.map(faq => ({
     "@type": "Question",
     "name": faq.question,
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": getPlainTextAnswer(faq.answer)
+      "text": getPlainTextAnswer(faq.answer).replace(/\*\*/g, '').trim()
     }
   })),
   "publisher": {
@@ -315,7 +311,7 @@ export default function FAQs() {
 
 
       {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 py-8 md:py-12">
+      <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
         <div className="text-center mb-8 md:mb-12">
           <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
             Addiction Help FAQs for Families
@@ -326,22 +322,18 @@ export default function FAQs() {
           </p>
         </div>
 
-        <Accordion type="single" collapsible className="space-y-4">
-          {faqs.map((faq, index) => (
-            <AccordionItem 
-              key={index} 
-              value={`item-${index}`}
-              className="bg-card border border-border rounded-lg px-6"
-            >
-              <AccordionTrigger className="text-left text-foreground hover:text-primary py-4">
+        <div className="space-y-4">
+          {faqs.map((faq) => (
+            <details key={faq.question} className="faq-item bg-card border border-border rounded-lg px-6">
+              <summary className="cursor-pointer font-medium text-left text-foreground hover:text-primary py-4">
                 {faq.question}
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground pb-4 whitespace-pre-line">
+              </summary>
+              <div className="faq-answer text-muted-foreground pb-4 whitespace-pre-line">
                 {faq.answer}
-              </AccordionContent>
-            </AccordionItem>
+              </div>
+            </details>
           ))}
-        </Accordion>
+        </div>
 
         {/* Call to Action */}
         <div className="mt-12 bg-primary/10 rounded-lg p-6 md:p-8 text-center">
@@ -373,7 +365,7 @@ export default function FAQs() {
             </a>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

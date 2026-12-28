@@ -133,7 +133,7 @@ const Index = () => {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <div className="min-h-screen bg-background">
-        <header className="sticky top-0 z-50 border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <header className="sticky top-0 z-50 border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 [&_a[href^='tel:']]:min-h-11">
           <div className="container mx-auto px-4">
             <div className="flex lg:hidden h-14 items-center justify-between">
               <a href="tel:+14582988008" className="flex items-center gap-2 text-logo-blue font-semibold">
