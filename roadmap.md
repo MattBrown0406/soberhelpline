@@ -1,5 +1,7 @@
 # Current tasks
 
+- [x] Add the December 28 exercise in addiction recovery article as 232 with a hosted text-free photo, five FAQs, six grouped numbered tips and available related links. All 255 article renders and desktop/phone card, photo, FAQ, tips, link and width checks pass; authored sitemap/index date verified and build OK. Basic security checks passed; publication authorized and ready to request. Suggested recovery-capital and sober-social-life guides not found and omitted; no backend changes.
+
 - [x] Add the December 27 collegiate recovery programs article as 231 with a hosted text-free campus photo, five FAQs, related guides and the official recovery directory. All 254 article renders and desktop/phone card, photo, FAQ, links and width checks pass; authored sitemap/index date verified, build OK, basic security scan passed. Publication authorized and ready to request; no backend changes.
 
 - [x] Add the December 24 adult children of alcoholics article as 230 with a hosted text-free photo, five FAQs, related guides and support links; 253 article renders and desktop/phone navigation, photo, FAQ, link and width checks pass. Authored sitemap/index date verified; publication authorized and ready to request. No backend changes.
