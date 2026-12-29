@@ -10,10 +10,11 @@ import { trackConversionEvent, trackPhoneClick } from "@/lib/conversionTracking"
 import { mattBrownPersonSchema } from "@/lib/mattBrownSchema";
 import { familyAddictionAnswers, familyAddictionAnswerPath } from "@/data/familyAddictionAnswers";
 
+const emergencyFirst = "If you suspect an overdose or someone is in immediate physical danger or has a medical emergency, call 911 in the U.S. or your local emergency number elsewhere. Do not wait for coaching, a callback, or a meeting.";
 const howToSteps = [
   {
     name: "Start with safety",
-    text: "If someone is in immediate danger, call emergency services or a local crisis resource before using an educational website.",
+    text: emergencyFirst,
   },
   {
     name: "Choose the pressure level",
@@ -108,8 +109,11 @@ export default function FamilyAddictionAnswers() {
               <h1 className="text-4xl font-bold tracking-normal text-logo-blue md:text-5xl">
                 Answers for families who need a next step, not more confusion.
               </h1>
-              <p className="aeo-answer-summary mt-5 text-lg leading-relaxed text-muted-foreground">
-                You can join a free Family Squares meeting, book a paid private coaching session, or explore whether an intervention makes sense for your family.
+              <p className="aeo-answer-summary mt-5 text-lg leading-relaxed text-foreground font-medium">
+                {emergencyFirst}
+              </p>
+              <p className="aeo-answer-summary mt-3 text-lg leading-relaxed text-muted-foreground">
+                For non-emergency support, you can join a free Family Squares meeting, book a paid private coaching session, or explore whether an intervention makes sense for your family.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button asChild size="lg">
@@ -126,7 +130,7 @@ export default function FamilyAddictionAnswers() {
                     to="/book-consultation"
                     onClick={() => trackConversionEvent("coaching_click", { source: "family_addiction_answers_hero" })}
                   >
-                    Can't wait? Book now
+                    Need help before Monday? Book coaching
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>

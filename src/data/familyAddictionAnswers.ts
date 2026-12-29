@@ -96,10 +96,10 @@ export const familyAddictionAnswers: FamilyAddictionAnswer[] = [
     slug: "what-if-we-cannot-wait-until-monday",
     question: "What if our family cannot wait until Monday?",
     shortAnswer:
-      "Get immediate help, often the same day. If the situation cannot wait until Family Squares, book a private coaching session or call for guidance. Use free support for grounding, but use private help when timing, safety, or a specific decision is pressing.",
+      "If you suspect an overdose or someone is in immediate physical danger or has a medical emergency, call 911 in the U.S. or your local emergency number elsewhere. Do not wait for coaching, a callback, or a meeting. For urgent non-emergency family guidance before Monday, book a private coaching session or call for guidance.",
     category: "Private coaching",
     deeperAnswer: [
-      "The free Monday meeting is a strong first step for many families, but it is not meant to replace urgent case-specific guidance. Some situations need privacy, speed, and a direct plan.",
+      "The free Monday meeting is a strong first step for many families, but neither the meeting nor private coaching replaces emergency services. For non-emergency situations, some families need privacy, timely guidance, and a direct plan.",
       "If you are about to confront someone, change a boundary, respond to relapse, decide on treatment, or manage family conflict, a private session can help you avoid making the next move from panic.",
     ],
     bestNextStep: "private_coaching",
@@ -368,11 +368,11 @@ export const familyAddictionAnswers: FamilyAddictionAnswer[] = [
     slug: "what-if-im-afraid-they-will-overdose",
     question: "What if I am afraid my loved one will overdose?",
     shortAnswer:
-      "Treat overdose fear as a safety signal. Use emergency services for immediate danger, keep naloxone available when opioids are involved, and get professional guidance instead of waiting.",
+      "If you suspect an overdose or someone is in immediate physical danger or has a medical emergency, call 911 in the U.S. or your local emergency number elsewhere. Do not wait for coaching, a callback, or a meeting. If opioid overdose is possible, give naloxone if available and follow emergency dispatcher instructions. For ongoing overdose risk when there is no immediate emergency, keep naloxone available and seek professional guidance.",
     category: "Safety",
     deeperAnswer: [
       "Overdose fear changes the level of urgency. The family still needs boundaries and treatment planning, but immediate safety comes first.",
-      "If overdose risk is present, waiting for a perfect conversation is not a plan. Use crisis resources when needed and get help deciding whether this is intervention-level.",
+      "If there is ongoing overdose risk but no immediate emergency, waiting for a perfect conversation is not a plan. Get professional guidance and discuss overdose prevention and treatment options.",
     ],
     bestNextStep: "intervention_readiness",
     nextStepLabel: "Review intervention readiness",

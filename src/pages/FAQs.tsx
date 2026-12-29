@@ -224,7 +224,9 @@ Remember: A boundary without follow-through will not protect anyone. Decide what
   },
   {
     question: "What happens if they refuse help or relapse after treatment?",
-    answer: `Refusal and relapse are common parts of the addiction journey. Here's how to respond:
+    answer: `If you suspect an overdose or someone is in immediate physical danger or has a medical emergency, call 911 in the U.S. or your local emergency number elsewhere. Do not wait for coaching, a callback, or a meeting. In the U.S., call or text 988 for mental health or substance use crisis support when emergency medical response is not needed.
+
+Refusal and relapse are common parts of the addiction journey. Here's how to respond:
 
 **If They Refuse Help:**
 • Maintain your boundaries—this is when they matter most
@@ -235,7 +237,7 @@ Remember: A boundary without follow-through will not protect anyone. Decide what
 • Remember: Never work harder on solving their problems than they are
 
 **If They Relapse:**
-• Assess the severity—do they need medical attention or detox?
+• If there is no immediate emergency, connect with a medical professional to assess whether withdrawal management or other medical care is needed
 • Avoid shame and blame; express concern and love
 • Review and potentially tighten boundaries
 • Reconnect with their treatment team or find new support
@@ -243,11 +245,9 @@ Remember: A boundary without follow-through will not protect anyone. Decide what
 • Consider a higher level of care if the previous approach wasn't sufficient
 
 **When to Re-engage Professional Help:**
-• Overdose or medical emergency
-• Dangerous behavior to self or others
 • Complete disengagement from recovery supports
 • Escalating use patterns
-• Your own distress reaching crisis levels
+• Your own distress becoming difficult to manage
 
 Recovery is rarely a straight line. Each attempt at sobriety can build toward lasting change.`
   }
@@ -320,6 +320,9 @@ export default function FAQs() {
             Straight answers for families trying to understand warning signs, treatment options, intervention help, relapse,
             boundaries, enabling, and what real help looks like.
           </p>
+          <p className="mt-4 text-base font-medium text-foreground max-w-2xl mx-auto">
+            Suspected overdose or immediate danger? Call 911 in the U.S. or your local emergency number elsewhere. Do not wait for coaching or a callback.
+          </p>
         </div>
 
         <div className="space-y-4">
@@ -341,7 +344,7 @@ export default function FAQs() {
             Need More Support?
           </h2>
           <p className="text-muted-foreground mb-4">
-            Start with the Monday family Zoom if you want calm, practical guidance. If you need something more personal after that, we can help you look at next options.
+            For non-emergency support, start with the Monday family Zoom if you want calm, practical guidance. If you need something more personal after that, we can help you look at next options.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
