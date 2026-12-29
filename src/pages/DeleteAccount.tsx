@@ -1,3 +1,4 @@
+import StoreSubscriptionHelp from "@/components/StoreSubscriptionHelp";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, CheckCircle2, Clock, Loader2, Mail, ShieldCheck, Trash2 } from "lucide-react";
@@ -82,8 +83,7 @@ function DeleteAccountNow() {
             same email address. Any membership billed through PayPal has been cancelled.
           </p>
           <p>
-            If you subscribed inside the app, that subscription is billed by Apple and only you can cancel it. Open
-            your Apple ID subscriptions on your iPhone or iPad and cancel it there.
+            <span>Deleting your account does not cancel an app subscription. <StoreSubscriptionHelp /></span>
           </p>
         </CardContent>
       </Card>
@@ -139,8 +139,7 @@ function DeleteAccountNow() {
           ))}
           <li className="flex gap-2">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-            A subscription you bought inside the app is billed by Apple. We cannot cancel it for you: cancel it in
-            your Apple ID subscriptions.
+            <span>Deleting your account does not cancel an app subscription. <StoreSubscriptionHelp /></span>
           </li>
         </ul>
 
@@ -326,7 +325,7 @@ export default function DeleteAccount() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm text-muted-foreground">
-                <p>Account deletion and app-store billing are separate. Cancel an active subscription in your Apple App Store subscription settings to prevent future renewal. Deleting your Sober Helpline account does not issue an automatic refund.</p>
+                <p>Account deletion and app-store billing are separate. <StoreSubscriptionHelp /> Deleting your Sober Helpline account does not issue an automatic refund.</p>
                 <p>Sober Helpline is not an emergency service. If someone is in immediate danger, call 911. For mental-health crisis support in the United States, call or text 988.</p>
               </CardContent>
             </Card>

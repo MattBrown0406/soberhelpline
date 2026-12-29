@@ -1,3 +1,4 @@
+import { isAndroid, playLive } from "@/lib/googlePlay";
 import { useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Smartphone } from "lucide-react";
@@ -81,13 +82,14 @@ const AppLinkFallback = () => {
   const { pathname } = useLocation();
   const destination = destinationFor(pathname);
   const onAppleMobile = useMemo(isAppleMobile, []);
+  const android = isAndroid();
   const appSchemeLink = appSchemeLinkFor(pathname);
 
   return (
     <>
       <SEOHead
         title="Open in the Sober Helpline App | Sober Helpline"
-        description="This link opens in the Sober Helpline app for iPhone and iPad. Get the app on the App Store, or continue on the website."
+        description="This link opens in the Sober Helpline app. Get the app or continue on the website."
         noIndex
       />
       <div className="flex min-h-[70vh] items-center justify-center bg-gradient-to-b from-background to-muted/50 px-4 py-12">
@@ -96,11 +98,11 @@ const AppLinkFallback = () => {
           <h1 className="mb-3 text-2xl font-bold text-foreground sm:text-3xl">Open this in the Sober Helpline app</h1>
           <p className="mb-6 text-muted-foreground">
             {destination === APP_HOME
-              ? "This link opens the Sober Helpline app for iPhone and iPad."
-              : `This link opens ${destination.label} in the Sober Helpline app for iPhone and iPad.`}
+              ? "This link opens the Sober Helpline app."
+              : `This link opens ${destination.label} in the Sober Helpline app.`}
           </p>
 
-          {onAppleMobile && (
+          {(onAppleMobile || android) && (
             <div className="mb-6 flex flex-col items-center gap-2">
               <Button asChild size="lg" className="w-full gap-2 bg-logo-blue text-white hover:bg-logo-blue/90 sm:w-auto">
                 <a href={appSchemeLink}>
@@ -108,17 +110,19 @@ const AppLinkFallback = () => {
                   Open the Sober Helpline app
                 </a>
               </Button>
-              <p className="text-sm text-muted-foreground">Don't have the app yet? It is free on the App Store:</p>
+              <p className="text-sm text-muted-foreground">{android && !playLive ? "Already installed? You can also open it from your home screen." : "The app is free to download."}</p>
             </div>
           )}
 
-          <div className="flex justify-center">
-            <SoberHelplineAppStoreBadge height={48} source="app_link_fallback" />
-          </div>
+          {(!android || playLive) && (
+            <div className="flex justify-center">
+              <SoberHelplineAppStoreBadge height={48} source="app_link_fallback" />
+            </div>
+          )}
           <p className="mt-4 text-sm text-muted-foreground">
             {onAppleMobile
               ? "You can also tap Open in the banner at the top of this page."
-              : "The Sober Helpline app is free to download on the App Store for iPhone and iPad."}
+              : "You can also continue on the website."}
           </p>
           <p className="mt-3 text-sm">
             <Link to="/sober-helpline-app" className="font-medium text-logo-blue underline-offset-2 hover:underline">

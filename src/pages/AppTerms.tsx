@@ -48,7 +48,7 @@ export default function AppTerms() {
             <Card>
               <CardHeader><CardTitle className="flex items-center gap-2 text-2xl"><CreditCard className="h-5 w-5 text-primary" />Subscriptions, billing, and professional services</CardTitle></CardHeader>
               <CardContent className="space-y-4 text-muted-foreground">
-                <p>Digital subscriptions purchased in the app are processed by the Apple App Store. Prices, billing period, trial terms, renewal terms, and available cancellation options are shown by the applicable store before purchase.</p>
+                <p>Digital subscriptions purchased in the app are processed by the Apple App Store or Google Play. Prices, billing period, trial terms, renewal terms, and available cancellation options are shown by the applicable store before purchase.</p>
                 <p>Subscriptions automatically renew unless cancelled through the applicable app-store account settings before renewal. Deleting the app or your Sober Helpline account does not automatically cancel an app-store subscription. Refund requests are governed by the applicable store's policies.</p>
                 <p>Subscriptions provide only the features and access pathways displayed for the selected plan. Intervention services, treatment placement, one-time coaching, plan review, or other separately priced professional services are not included unless the app or a written agreement expressly says otherwise.</p>
               </CardContent>

@@ -1,3 +1,5 @@
+import { playLive } from "@/lib/googlePlay";
+import downloadQrCode from "@/assets/sober-helpline-download-qr.svg";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, CircleHelp, Eraser, Loader2, Mail, RefreshCw, Smartphone, WifiOff } from "lucide-react";
 import "./FamilySquaresKiosk.css";
@@ -602,7 +604,7 @@ export default function FamilySquaresKiosk() {
                 <span className={`${submissionUncertain ? "mt-1 text-sm" : "mt-2 text-base"} max-w-lg leading-snug text-slate-600`}>
                   {submissionUncertain
                     ? "Email delivery can take a few minutes. Check your inbox and spam folder before taking any further action."
-                    : "Scan the code to download the Sober Helpline app for iPhone and iPad."}
+                    : "Scan the code to download the Sober Helpline app."}
                 </span>
                 <span className={`${submissionUncertain ? "mt-3" : "mt-5"} text-sm font-bold text-slate-700`}>
                   Resetting in {resetCountdown} seconds
@@ -633,14 +635,14 @@ export default function FamilySquaresKiosk() {
                   <>
                     <span className="mb-2 flex items-center gap-2 text-lg font-extrabold text-emerald-950">
                       <Smartphone className="h-6 w-6" aria-hidden="true" />
-                      Scan with your iPhone or iPad camera
+                      Scan with your device camera
                     </span>
                     <img
-                      src={appStoreQrCode}
-                      alt="QR code linking to the Sober Helpline app in the Apple App Store"
+                      src={playLive ? downloadQrCode : appStoreQrCode}
+                      alt="QR code to download the Sober Helpline app"
                       className="h-[290px] w-[290px] rounded-2xl border-8 border-white bg-white shadow-xl"
                     />
-                    <span className="mt-3 text-base font-bold text-emerald-900">Available for iPhone and iPad</span>
+                    <span className="mt-3 text-base font-bold text-emerald-900">{playLive ? "Available for Android, iPhone and iPad" : "Available for iPhone and iPad"}</span>
                   </>
                 )}
               </span>

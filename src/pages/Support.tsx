@@ -1,3 +1,4 @@
+import StoreSubscriptionHelp from "@/components/StoreSubscriptionHelp";
 import { Link } from "react-router-dom";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { AlertTriangle, CheckCircle2, Clock, Mail, Phone, Shield, Smartphone } from "lucide-react";
@@ -14,6 +15,10 @@ const supportFaqs = [
   {
     question: "Is Sober Helpline emergency or medical care?",
     answer: "No. Sober Helpline provides education and family support. If someone may be in immediate danger, call 911 or use 988 for mental health crisis support in the United States.",
+  },
+  {
+    question: "How do I manage a Google Play subscription?",
+    answer: "Open Google Play with the account you used to subscribe. Tap your profile, then Payments & subscriptions, then Subscriptions. Select Sober Helpline to manage or cancel.",
   },
   {
     question: "How do I manage an Apple App Store subscription?",
@@ -40,7 +45,7 @@ export default function Support() {
                 Help with your Sober Helpline app account
               </h1>
               <p className="support-summary mx-auto max-w-2xl text-lg text-muted-foreground">
-                Use this page for App Store support, account access, subscriptions, billing questions, technical problems,
+                Use this page for App Store and Google Play support, account access, subscriptions, billing questions, technical problems,
                 and help finding the right family support resource.
               </p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -80,7 +85,7 @@ export default function Support() {
                     "Trouble signing in or accessing your account",
                     "App crashes, blank screens, or loading problems",
                     "Family membership or subscription questions",
-                    "Apple App Store billing and cancellation guidance",
+                    "Apple and Google Play billing and cancellation guidance",
                     "Questions about Family Squares, coaching, or app resources",
                     "Problems with notifications, audio, video, or forms",
                   ].map((item) => (
@@ -115,9 +120,11 @@ export default function Support() {
             <Card>
               <CardHeader>
                 <CardTitle>Subscription and billing help</CardTitle>
-                <CardDescription>For purchases made through Apple, Apple controls billing and cancellation.</CardDescription>
+                <CardDescription><StoreSubscriptionHelp /></CardDescription>
               </CardHeader>
               <CardContent className="space-y-4 text-sm text-muted-foreground">
+                <p><strong>Google Play</strong> — Tap your profile in Google Play, then Payments &amp; subscriptions, then Subscriptions. Select Sober Helpline.</p>
+                <p><strong>Apple App Store</strong></p>
                 <ol className="list-decimal space-y-2 pl-5">
                   <li>Open the <strong>Settings</strong> app on your iPhone or iPad.</li>
                   <li>Tap your name at the top.</li>
@@ -126,7 +133,7 @@ export default function Support() {
                   <li>Choose the change or cancellation option shown by Apple.</li>
                 </ol>
                 <p>
-                  If you do not see the subscription there, email us and include the Apple ID email you used for purchase if you are comfortable sharing it.
+                  If you cannot find the subscription, check the account on your receipt. For help, tell us which store you used. Never send passwords or payment details.
                 </p>
               </CardContent>
             </Card>
@@ -139,7 +146,7 @@ export default function Support() {
               <CardContent>
                 <ul className="space-y-3 text-sm text-muted-foreground">
                   <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-primary" />Your name and account email</li>
-                  <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-primary" />iPhone or iPad model and software version</li>
+                  <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-primary" />Device model and software version</li>
                   <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-primary" />What screen or feature has the problem</li>
                   <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 text-primary" />A screenshot if it helps explain the issue</li>
                 </ul>
