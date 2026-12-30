@@ -1,3 +1,4 @@
+// Verify Android App Links and iOS Universal Links in public and in the built site.
 // Universal links: https://soberhelpline.com/app and /app/* open the Sober Helpline
 // iOS app (Apple Team ID 4D2KRG86P2, bundle id com.soberhelplineapp).
 //
@@ -15,6 +16,17 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
 export const APP_SITE_ASSOCIATION_PATH = '.well-known/apple-app-site-association';
+
+const ANDROID_PATH = '.well-known/assetlinks.json';
+// Match Play Console's app signing certificate, not the local upload key.
+const EXPECTED_ANDROID = [{
+  relation: ['delegate_permission/common.handle_all_urls'],
+  target: {
+    namespace: 'android_app',
+    package_name: 'com.soberhelplineapp',
+    sha256_cert_fingerprints: ['21:C2:DB:74:4F:44:65:99:0F:A8:69:4C:98:69:5C:E0:DB:94:2D:8F:E1:BB:FA:0D:95:F0:16:BE:A4:45:B8:25'],
+  },
+}];
 
 // The exact applinks section from the app ⇄ website contract (2026-10-03, §A).
 export const EXPECTED_APPLINKS = {
@@ -34,7 +46,7 @@ const KNOWN_SERVICES = new Set(['applinks', 'webcredentials', 'appclips', 'activ
 // Apple's limit for the uncompressed file.
 const MAX_BYTES = 128 * 1024;
 
-function checkFile(file, label) {
+function checkFile(file, label, android) {
   const issues = [];
   let stat;
   try {
@@ -44,7 +56,7 @@ function checkFile(file, label) {
   }
   if (!stat.isFile()) return { issues: [`${label}: is not a regular file.`], bytes: null };
   if (stat.size === 0) return { issues: [`${label}: is empty.`], bytes: null };
-  if (stat.size > MAX_BYTES) issues.push(`${label}: is ${stat.size} bytes; Apple's limit is ${MAX_BYTES}.`);
+  if (!android && stat.size > MAX_BYTES) issues.push(`${label}: is ${stat.size} bytes; Apple's limit is ${MAX_BYTES}.`);
 
   const bytes = fs.readFileSync(file);
   if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) issues.push(`${label}: starts with a byte-order mark.`);
@@ -54,6 +66,13 @@ function checkFile(file, label) {
     parsed = JSON.parse(bytes.toString('utf8'));
   } catch (error) {
     issues.push(`${label}: is not valid JSON (${error.message}).`);
+    return { issues, bytes };
+  }
+
+  if (android) {
+    if (!isDeepStrictEqual(parsed, EXPECTED_ANDROID)) {
+      issues.push(`${label}: must match the Play signing certificate, package and link-handling permission.`);
+    }
     return { issues, bytes };
   }
 
@@ -78,18 +97,19 @@ function checkFile(file, label) {
  * `distDir` is checked only when it exists (i.e. after `vite build`).
  */
 export function validateAppSiteAssociation({ root = process.cwd(), distDir = path.join(root, 'dist') } = {}) {
-  const source = checkFile(path.join(root, 'public', APP_SITE_ASSOCIATION_PATH), `public/${APP_SITE_ASSOCIATION_PATH}`);
-  const issues = [...source.issues];
-
-  if (fs.existsSync(distDir)) {
-    const built = checkFile(path.join(distDir, APP_SITE_ASSOCIATION_PATH), `dist/${APP_SITE_ASSOCIATION_PATH}`);
+  const issues = [];
+  for (const relative of [APP_SITE_ASSOCIATION_PATH, ANDROID_PATH]) {
+    const android = relative === ANDROID_PATH;
+    const source = checkFile(path.join(root, 'public', relative), `public/${relative}`, android);
+    issues.push(...source.issues);
+    if (!fs.existsSync(distDir)) continue;
+    const built = checkFile(path.join(distDir, relative), `dist/${relative}`, android);
     issues.push(...built.issues);
     if (source.bytes && built.bytes && !source.bytes.equals(built.bytes)) {
-      issues.push(`dist/${APP_SITE_ASSOCIATION_PATH}: differs from public/${APP_SITE_ASSOCIATION_PATH}.`);
+      issues.push(`dist/${relative}: differs from public/${relative}.`);
     }
-    // A clean-URL HTML page with the same name could be served instead of the file.
-    if (fs.existsSync(path.join(distDir, `${APP_SITE_ASSOCIATION_PATH}.html`))) {
-      issues.push(`dist/${APP_SITE_ASSOCIATION_PATH}.html exists and could shadow the association file.`);
+    if (fs.existsSync(path.join(distDir, `${relative}.html`))) {
+      issues.push(`dist/${relative}.html exists and could shadow the association file.`);
     }
   }
   return issues;
@@ -99,9 +119,9 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   const issues = validateAppSiteAssociation();
   if (issues.length) {
-    console.error('apple-app-site-association check failed:');
+    console.error('App link association check failed:');
     for (const issue of issues) console.error(`  - ${issue}`);
     process.exit(1);
   }
-  console.log(`apple-app-site-association OK (${APP_SITE_ASSOCIATION_PATH})`);
+  console.log(`App links OK (${APP_SITE_ASSOCIATION_PATH}, ${ANDROID_PATH})`);
 }

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.soberhelplineapp",
+      "sha256_cert_fingerprints": [
+        "21:C2:DB:74:4F:44:65:99:0F:A8:69:4C:98:69:5C:E0:DB:94:2D:8F:E1:BB:FA:0D:95:F0:16:BE:A4:45:B8:25"
+      ]
+    }
+  }
+]
